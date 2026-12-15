@@ -6,6 +6,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const TABLE = {
+    "ACID_BOMB": [
+      "Salva Explosiva",
+      "Explosive Salvo"
+    ],
     "AFTER_IMAGE": [
       "Imagen posterior",
       "After Image"
@@ -22,6 +26,10 @@
       "Orbe arcano",
       "Arcane Orb"
     ],
+    "ARCANE_CHAIN_MISSILE": [
+      "Misil en cadena",
+      "Chain Missile"
+    ],
     "ARCANE_METEOR": [
       "Esfera oscura",
       "Dark Sphere"
@@ -29,6 +37,18 @@
     "AREAOFDECAY": [
       "Área de putrefacción",
       "Area of Decay"
+    ],
+    "ARMORPIERCER": [
+      "Perforador de armaduras",
+      "Armor Piercer"
+    ],
+    "ARMOR_CD_RESET": [
+      "Destello de perspicacia",
+      "Flash of Insight"
+    ],
+    "ARMOR_WEB": [
+      "Red mítica",
+      "Mythical Web"
     ],
     "ARROWRAIN": [
       "Lluvia de flechas",
@@ -42,9 +62,17 @@
       "Torbellino",
       "Whirlwind"
     ],
+    "AXE_CHARGE": [
+      "Carrera de batalla",
+      "Battle Rush"
+    ],
     "BACK_SLASH": [
       "Remate despiadado",
       "Merciless Finish"
+    ],
+    "BATTLEFRENZY": [
+      "Frenesí de batalla",
+      "Battle Frenzy"
     ],
     "BLACKHOLE": [
       "Agujero negro",
@@ -62,6 +90,14 @@
       "Aurora bendita",
       "Blessed Aurora"
     ],
+    "BLINK": [
+      "Destello",
+      "Blink"
+    ],
+    "BLOCK": [
+      "Bloquear",
+      "Block"
+    ],
     "BLOODTHIRSTYBLADE": [
       "Cuchilla sanguinaria",
       "Bloodthirsty Blade"
@@ -69,6 +105,10 @@
     "BLOOD_BLADE": [
       "Ritual de sangre",
       "Blood Ritual"
+    ],
+    "BOLTSHOT": [
+      "Flecha explosiva",
+      "Explosive Bolt"
     ],
     "BOULDER_TOSS": [
       "Roca infernal",
@@ -82,9 +122,25 @@
       "Flechas explosivas",
       "Explosive Arrows"
     ],
+    "CARTWHEEL": [
+      "Pirueta",
+      "Cartwheel"
+    ],
+    "CASTBUBBLE": [
+      "Emisión energética",
+      "Energy Emission"
+    ],
+    "CC_BLOCK": [
+      "Premonición",
+      "Premonition"
+    ],
     "CELESTIAL_SPHERE": [
       "Esfera celestial",
       "Celestial Sphere"
+    ],
+    "CHARGESLOWAE": [
+      "Carga ralentizadora",
+      "Slowing Charge"
     ],
     "CHARGE_IN": [
       "Embestida aplastante",
@@ -106,6 +162,14 @@
       "Golpe intrépido",
       "Fearless Strike"
     ],
+    "CLEANSEHEAL": [
+      "Cura purificadora",
+      "Cleanse Heal"
+    ],
+    "CLEANSESPEED2": [
+      "Purificación motivadora",
+      "Motivating Cleanse"
+    ],
     "CLEANSE_DASH": [
       "Libérate",
       "Break Free"
@@ -117,6 +181,10 @@
     "CONEPUNCH2": [
       "Carrera Imparable",
       "Unstoppable Rush"
+    ],
+    "CREATE_OPENING": [
+      "Crear apertura",
+      "Create Opening"
     ],
     "CROSSBOW_ARMORPIERCER": [
       "Flecha arrebatadora",
@@ -150,6 +218,14 @@
       "Hoz maldita",
       "Cursed Sickle"
     ],
+    "CURSEDHANDS_STACKUP": [
+      "Rencor",
+      "Grudge"
+    ],
+    "CURSED_SPLAT": [
+      "Brea maldita",
+      "Cursed Tar"
+    ],
     "CURSED_WALL": [
       "Alma angustiada",
       "Anguished Soul"
@@ -170,17 +246,49 @@
       "Carga temeraria",
       "Reckless Charge"
     ],
+    "DASHKICK": [
+      "Salto de dragón",
+      "Dragon Leap"
+    ],
     "DASH_KNOCKBACK": [
       "Golpe elevado",
       "Soaring Swipe"
+    ],
+    "DEADLYSHOT": [
+      "Disparo mortal",
+      "Deadly Shot"
     ],
     "DEATHCURSE2": [
       "Maldición letal",
       "Death Curse"
     ],
+    "DEEPCUTS": [
+      "Corte prohibido",
+      "Forbidden Stab"
+    ],
+    "DEFENSIVESLAM": [
+      "Golpetazo defensivo",
+      "Defensive Slam"
+    ],
+    "DEFLECTINGSTANCE": [
+      "Rotación deflectora",
+      "Deflecting Spin"
+    ],
+    "DELAYED_TELEPORT": [
+      "Teletransporte retardado",
+      "Delayed Teleport"
+    ],
+    "DEMONWALK": [
+      "Suelo putrefacto",
+      "Rotten Ground"
+    ],
     "DISEMBOWEL": [
       "Destripar",
       "Disembowel"
+    ],
+    "DISRUPTIONIMMUNITY": [
+      "Inmunidad al desplazamiento",
+      "Displacement Immunity"
     ],
     "DIVEPUNCH_RISE": [
       "Golpetazo de halcón",
@@ -210,9 +318,25 @@
       "Sombra interior",
       "Inner Shadow"
     ],
+    "ELECTRICSHOCK": [
+      "Descarga eléctrica",
+      "Electric Discharge"
+    ],
     "EMERGENCY_SHIELD": [
       "Escudo de emergencia",
       "Emergency Shield"
+    ],
+    "EMPOWERBEAM": [
+      "Rayo fortalecedor",
+      "Empowering Beam"
+    ],
+    "ENERGYFIELD": [
+      "Círculo de inspiración",
+      "Circle of Inspiration"
+    ],
+    "ENFEEBLEAURA": [
+      "Aura debilitadora",
+      "Enfeeble Aura"
     ],
     "ENFEEBLEBLADES": [
       "Cuchillas debilitantes",
@@ -226,9 +350,25 @@
       "Disparo explosivo",
       "Exploding Shot"
     ],
+    "FIRECONE": [
+      "Onda ígnea",
+      "Fire Wave"
+    ],
     "FIREPHOENIX": [
       "Fénix llameante",
       "Flaming Phoenix"
+    ],
+    "FIRESTAFFBOLT2": [
+      "Flecha ígnea",
+      "Fire Bolt"
+    ],
+    "FIRESTAFFBOLT_AOE": [
+      "Campo ardiente",
+      "Burning Field"
+    ],
+    "FIREWALL": [
+      "Muro llameante",
+      "Wall of Flames"
     ],
     "FLAMEDASH": [
       "Combustión Espontánea",
@@ -238,6 +378,10 @@
       "Pilar de fuego",
       "Flame Pillar"
     ],
+    "FLAMESHIELD": [
+      "Escudo Inferno",
+      "Inferno Shield"
+    ],
     "FLAMETORNADO": [
       "Tornado de fuego",
       "Flame Tornado"
@@ -246,9 +390,25 @@
       "Escudo de fuerza",
       "Force Shield"
     ],
+    "FRAZZLE2": [
+      "Extenuar",
+      "Frazzle"
+    ],
     "FREEZINGWIND": [
       "Viento helado",
       "Freezing Wind"
+    ],
+    "FROSTNOVA": [
+      "Nova helada",
+      "Frost Nova"
+    ],
+    "FROST_BITE": [
+      "Congelamiento",
+      "Frostbite"
+    ],
+    "FROST_LANCE": [
+      "Lanza de hielo",
+      "Frost Lance"
     ],
     "FROST_TARGETED_CHANNEL": [
       "Descarga ártica",
@@ -274,9 +434,17 @@
       "Infierno helado",
       "Frozen Hell"
     ],
+    "GLASS_MOVESPEED": [
+      "Ráfaga indefensa",
+      "Defenseless Rush"
+    ],
     "GROUNDBREAKER2": [
       "Rompetierra",
       "Groundbreaker"
+    ],
+    "GROUNDDASH": [
+      "Carrera",
+      "Dash"
     ],
     "GROUNDMINE": [
       "Mina explosiva",
@@ -289,6 +457,10 @@
     "GROWING_PUNCH": [
       "Trituratierra",
       "Earth Crusher"
+    ],
+    "GUARDRUNE": [
+      "Runa guardiana",
+      "Guard Rune"
     ],
     "HAIL_MULTI_1": [
       "Granizo",
@@ -306,13 +478,25 @@
       "Rompe tierra",
       "Earth Shatter"
     ],
+    "HAMMER_TREMOR": [
+      "Temblor sísmico",
+      "Seismic Tremor"
+    ],
     "HAWK_SHOT_MULTI1": [
       "Halcón translúcido",
       "Lucent Hawk"
     ],
+    "HEALINGBEAM": [
+      "Rayo sagrado",
+      "Holy Beam"
+    ],
     "HELL_ARROW": [
       "Flecha demoníaca",
       "Demon Arrow"
+    ],
+    "HEROICSTRIKE2": [
+      "Golpe heroico",
+      "Heroic Strike"
     ],
     "HOLYDESPERATEPRAYER2": [
       "Oración desesperada",
@@ -321,6 +505,14 @@
     "HOLYEXPLOSION": [
       "Explosión sagrada",
       "Holy Explosion"
+    ],
+    "HOLYFLASH": [
+      "Luz sagrada",
+      "Holy Flash"
+    ],
+    "HOLYORB": [
+      "Orbe sagrada",
+      "Holy Orb"
     ],
     "HOLYSHIELD": [
       "Protección divina",
@@ -342,25 +534,61 @@
       "Combustión",
       "Combustion"
     ],
+    "HYPER_FOCUS": [
+      "Hiperfoco",
+      "Hyper Focus"
+    ],
     "ICEROCK_EXPLODE": [
       "Avalancha",
       "Avalanche"
+    ],
+    "ICESHARD": [
+      "Fragmento de hielo",
+      "Ice Shard"
     ],
     "ICESTORM2": [
       "Tormenta de hielo",
       "Ice Storm"
     ],
+    "ICE_SCULPTURE": [
+      "Obelisco glacial",
+      "Glacial Obelisk"
+    ],
+    "IMMORTAL": [
+      "Inmortal",
+      "Immortal"
+    ],
     "IMPULSE_PUNCH": [
       "Colapso gravitacional",
       "Gravitational Collapse"
+    ],
+    "INTERRUPT2": [
+      "Interrumpir",
+      "Interrupt"
     ],
     "INVULNERABILITY": [
       "Rayo protector",
       "Protective Beam"
     ],
+    "IRONBREAKER": [
+      "Triturahierro",
+      "Iron Breaker"
+    ],
+    "JUMP": [
+      "Salto evasivo",
+      "Evasive Jump"
+    ],
+    "KNUCKLECOMBO": [
+      "Combo devastador",
+      "Devastating Combo"
+    ],
     "LANCE_CHARGE": [
       "Ruptura",
       "Breakthrough"
+    ],
+    "LEGBREAKER": [
+      "Lisiar",
+      "Cripple"
     ],
     "LETHAL_CLEAVER": [
       "Después del shock",
@@ -381,6 +609,10 @@
     "MACE_CRYSTAL_FRAGMENT_STORM": [
       "Ojo de la Tormenta",
       "Eye of the Storm"
+    ],
+    "MAGICSHOCK": [
+      "Choque mágico",
+      "Magic Shock"
     ],
     "MAGMASPHERE": [
       "Esfera de magma",
@@ -406,6 +638,14 @@
       "Corte creciente",
       "Crescent Slash"
     ],
+    "MIMIC": [
+      "Imitar",
+      "Mimic"
+    ],
+    "MIST_WALKER": [
+      "Nube de niebla",
+      "Mist Cloud"
+    ],
     "MULTISHOT2": [
       "Multidisparo",
       "Multishot"
@@ -418,9 +658,37 @@
       "Semilla espiritual",
       "Spiritual Seed"
     ],
+    "PASSIVE_AASPEEDCHANCE_BOW": [
+      "Velocidad de auto ataques",
+      "Auto-Attack Speed"
+    ],
+    "PASSIVE_AASPEEDCHANCE_DAGGER": [
+      "Velocidad de auto ataques",
+      "Auto-Attack Speed"
+    ],
     "PASSIVE_AASPEEDCHANCE_SPEAR": [
       "Velocidad de auto ataques",
       "Auto-Attack Speed"
+    ],
+    "PASSIVE_ARMOR_BALANCE": [
+      "Mente equilibrada",
+      "Balanced Mind"
+    ],
+    "PASSIVE_ARMOR_CASTER_ARCANESTAFF": [
+      "Calma",
+      "Calmness"
+    ],
+    "PASSIVE_ARMOR_CCDURATION": [
+      "Autoridad",
+      "Authority"
+    ],
+    "PASSIVE_ARMOR_CD_REDUCTION": [
+      "Decisiones rápidas",
+      "Quick Thinker"
+    ],
+    "PASSIVE_ARMOR_INCREASED_CASTSPEED": [
+      "Concentración",
+      "Concentration"
     ],
     "PASSIVE_ARMOR_INCREASED_DAMAGE": [
       "Agresión",
@@ -430,9 +698,29 @@
       "Dureza",
       "Toughness"
     ],
+    "PASSIVE_ARMOR_PIERCE_STACK": [
+      "Flechas penetrantes",
+      "Piercing Arrows"
+    ],
     "PASSIVE_BALANCE": [
       "Mente equilibrada",
       "Balanced Mind"
+    ],
+    "PASSIVE_BLEEDCHANCE": [
+      "Cortes profundos",
+      "Deep Cuts"
+    ],
+    "PASSIVE_CASTINGSPEED_CHANCE_FIRESTAFF": [
+      "Atacante agresivo",
+      "Aggressive Caster"
+    ],
+    "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF": [
+      "Atacante agresivo",
+      "Aggressive Caster"
+    ],
+    "PASSIVE_CASTSPEED": [
+      "Concentración",
+      "Concentration"
     ],
     "PASSIVE_CCDURATION_CHANCE_MACE": [
       "Combate aterrador",
@@ -442,6 +730,14 @@
       "Decisiones rápidas",
       "Quick Thinker"
     ],
+    "PASSIVE_CURSE": [
+      "Perdición",
+      "Bane"
+    ],
+    "PASSIVE_ENERGYCHANCE_ARCANESTAFF": [
+      "Enérgico",
+      "Energetic"
+    ],
     "PASSIVE_ENERGYCHANCE_BOW": [
       "Enérgico",
       "Energetic"
@@ -450,17 +746,97 @@
       "Enérgico",
       "Energetic"
     ],
+    "PASSIVE_ENERGYCHANCE_HAMMER": [
+      "Enérgico",
+      "Energetic"
+    ],
+    "PASSIVE_ENERGYCHANCE_MACE": [
+      "Enérgico",
+      "Energetic"
+    ],
+    "PASSIVE_ENERGYCHANCE_QUARTERSTAFF": [
+      "Enérgico",
+      "Energetic"
+    ],
+    "PASSIVE_FROST": [
+      "Congelado",
+      "Frost"
+    ],
     "PASSIVE_HEALPOWERCHANCE": [
       "Caridad llena de adrenalina",
       "Adrenaline Driven Charity"
+    ],
+    "PASSIVE_HOLY_ASCENDED": [
+      "Ascensión",
+      "Ascended"
+    ],
+    "PASSIVE_INCREASED_AASPEED": [
+      "Prontitud",
+      "Swiftness"
     ],
     "PASSIVE_INCREASED_CCR": [
       "Tenacidad",
       "Tenacity"
     ],
+    "PASSIVE_INCREASED_DAMAGE": [
+      "Agresión",
+      "Aggression"
+    ],
+    "PASSIVE_KNOCKBACKCHANCE": [
+      "Rayos forzosos",
+      "Forceful Bolts"
+    ],
+    "PASSIVE_KNUCKLE_BRAWLER": [
+      "Furia fatal",
+      "Fatal Fury"
+    ],
+    "PASSIVE_KNUCKLE_COMBOBREAKER": [
+      "Difícil de atrapar",
+      "Hard to Catch"
+    ],
+    "PASSIVE_KNUCKLE_RAGE": [
+      "Rabia",
+      "Rage"
+    ],
     "PASSIVE_MR_AR": [
       "Dureza",
       "Toughness"
+    ],
+    "PASSIVE_PLATEARMOR_HEALTH_REDUCTION": [
+      "Aplastamiento del espíritu",
+      "Spirit Crush"
+    ],
+    "PASSIVE_REDUCED_ENERGYCOST": [
+      "Eficiencia",
+      "Efficiency"
+    ],
+    "PASSIVE_SHAPESHIFT_GATHER_CHARGES": [
+      "Poder innato",
+      "Innate Power"
+    ],
+    "PASSIVE_SHAPESHIFT_Q_CAST_DAMAGE_REDUCE": [
+      "Presencia intimidante",
+      "Intimidating Presence"
+    ],
+    "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF": [
+      "Romperreglas",
+      "Rule Bender"
+    ],
+    "PASSIVE_SLOWPOISON": [
+      "Veneno lento",
+      "Slow Poison"
+    ],
+    "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF": [
+      "Furioso",
+      "Furious"
+    ],
+    "PASSIVE_SPELLPOWER_CASTER_FROSTSTAFF": [
+      "Furioso",
+      "Furious"
+    ],
+    "PASSIVE_STUNCHANCE": [
+      "Golpe aturdidor",
+      "Stunning Strike"
     ],
     "PRIMALSLAM": [
       "Fuerza de la naturaleza",
@@ -482,6 +858,10 @@
       "Pirorráfaga",
       "Pyroblast"
     ],
+    "QDASH": [
+      "Golpe de muerte",
+      "Deadly Swipe"
+    ],
     "QSWHIRLWIND": [
       "Huracán",
       "Hurricane"
@@ -502,9 +882,29 @@
       "Arremetida acuchilladora",
       "Lunging Stabs"
     ],
+    "REFLECTAREA": [
+      "Protección de los diablos",
+      "Protection of the Fiends"
+    ],
+    "REFLECT_CHANNEL": [
+      "Retribución",
+      "Requite"
+    ],
+    "REJUVENATING_BREEZE": [
+      "Brisa rejuvenecedora",
+      "Rejuvenating Breeze"
+    ],
     "REJUVENATION": [
       "Rejuvenecimiento",
       "Rejuvenation"
+    ],
+    "REJUVMUSHROOM_GRENADE": [
+      "Flor Rejuvenecedora",
+      "Rejuvenating Flower"
+    ],
+    "RENDINGCOMBO": [
+      "Furia desgarradora",
+      "Rending Rage"
     ],
     "RENDINGSWING": [
       "Desgarrar",
@@ -517,6 +917,10 @@
     "ROTTENVINES": [
       "Naturaleza elevada",
       "Elevated Nature"
+    ],
+    "ROYAL_BANNER": [
+      "Estandarte real",
+      "Royal Banner"
     ],
     "SACRED_GROUND": [
       "Tierra sagrada",
@@ -566,6 +970,30 @@
       "Transformación de Hombre lobo",
       "Werewolf Transformation"
     ],
+    "SHAPE_Q_CONE_MELEE": [
+      "Choque de pulsos",
+      "Pulse Shock"
+    ],
+    "SHAPE_Q_DAMAGE_AND_SHIELD": [
+      "Materia adaptativa",
+      "Adapting Matter"
+    ],
+    "SHAPE_W_AREA_PULL": [
+      "Deriva posicional",
+      "Positional Drift"
+    ],
+    "SHAPE_W_POLYMORPH": [
+      "Polimorfo",
+      "Polymorph"
+    ],
+    "SHATTER_Q": [
+      "Ola helada",
+      "Frozen Surge"
+    ],
+    "SHIELDFRIENDLY": [
+      "Protección arcana",
+      "Arcane Protection"
+    ],
     "SHOCKWAVE": [
       "Cuervo de Morgana",
       "Morgana Raven"
@@ -581,6 +1009,14 @@
     "SHRINKINGSMASH": [
       "Maldición reductora",
       "Shrinking Curse"
+    ],
+    "SKILLSHOT_FIREBALL": [
+      "Llamarada furiosa",
+      "Raging Flare"
+    ],
+    "SKILLSHOT_PULL": [
+      "Arpón",
+      "Harpoon"
     ],
     "SKILLSHOT_STUN": [
       "Flecha mágica",
@@ -622,6 +1058,18 @@
       "Aljaba embrujada",
       "Enchanted Quiver"
     ],
+    "SPEEDCASTER": [
+      "Lanzador rápido",
+      "Speed Caster"
+    ],
+    "SPEEDSHOT2": [
+      "Disparo rápido",
+      "Speed Shot"
+    ],
+    "SPELLRUSH": [
+      "Estallido obsesivo",
+      "Obsessive Burst"
+    ],
     "SPINATTACK": [
       "Remolino de hojas",
       "Spinning Blades"
@@ -634,13 +1082,29 @@
       "Espíritu animal",
       "Spirit Animal"
     ],
+    "SPIRITSPEAR": [
+      "Lanza espiritual",
+      "Spirit Spear"
+    ],
+    "SPRINT_CD_REDUCTION": [
+      "Sprint vigorizante",
+      "Refreshing Sprint"
+    ],
     "STARFALL_DOT": [
       "Lluvia de estrellas",
       "Starfall"
     ],
+    "STUNRUN": [
+      "Carrera aturdidora",
+      "Stun Run"
+    ],
     "SUMMONER_CD_REDUCTION": [
       "Meditación",
       "Meditation"
+    ],
+    "SUNDERARMOR2": [
+      "Rompearmaduras",
+      "Sunder Armor"
     ],
     "SWORD_BERSERK_RUN_RE": [
       "Rompelímites",
@@ -650,6 +1114,18 @@
       "Acero corrupto",
       "Corrupting Steel"
     ],
+    "TAR_RING": [
+      "Anillo inercial",
+      "Inertia Ring"
+    ],
+    "THREATENINGSTRIKE_HAMMER": [
+      "Golpe amenazante",
+      "Threatening Strike"
+    ],
+    "THROWINGBLADES": [
+      "Cuchillas arrojadizas",
+      "Throwing Blades"
+    ],
     "TIME_FREEZE": [
       "Congelar tiempo",
       "Time Freeze"
@@ -658,6 +1134,10 @@
       "Tornado",
       "Tornado"
     ],
+    "TRANSLUCENT": [
+      "Forma etérea",
+      "Ethereal Form"
+    ],
     "TRIDENTTHROW": [
       "Tridente espectral",
       "Spectral Trident"
@@ -665,6 +1145,10 @@
     "TRIPLECOMBO_DIVEKICK": [
       "Combinación purificadora",
       "Purifying Combination"
+    ],
+    "TRIPLE_KICK": [
+      "Triple patada",
+      "Triple Kick"
     ],
     "UNDEADARROWS": [
       "Flechas de muerto viviente",
@@ -686,9 +1170,21 @@
       "El vacío",
       "The Void"
     ],
+    "WEAPON_SILENCE": [
+      "Chitón",
+      "Hush"
+    ],
     "WELLOFLIFE2": [
       "Refugio vital",
       "Well Of Life"
+    ],
+    "WHIRLING_STAFF": [
+      "Golpes giratorios",
+      "Whirling Strikes"
+    ],
+    "WINDWALL": [
+      "Muro de viento",
+      "Wind Wall"
     ]
   };
   // Weapon id without tier or enchant -> its fixed E ability.

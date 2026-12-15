@@ -41,7 +41,27 @@
               "p": 3
             }
           },
-          "notes": "GOLEM = Earthrune Staff (shapeshifter that turns into a golem)."
+          "notes": "GOLEM = Earthrune Staff (shapeshifter that turns into a golem).",
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_AREA_PULL",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "REFLECT_CHANNEL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DELAYED_TELEPORT",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "MANO JUSTICIA T7",
@@ -73,6 +93,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "CHARGESLOWAE",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "REFLECT_CHANNEL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINK",
+              "p": "PASSIVE_REDUCED_ENERGYCOST"
             }
           }
         },
@@ -107,6 +147,26 @@
               "f": 3,
               "p": 2
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
           }
         },
         {
@@ -139,6 +199,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -176,7 +256,27 @@
           },
           "swaps": [
             "T7 Royal Shoes"
-          ]
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "ELECTRICSHOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_CCDURATION",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "GRAN ARCANO T8",
@@ -208,6 +308,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -242,6 +362,26 @@
               "f": 3,
               "p": 4
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHATTER_Q",
+              "w": "ICE_SCULPTURE",
+              "p": "PASSIVE_FROST"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ARMOR_WEB",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
           }
         },
         {
@@ -274,6 +414,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT_AOE",
+              "w": "FIREWALL",
+              "p": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -308,6 +468,26 @@
               "f": 3,
               "p": 4
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "STUNRUN",
+              "p": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
           }
         },
         {
@@ -340,6 +520,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "WEAPON_SILENCE",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -377,7 +577,27 @@
           },
           "swaps": [
             "T7 Guardian Boots"
-          ]
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "MALDI VIDA T7",
@@ -409,6 +629,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -443,6 +683,26 @@
               "f": 3,
               "p": 4
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_POLYMORPH",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
           }
         },
         {
@@ -475,6 +735,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -509,6 +789,26 @@
               "f": 3,
               "p": 4
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "HYPER_FOCUS",
+              "p": "PASSIVE_REDUCED_ENERGYCOST"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
           }
         },
         {
@@ -541,6 +841,26 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -575,6 +895,26 @@
               "f": 3,
               "p": 4
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HOLY_ASCENDED"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
           }
         },
         {
@@ -607,6 +947,25 @@
             "shoes": {
               "f": 3,
               "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "EMPOWERBEAM",
+              "p": "PASSIVE_ENERGYCHANCE_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -641,6 +1000,25 @@
               "f": 3,
               "p": 2
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_CASTSPEED"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
           }
         },
         {
@@ -673,6 +1051,25 @@
             "shoes": {
               "f": 3,
               "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXE_CHARGE",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "DISRUPTIONIMMUNITY",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "BATTLEFRENZY",
+              "p": "PASSIVE_MR_AR"
             }
           }
         },
@@ -707,6 +1104,25 @@
               "f": 3,
               "p": 2
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SPIRITSPEAR",
+              "w": "SKILLSHOT_PULL",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "DISRUPTIONIMMUNITY",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "BATTLEFRENZY",
+              "p": "PASSIVE_MR_AR"
+            }
           }
         },
         {
@@ -739,6 +1155,25 @@
             "shoes": {
               "f": 3,
               "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "ICESHARD",
+              "w": "FROST_LANCE",
+              "p": "PASSIVE_SPELLPOWER_CASTER_FROSTSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -773,6 +1208,25 @@
               "f": 3,
               "p": 2
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT_AOE",
+              "w": "FIRECONE",
+              "p": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
           }
         },
         {
@@ -805,6 +1259,25 @@
             "shoes": {
               "f": 3,
               "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "MIMIC",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -839,6 +1312,25 @@
               "f": 3,
               "p": 2
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "MAGICSHOCK",
+              "w": "MIMIC",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
           }
         },
         {
@@ -872,6 +1364,25 @@
               "f": 3,
               "p": 2
             }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
           }
         },
         {
@@ -904,6 +1415,25 @@
             "shoes": {
               "f": 3,
               "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DASHKICK",
+              "w": "TRIPLE_KICK",
+              "p": "PASSIVE_KNUCKLE_COMBOBREAKER"
+            },
+            "head": {
+              "a": "IMMORTAL",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "AFTER_IMAGE",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -942,7 +1472,26 @@
           "swaps": [
             "T8 Assassin Hood"
           ],
-          "notes": "Head on sheet: CABALLERO / \"CAPUCHA\" T8"
+          "notes": "Head on sheet: CABALLERO / \"CAPUCHA\" T8",
+          "abilities": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "head": {
+              "a": "DISRUPTIONIMMUNITY",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "ARCO LARGO T8",
@@ -974,6 +1523,25 @@
             "shoes": {
               "f": 3,
               "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "PURGINGSHIELD2",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -1007,6 +1575,25 @@
             "shoes": {
               "f": 3,
               "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SPEAR_LUNGE",
+              "w": "DEFLECTINGSTANCE",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "PURGINGSHIELD2",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -1047,7 +1634,27 @@
             "T8 Knight Helmet",
             "T7 Martlock Cape"
           ],
-          "notes": "Head on sheet: *CAPUCHA* / DRUIDA / CABALLERO T8; W is 2 or 4"
+          "notes": "Head on sheet: *CAPUCHA* / DRUIDA / CABALLERO T8; W is 2 or 4",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "w2": "HOLYORB",
+              "p": "PASSIVE_HOLY_ASCENDED"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "CAIDO T8",
@@ -1083,7 +1690,26 @@
           },
           "swaps": [
             "T7 Martlock Cape"
-          ]
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HOLYORB",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "DESENFRENADO T8",
@@ -1119,7 +1745,26 @@
           },
           "swaps": [
             "T7 Martlock Cape"
-          ]
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "REJUVENATING_BREEZE",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "INFORTUNIO T8",
@@ -1155,7 +1800,26 @@
           },
           "swaps": [
             "T7 Martlock Cape"
-          ]
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "CLEANSEHEAL",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "MONTURA (sangradora)",
@@ -1189,7 +1853,27 @@
               "p": 2
             }
           },
-          "notes": "Battle-mount player; the sheet doesn't name the mount or the weapon tier"
+          "notes": "Battle-mount player; the sheet doesn't name the mount or the weapon tier",
+          "abilities": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "GROUNDDASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE",
+              "p2": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "TRANSLUCENT",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },
@@ -3031,7 +3715,26 @@
               "p": 3
             }
           },
-          "notes": "Tier S in the tracking tier list."
+          "notes": "Tier S in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "DEFENSIVESLAM",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "S - EARTHRUNE STAFF",
@@ -3064,7 +3767,26 @@
               "p": 4
             }
           },
-          "notes": "Tier S in the tracking tier list."
+          "notes": "Tier S in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_POLYMORPH",
+              "p": "PASSIVE_SHAPESHIFT_Q_CAST_DAMAGE_REDUCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "SPRINT_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "A - BLUE ONE-HANDED WEAPON",
@@ -3097,7 +3819,26 @@
               "p": 3
             }
           },
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "DEFENSIVESLAM",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "A - CLAWS",
@@ -3130,7 +3871,26 @@
               "p": 2
             }
           },
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "DEEPCUTS",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - ROOTBOUND STAFF",
@@ -3163,7 +3923,26 @@
               "p": 4
             }
           },
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_POLYMORPH",
+              "p": "PASSIVE_SHAPESHIFT_Q_CAST_DAMAGE_REDUCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "SPRINT_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "B - HAND OF JUSTICE",
@@ -3196,7 +3975,26 @@
               "p": 2
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "THREATENINGSTRIKE_HAMMER",
+              "w": "HAMMER_TREMOR",
+              "p": "PASSIVE_STUNCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - FORCEPULSE BRACERS",
@@ -3229,7 +4027,26 @@
               "p": 2
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "CREATE_OPENING",
+              "w": "KNUCKLECOMBO",
+              "p": "PASSIVE_KNUCKLE_RAGE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - SHADOWCALLER",
@@ -3262,7 +4079,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - CARVING SWORD",
@@ -3295,7 +4131,26 @@
               "p": 3
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "HEROICSTRIKE2",
+              "w": "INTERRUPT2",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "FLAMESHIELD",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "S - ARCLIGHT BLASTERS",
@@ -3328,7 +4183,26 @@
               "p": 2
             }
           },
-          "notes": "Tier S in the tracking tier list."
+          "notes": "Tier S in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "BOLTSHOT",
+              "w": "ACID_BOMB",
+              "p": "PASSIVE_KNOCKBACKCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "S - DAGGER PAIR",
@@ -3361,7 +4235,26 @@
               "p": 2
             }
           },
-          "notes": "Tier S in the tracking tier list."
+          "notes": "Tier S in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - DEMONFANG",
@@ -3397,7 +4290,26 @@
           "swaps": [
             "Frost Staff"
           ],
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_CASTSPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - TWIN SLAYERS",
@@ -3430,7 +4342,26 @@
               "p": 2
             }
           },
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - CLAWS",
@@ -3463,7 +4394,26 @@
               "p": 2
             }
           },
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - HOARFROST STAFF",
@@ -3496,7 +4446,26 @@
               "p": 3
             }
           },
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "FROST_BITE",
+              "w": "FROSTNOVA",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "B - DAGGER",
@@ -3532,7 +4501,26 @@
           "swaps": [
             "Frost Staff"
           ],
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_AASPEEDCHANCE_DAGGER"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - DEATHGIVERS",
@@ -3565,7 +4553,26 @@
               "p": 2
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - MALEVOLENT LOCUS",
@@ -3598,7 +4605,26 @@
               "p": 3
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "ARCANE_CHAIN_MISSILE",
+              "w": "FRAZZLE2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "B - FLAMEWALKER STAFF",
@@ -3631,7 +4657,26 @@
               "p": 3
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT2",
+              "w": "SKILLSHOT_FIREBALL",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FIRESTAFF"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_CASTSPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "B - FORCEPULSE BRACERS",
@@ -3664,7 +4709,26 @@
               "p": 2
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "CREATE_OPENING",
+              "w": "KNUCKLECOMBO",
+              "p": "PASSIVE_KNUCKLE_RAGE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - RED SPEAR",
@@ -3697,7 +4761,26 @@
               "p": 2
             }
           },
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SPIRITSPEAR",
+              "w": "LEGBREAKER",
+              "p": "PASSIVE_AASPEEDCHANCE_SPEAR"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - HELLSPAWN STAFF",
@@ -3730,7 +4813,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_POLYMORPH",
+              "p": "PASSIVE_SHAPESHIFT_GATHER_CHARGES"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - RED-ORANGE STAFF",
@@ -3763,7 +4865,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "CURSEDHANDS_STACKUP",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - BATTLE BRACERS",
@@ -3796,7 +4917,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "CREATE_OPENING",
+              "w": "KNUCKLECOMBO",
+              "p": "PASSIVE_KNUCKLE_RAGE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - HELLFIRE HANDS",
@@ -3829,7 +4969,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "CREATE_OPENING",
+              "w": "KNUCKLECOMBO",
+              "p": "PASSIVE_KNUCKLE_BRAWLER"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - FIRE STAFF",
@@ -3862,7 +5021,26 @@
               "p": 3
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT2",
+              "w": "SKILLSHOT_FIREBALL",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FIRESTAFF"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_CASTSPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "C - ORANGE TRIDENT STAFF",
@@ -3895,7 +5073,26 @@
               "p": 3
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT2",
+              "w": "SKILLSHOT_FIREBALL",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FIRESTAFF"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_CASTSPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         },
         {
           "role": "C - GRAILSEEKER",
@@ -3928,7 +5125,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "WHIRLING_STAFF",
+              "w": "STUNRUN",
+              "p": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "C - WHISPERING BOW",
@@ -3961,7 +5177,26 @@
               "p": 2
             }
           },
-          "notes": "Tier C in the tracking tier list."
+          "notes": "Tier C in the tracking tier list.",
+          "abilities": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "SPEEDSHOT2",
+              "p": "PASSIVE_AASPEEDCHANCE_BOW"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "S - FORGEBARK STAFF",
@@ -3997,7 +5232,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier S in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier S in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "NATURERESILIENCE",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - HALLOWFALL",
@@ -4033,7 +5287,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - LIFETOUCH STAFF",
@@ -4069,7 +5342,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "A - HOLY STAFF",
@@ -4105,7 +5397,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - REDEMPTION STAFF",
@@ -4141,7 +5452,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - FALLEN STAFF",
@@ -4177,7 +5507,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "B - GREAT HOLY STAFF",
@@ -4213,7 +5562,26 @@
           "swaps": [
             "Royal Robe"
           ],
-          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1."
+          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1.",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },

@@ -302,13 +302,14 @@
     const ab = Object.assign({}, r.abilities || {});
     // The weapon's E is fixed by the game, so it is filled in for every build.
     const e = r.weapon && Spells.weaponE(Items.id(r.weapon));
-    if (e) {
-      const w = ab.weapon || {};
-      ab.weapon = {};
-      ['q', 'w'].forEach((k) => { if (w[k]) ab.weapon[k] = w[k]; });
-      ab.weapon.e = e;
-      Object.keys(w).forEach((k) => { if (!(k in ab.weapon)) ab.weapon[k] = w[k]; });
-    }
+    if (e) ab.weapon = Object.assign({}, ab.weapon || {}, { e: e });
+    // Game order: Q, W, E, then passives; a key ending in 2 is a second option for the same slot.
+    const ORDER = ['q', 'w', 'w2', 'q2', 'e', 'a', 'a2', 'p', 'p2'];
+    Object.keys(ab).forEach((k) => {
+      const sorted = {};
+      Object.keys(ab[k]).sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y)).forEach((x) => { sorted[x] = ab[k][x]; });
+      ab[k] = sorted;
+    });
     const lines = ABILITY_ITEMS.filter((k) => ab[k] && r[k]);
     if (!lines.length) return null;
     const panel = add(el('div', 'spells'), el('h2', null, 'Habilidades'));
@@ -320,9 +321,11 @@
         const id = ab[k][key];
         const es = Spells.es(id) || id;
         const en = Spells.en(id);
-        const name = ABILITY_LABEL[key] + ': ' + (en && en !== es ? es + ' · ' + en : es);
-        const c = cell('si' + (key === 'p' ? ' passive' : ''), Spells.icon(id, 64), name, caption);
-        const letter = key === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[key];
+        const base = key.replace(/2$/, '');
+        const alt = key !== base && base !== 'p' ? ' (alternativa)' : '';
+        const name = ABILITY_LABEL[base] + alt + ': ' + (en && en !== es ? es + ' · ' + en : es);
+        const c = cell('si' + (base === 'p' ? ' passive' : '') + (alt ? ' alt' : ''), Spells.icon(id, 64), name, caption);
+        const letter = base === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[base];
         if (letter) c.appendChild(el('small', null, letter));
         line.appendChild(c);
       });
@@ -347,7 +350,7 @@
     ];
     const caption = el('p', 'caption muted', 'Pasa el ratón o toca un icono para ver su nombre.');
     out.push(add(el('div', 'loadout'), gearGrid(r, caption), abilityPanel(r, caption)), caption);
-    if (r.spells) out.push(add(el('p', 'extra'), el('b', null, 'Habilidades: '), document.createTextNode(spellsText(r.spells))));
+    if (r.spells && !r.abilities) out.push(add(el('p', 'extra'), el('b', null, 'Habilidades: '), document.createTextNode(spellsText(r.spells))));
     if (r.swaps && r.swaps.length) {
       const p = add(el('div', 'extra'), el('b', null, 'Cambios / alternativas'));
       const chips = el('div', 'chips');
