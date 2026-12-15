@@ -21,7 +21,8 @@ Spanish-speaking guild (Europe server). Player: xescugc.
 - Build data comes from images of the guild's build sheets the user sends. Items identified
   only by icon go in the build's `verify` list; list them for the user to check in game.
 - `PASILLO` and `ARBOL` are unknown sheet terms → tree `?` until the user explains them.
-- **Ask before** creating the GitHub repo or enabling Pages (Plan 1, Task 7): it creates a
-  public repo under the user's account.
-- Git identity is not set on this machine; set it (ask the user which name/email) before the
-  first commit.
+- **Published:** public repo `xescugc/albion-builds`, GitHub Pages from `main` root →
+  https://xescugc.github.io/albion-builds/ . Pushing to `main` updates the live site: run `npm test` first.
+- `docs/handoff.md` is local only (gitignored): it has Discord member names and personal spec
+  levels. Never commit it; grep new files for `@mentions` before pushing.
+- Push uses HTTPS with the repo-local credential helper (`gh auth git-credential`).
