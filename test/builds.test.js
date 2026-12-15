@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Builds = require('../src/builds');
+const Weapons = require('../src/weapons');
 const sample = require('./fixtures/sample.json');
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -90,4 +91,18 @@ test('facets list the distinct filter values, sorted', () => {
   assert.deepEqual(f.style, ['kite']);
   assert.deepEqual(f.category, ['dps', 'support', 'tank']);
   assert.deepEqual(f.tree, ['Arcane', 'Cursed', 'Mace']);
+});
+
+test('the weapon item decides the tree over a misleading role label', () => {
+  const data = { comps: [{ id: 'x', name: 'X', content: 'gank', builds: [
+    { role: 'GOLEM', category: 'tank', weapon: 'T8 Earthrune Staff' },
+    { role: 'FILA 1', category: 'tank', weapon: 'T8 Staff of Balance' },
+  ] }] };
+  const [golem, fila] = Builds.flatten(data);
+  assert.equal(golem.en, 'Earthrune Staff');
+  assert.equal(golem.tree, Weapons.find('Earthrune Staff').tree);
+  assert.equal(fila.en, 'Staff of Balance');
+  assert.equal(fila.tree, 'Quarterstaff');
+  assert.deepEqual(roles(Builds.search([golem, fila], 'golem')), ['GOLEM']);
+  assert.deepEqual(roles(Builds.search([golem, fila], 'equilibrio')), ['FILA 1']);
 });

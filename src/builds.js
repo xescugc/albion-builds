@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./aliases'));
-  else root.Builds = factory(root.Aliases);
-})(typeof self !== 'undefined' ? self : this, function (Aliases) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./aliases'), require('./weapons'));
+  else root.Builds = factory(root.Aliases, root.Weapons);
+})(typeof self !== 'undefined' ? self : this, function (Aliases, Weapons) {
   'use strict';
 
   const CATEGORIES = ['caller', 'tank', 'support', 'debuff', 'dps', 'healer', 'mount', 'scout', 'looter'];
@@ -43,6 +43,9 @@
   const FILTER_KEYS = ['content', 'style', 'category', 'tree'];
 
   function identify(b) {
+    // The weapon item (game data) is the truth; sheet role labels can mislead.
+    const item = Weapons.find(b.weapon) || (!b.weapon && Weapons.find(b.mount));
+    if (item) return item;
     const byRole = Aliases.resolve(b.role);
     if (byRole && byRole.tree !== 'Generic') return byRole;
     return Aliases.resolve(b.weapon) || Aliases.resolve(b.mount) || byRole ||
@@ -60,9 +63,12 @@
           content: c.content,
           style: c.style || '',
           en: info.en,
+          es: info.es || '',
           tree: info.tree,
         });
-        const parts = [row.role, row.en, row.tree, row.compName, row.notes]
+        const byRole = Aliases.resolve(b.role);
+        row._roleEn = byRole ? byRole.en : '';
+        const parts = [row.role, row.en, row.es, row.tree, row.compName, row.notes]
           .concat(ITEM_FIELDS.map(function (f) { return row[f]; }))
           .concat(row.swaps || []);
         row._hay = Aliases.normalize(parts.filter(Boolean).join(' '));
@@ -85,7 +91,7 @@
       if (!q) return true;
       // Query is exactly a weapon alias ("sc", "maracas", "mace"):
       // match that weapon, or the whole tree when the query is a tree name.
-      if (exact) return r.en === exact.en || Aliases.normalize(r.tree) === q;
+      if (exact) return r.en === exact.en || r._roleEn === exact.en || Aliases.normalize(r.tree) === q;
       return tokens.every(function (t) { return r._hay.indexOf(t) !== -1; });
     });
   }
