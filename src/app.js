@@ -191,28 +191,77 @@
     return out;
   }
 
-  const ABILITY_KEY = { q: 'Q', w: 'W', e: 'E', a: 'Activa', p: 'Pasiva' };
+  // In-game inventory layout (bag slot left empty: builds don't set it).
+  const GEAR_AREAS = ['bag', 'head', 'cape', 'weapon', 'chest', 'offhand', 'shoes'];
+  const CONSUMABLES = ['potion', 'food', 'mount'];
+  const ABILITY_ITEMS = ['weapon', 'head', 'chest', 'shoes'];
+  // Key letters as the game shows them; the item's active ability key depends on the slot.
+  const ABILITY_KEY = { q: 'Q', w: 'W', e: 'E' };
+  const ACTIVE_KEY = { head: 'D', chest: 'R', shoes: 'F' };
+  const ABILITY_LABEL = { q: 'Q', w: 'W', e: 'E', a: 'Activa', p: 'Pasiva' };
 
-  // The abilities to pick on one item: small icon, key and Spanish name.
-  function abilityChips(picks) {
-    const box = el('span', 'abilities');
-    Object.keys(picks).forEach((k) => {
-      const id = picks[k];
-      const chip = el('span', 'ability');
-      chip.title = Spells.en(id) || id;
-      const url = Spells.icon(id, 40);
-      if (url) {
-        const img = el('img');
-        img.loading = 'lazy';
-        img.src = url;
-        img.alt = '';
-        img.addEventListener('error', () => { img.hidden = true; });
-        chip.appendChild(img);
-      }
-      add(chip, el('small', null, ABILITY_KEY[k] || k.toUpperCase()), el('span', null, Spells.es(id) || id));
-      box.appendChild(chip);
-    });
+  // A square icon cell; its name shows on hover (title) and, on tap, in the caption line.
+  function cell(cls, url, name, caption) {
+    const box = el('button', cls);
+    box.type = 'button';
+    box.title = name;
+    box.setAttribute('aria-label', name);
+    if (url) {
+      const img = el('img');
+      img.loading = 'lazy';
+      img.src = url;
+      img.alt = '';
+      img.addEventListener('error', () => { img.hidden = true; });
+      box.appendChild(img);
+    }
+    box.addEventListener('click', () => { caption.textContent = name; });
     return box;
+  }
+
+  function itemName(k, v) {
+    const es = Items.es(v);
+    return SLOTS[k] + ': ' + (es ? es + ' · ' + v : v);
+  }
+
+  function gearGrid(r, caption) {
+    const grid = el('div', 'gear');
+    const twoHanded = r.weapon && !r.offhand && (Weapons.find(r.weapon) || {}).hands === 2;
+    GEAR_AREAS.forEach((k) => {
+      let c;
+      if (r[k]) c = cell('g', Items.icon(r[k], 128), itemName(k, r[k]), caption);
+      else if (k === 'offhand' && twoHanded) c = cell('g ghost', Items.icon(r.weapon, 128), 'Arma a dos manos', caption);
+      else { c = el('span', 'g empty'); }
+      c.style.gridArea = k;
+      grid.appendChild(c);
+    });
+    const extra = el('div', 'consumables');
+    CONSUMABLES.forEach((k) => { if (r[k]) extra.appendChild(cell('g', Items.icon(r[k], 128), itemName(k, r[k]), caption)); });
+    return add(el('div', 'equipment'), add(el('h2', null, 'Equipo'), null), grid, extra.children.length ? extra : null);
+  }
+
+  // Right-hand panel: one line per item with the abilities to pick on it.
+  function abilityPanel(r, caption) {
+    const ab = r.abilities || {};
+    const lines = ABILITY_ITEMS.filter((k) => ab[k] && r[k]);
+    if (!lines.length) return null;
+    const panel = add(el('div', 'spells'), el('h2', null, 'Habilidades'));
+    lines.forEach((k) => {
+      const line = el('div', 'sline');
+      line.appendChild(cell('si item', Items.icon(r[k], 64), itemName(k, r[k]), caption));
+      line.appendChild(el('span', 'arrow', '›'));
+      Object.keys(ab[k]).forEach((key) => {
+        const id = ab[k][key];
+        const es = Spells.es(id) || id;
+        const en = Spells.en(id);
+        const name = ABILITY_LABEL[key] + ': ' + (en && en !== es ? es + ' · ' + en : es);
+        const c = cell('si' + (key === 'p' ? ' passive' : ''), Spells.icon(id, 64), name, caption);
+        const letter = key === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[key];
+        if (letter) c.appendChild(el('small', null, letter));
+        line.appendChild(c);
+      });
+      panel.appendChild(line);
+    });
+    return panel;
   }
 
   function spellsText(sp) {
@@ -238,17 +287,8 @@
       head,
       el('p', 'pad muted', weaponNames(r)),
     ];
-    const slots = el('div', 'slots');
-    Object.keys(SLOTS).forEach((k) => {
-      if (!r[k]) return;
-      const txt = el('span');
-      const es = Items.es(r[k]);
-      add(txt, el('small', null, SLOTS[k]), el('b', null, es || r[k]), es ? el('small', null, r[k]) : null);
-      const picks = r.abilities && r.abilities[k];
-      if (picks) txt.appendChild(abilityChips(picks));
-      slots.appendChild(add(el('div', 'slot'), icon(r[k], 80), txt));
-    });
-    out.push(slots);
+    const caption = el('p', 'caption muted', 'Pasa el ratón o toca un icono para ver su nombre.');
+    out.push(add(el('div', 'loadout'), gearGrid(r, caption), abilityPanel(r, caption)), caption);
     if (r.spells) out.push(add(el('p', 'extra'), el('b', null, 'Habilidades: '), document.createTextNode(spellsText(r.spells))));
     if (r.swaps && r.swaps.length) {
       const p = add(el('div', 'extra'), el('b', null, 'Cambios / alternativas'));
