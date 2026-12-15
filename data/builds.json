@@ -5659,7 +5659,7 @@
             },
             "shoes": {
               "a": "CHARGE_IN",
-              "p": "PASSIVE_INCREASED_CCR"
+              "p": "PASSIVE_MR_AR"
             }
           }
         },
@@ -5670,12 +5670,12 @@
           "offhand": null,
           "head": "T8 Mercenary Hood",
           "chest": "T8 Cleric Robe",
-          "shoes": "T7 Mistwalker Shoes",
+          "shoes": "T7 Royal Shoes",
           "cape": "T8 Thetford Cape",
           "food": "T8 Avalonian Beef Stew",
           "potion": "T7 Major Resistance Potion",
           "mount": null,
-          "notes": "No role label on the image; role named from the weapon icon. Chest and shoes corrected from the ability icons (was Dragonslayer Jacket / Hunter Shoes).",
+          "notes": "No role label on the image; role named from the weapon icon. Chest and shoes corrected from the ability icons (was Dragonslayer Jacket / Hunter Shoes); shoes confirmed as Royal Shoes in review.",
           "abilities": {
             "weapon": {
               "q": "MULTISHOT2",
@@ -5691,7 +5691,7 @@
               "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
             },
             "shoes": {
-              "a": "AFTER_IMAGE",
+              "a": "JUMP",
               "p": "PASSIVE_BALANCE"
             }
           }

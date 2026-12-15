@@ -774,10 +774,6 @@
       "Prontitud",
       "Swiftness"
     ],
-    "PASSIVE_INCREASED_CCR": [
-      "Tenacidad",
-      "Tenacity"
-    ],
     "PASSIVE_INCREASED_DAMAGE": [
       "Agresión",
       "Aggression"
