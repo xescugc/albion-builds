@@ -1,0 +1,4559 @@
+{
+  "version": 1,
+  "updated": "2026-12-15",
+  "comps": [
+    {
+      "id": "zvz-kite-s35",
+      "name": "BUILDS ZVZ COMPO KITE S35",
+      "content": "zvz",
+      "style": "kite",
+      "notes": "Source: #builds-zvz, posted 2026-11-28. spells = ability column picked on the sheet (weapon Q/W/P, head D/P, chest R/P1/P2, shoes F/P); null = X.",
+      "builds": [
+        {
+          "role": "GOLEM T7",
+          "category": "caller",
+          "weapon": "T7 Earthrune Staff",
+          "offhand": null,
+          "head": "T8 Soldier Helmet",
+          "chest": "T9 Armor of Valor",
+          "shoes": "T8 Mage Sandals",
+          "cape": "T7 Morgana Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "GOLEM = Earthrune Staff (shapeshifter that turns into a golem)."
+        },
+        {
+          "role": "MANO JUSTICIA T7",
+          "category": "caller",
+          "weapon": "T7 Hand of Justice",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T9 Armor of Valor",
+          "shoes": "T8 Cleric Sandals",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "MARTILLO CRISTAL T7",
+          "category": "caller",
+          "weapon": "T7 Truebolt Hammer",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "INCUBO T7",
+          "category": "caller",
+          "weapon": "T7 Incubus Mace",
+          "offhand": "T8 Astral Aegis",
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "MARTILLO LARGO T7",
+          "category": "tank",
+          "weapon": "T7 Polehammer",
+          "offhand": null,
+          "head": "T7 Judicator Helmet",
+          "chest": "T8 Knight Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 2,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "swaps": [
+            "T7 Royal Shoes"
+          ]
+        },
+        {
+          "role": "GRAN ARCANO T8",
+          "category": "tank",
+          "weapon": "T8 Great Arcane Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Knight Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "CARÁMBANOS T7",
+          "category": "tank",
+          "weapon": "T7 Icicle Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Duskweaver Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "INFERNAL T7",
+          "category": "tank",
+          "weapon": "T7 Infernal Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Knight Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "GUADAÑA DE ALMAS T7",
+          "category": "tank",
+          "weapon": "T7 Soulscythe",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Knight Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "ARCANO 1H T7",
+          "category": "tank",
+          "weapon": "T7 Arcane Staff",
+          "offhand": "T8 Astral Aegis",
+          "head": "T7 Demon Helmet",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "LECHO T7",
+          "category": "tank",
+          "weapon": "T7 Bedrock Mace",
+          "offhand": "T8 Astral Aegis",
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "swaps": [
+            "T7 Guardian Boots"
+          ]
+        },
+        {
+          "role": "MALDI VIDA T7",
+          "category": "support",
+          "weapon": "T7 Lifecurse Staff",
+          "offhand": "T8 Astral Aegis",
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "ENRAIZADO T7",
+          "category": "support",
+          "weapon": "T7 Rootbound Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Martlock Cape",
+          "food": "T7 Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 4,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "JURADORES T8",
+          "category": "support",
+          "weapon": "T8 Oathkeepers",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "ENIGMÁTICO T8",
+          "category": "support",
+          "weapon": "T8 Enigmatic Staff",
+          "offhand": null,
+          "head": "T7 Feyscale Hat",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Martlock Cape",
+          "food": "T7 Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "LOCUS T8",
+          "category": "support",
+          "weapon": "T8 Malevolent Locus",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Martlock Cape",
+          "food": "T7 Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "EXALTADO T8",
+          "category": "support",
+          "weapon": "T8 Exalted Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Dusthole Crab Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "OCULTO T6",
+          "category": "support",
+          "weapon": "T6 Occult Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T7 Royal Jacket",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Martlock Cape",
+          "food": "T7 Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          }
+        },
+        {
+          "role": "MALDICIONES T7",
+          "category": "debuff",
+          "weapon": "T7 Damnation Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Scholar Robe",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 2,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "ROMPEREINOS T9",
+          "category": "debuff",
+          "weapon": "T9 Realmbreaker",
+          "offhand": null,
+          "head": "T8 Knight Helmet",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Graveguard Boots",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "CAZAESPIRITUS T8",
+          "category": "debuff",
+          "weapon": "T8 Spirithunter",
+          "offhand": null,
+          "head": "T8 Knight Helmet",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Graveguard Boots",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 6,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "PRISMA T9",
+          "category": "dps",
+          "weapon": "T9 Permafrost Prism",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Scholar Robe",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "AZUFRE T8",
+          "category": "dps",
+          "weapon": "T8 Brimstone Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Scholar Robe",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Morgana Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "CANCIÓN T9",
+          "category": "dps",
+          "weapon": "T9 Evensong",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 5,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "BRUJERÍA T8",
+          "category": "dps",
+          "weapon": "T8 Witchwork Staff",
+          "offhand": "T8 Muisak",
+          "head": "T8 Druid Cowl",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "PUTREFACTO T8",
+          "category": "dps",
+          "weapon": "T8 Rotcaller Staff",
+          "offhand": "T8 Muisak",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "PUAS T9",
+          "category": "dps",
+          "weapon": "T9 Spiked Gauntlets",
+          "offhand": null,
+          "head": "T8 Mistwalker Hood",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Mistwalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "LAMENTACIONES T9",
+          "category": "dps",
+          "weapon": "T9 Wailing Bow",
+          "offhand": null,
+          "head": "T8 Knight Helmet",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "T8 \"CAPUCHA\" (hood, unspecified)"
+          ],
+          "notes": "Head on sheet: CABALLERO / \"CAPUCHA\" T8"
+        },
+        {
+          "role": "ARCO LARGO T8",
+          "category": "dps",
+          "weapon": "T8 Longbow",
+          "offhand": null,
+          "head": "T8 Mistwalker Hood",
+          "chest": "T8 Mage Robe",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 3
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "GUJA FISURANTE T9",
+          "category": "dps",
+          "weapon": "T9 Rift Glaive",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Mage Robe",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          }
+        },
+        {
+          "role": "SANTIFICADOR T8",
+          "category": "healer",
+          "weapon": "T8 Hallowfall",
+          "offhand": "T8 Mistcaller",
+          "head": "T8 \"CAPUCHA\" (hood, unspecified)",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": "2 / 4",
+              "p": 4
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "T8 Druid Cowl",
+            "T8 Knight Helmet",
+            "T7 Martlock Cape"
+          ],
+          "notes": "Head on sheet: *CAPUCHA* / DRUIDA / CABALLERO T8; W is 2 or 4"
+        },
+        {
+          "role": "CAIDO T8",
+          "category": "healer",
+          "weapon": "T8 Fallen Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "T7 Martlock Cape"
+          ]
+        },
+        {
+          "role": "DESENFRENADO T8",
+          "category": "healer",
+          "weapon": "T8 Rampant Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "T7 Martlock Cape"
+          ]
+        },
+        {
+          "role": "INFORTUNIO T8",
+          "category": "healer",
+          "weapon": "T8 Blight Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Robe of Purity",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "T7 Martlock Cape"
+          ]
+        },
+        {
+          "role": "MONTURA (sangradora)",
+          "category": "mount",
+          "weapon": "Bloodletter",
+          "offhand": "T9 Mistcaller",
+          "head": "T9 Soldier Helmet",
+          "chest": "T9 Mistwalker Jacket",
+          "shoes": "T9 Feyscale Sandals",
+          "cape": "T7 Undead Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T8 Invisibility Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Battle-mount player; the sheet doesn't name the mount or the weapon tier"
+        }
+      ]
+    },
+    {
+      "id": "ava",
+      "name": "BUILD AVA",
+      "content": "ava",
+      "style": "",
+      "notes": "Tiers without a number in the sheet text were read from the item icon.",
+      "builds": [
+        {
+          "role": "TANK",
+          "category": "tank",
+          "weapon": "T6.4 Truebolt Hammer",
+          "offhand": null,
+          "head": "T8.1 Soldier Helmet",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "Avalonian Beef Sandwich",
+          "potion": "T4 Minor Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Black Monk Stave",
+            "T8 Knight Helmet"
+          ],
+          "notes": "Sheet: Martillo Relámpago 6.4"
+        },
+        {
+          "role": "OFF TANK",
+          "category": "tank",
+          "weapon": "T4.4 Incubus Mace",
+          "offhand": "T6 Mistcaller",
+          "head": "T8.1 Hellion Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Avalonian Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T4 Minor Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Guardian Armor",
+            "T8 Knight Helmet"
+          ],
+          "notes": "Head on sheet: Capucha de vándalo 8.1"
+        },
+        {
+          "role": "HEALER",
+          "category": "healer",
+          "weapon": "T4 Forgebark Staff",
+          "offhand": "T6 Mistcaller",
+          "head": "T8.1 Specter Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Fallen Staff",
+            "T8 Ironroot Staff"
+          ],
+          "notes": "Weapon on sheet: Forja Corteza (no tier written; icon shows IV)"
+        },
+        {
+          "role": "COBRA",
+          "category": "support",
+          "weapon": "T4 Stillgaze Staff",
+          "offhand": null,
+          "head": "T8.1 Druid Cowl",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Knight Helmet",
+            "T4.4 Incubus Mace",
+            "T8 Mistcaller",
+            "T8 Fallen Staff"
+          ],
+          "notes": "Weapon on sheet: Bastón de Mirada Firme del iniciado (English name not confirmed)"
+        },
+        {
+          "role": "SHADOW CALLER",
+          "category": "dps",
+          "weapon": "T4.4 Shadowcaller",
+          "offhand": "T6 Mistcaller",
+          "head": "T8.1 Stalker Hood",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Cultist Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Royal Jacket",
+            "T8 Specter Hood",
+            "T8 Enigmatic Staff"
+          ]
+        },
+        {
+          "role": "DPS",
+          "category": "dps",
+          "weapon": "T6.4 Crystal Reaper",
+          "offhand": null,
+          "head": "T8.1 Assassin Hood",
+          "chest": "T8 Druid Robe",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T4 Energy Potion",
+          "mount": null,
+          "swaps": [
+            "T8.1 Twin Slayers",
+            "T8 Druid Cowl"
+          ],
+          "notes": "Weapon on sheet: Falce de Cristal 6.4"
+        },
+        {
+          "role": "SCOUT",
+          "category": "scout",
+          "weapon": "T4 Great Arcane Staff",
+          "offhand": null,
+          "head": "T4 Assassin Hood",
+          "chest": "T4 Knight Armor",
+          "shoes": "T4 Stalker Shoes",
+          "cape": "T4 Fort Sterling Cape",
+          "food": "T7 Pork Pie",
+          "potion": "T8 Invisibility Potion",
+          "mount": null,
+          "swaps": [
+            "T4 Occult Staff",
+            "T3 Nature Staff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drag",
+      "name": "BUILD DRAG",
+      "content": "drag",
+      "style": "",
+      "notes": "Tiers without a number in the sheet text were read from the item icon.",
+      "builds": [
+        {
+          "role": "TANK",
+          "category": "tank",
+          "weapon": "T8 Mace",
+          "offhand": "T8 Leering Cane",
+          "head": "T8 Soldier Helmet",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Avalonian Cape",
+          "food": "Avalonian Beef Sandwich",
+          "potion": "T4 Minor Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Guardian Armor",
+            "T8 Knight Helmet",
+            "T4.4 Incubus Mace",
+            "T8 Mistcaller"
+          ],
+          "notes": "Off-hand on sheet: Bastón malicioso del anciano"
+        },
+        {
+          "role": "OFF TANK",
+          "category": "tank",
+          "weapon": "T4.4 Incubus Mace",
+          "offhand": "T6 Mistcaller",
+          "head": "T8.1 Hellion Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Guardian Armor",
+            "T8 Knight Helmet"
+          ],
+          "notes": "Head on sheet: Capucha de vándalo 8.1"
+        },
+        {
+          "role": "REDENCIÓN",
+          "category": "healer",
+          "weapon": "T8 Redemption Staff",
+          "offhand": null,
+          "head": "T8 Specter Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Fallen Staff"
+          ]
+        },
+        {
+          "role": "SAGRADO",
+          "category": "healer",
+          "weapon": "T8 Redemption Staff",
+          "offhand": null,
+          "head": "T8 Guardian Helmet",
+          "chest": "T8 Royal Robe",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Druid Cowl",
+            "T8 Fallen Staff"
+          ],
+          "notes": "Sheet lists the same weapon as REDENCIÓN (Bastón de redención del anciano)"
+        },
+        {
+          "role": "NATURE",
+          "category": "healer",
+          "weapon": "T4 Forgebark Staff",
+          "offhand": "T6 Mistcaller",
+          "head": "T8 Druid Cowl",
+          "chest": "T8 Royal Robe",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Enigmatic Staff"
+          ],
+          "notes": "Weapon on sheet: Forja Corteza (no tier written; icon shows IV)"
+        },
+        {
+          "role": "SHADOW CALLER",
+          "category": "dps",
+          "weapon": "T4.4 Shadowcaller",
+          "offhand": "T6 Mistcaller",
+          "head": "T8 Stalker Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Cultist Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": []
+        },
+        {
+          "role": "ENIGMÁTICO",
+          "category": "support",
+          "weapon": "T8 Enigmatic Staff",
+          "offhand": null,
+          "head": "T8 Knight Helmet",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": []
+        },
+        {
+          "role": "ENRAIZADO",
+          "category": "support",
+          "weapon": "T8 Rootbound Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": []
+        },
+        {
+          "role": "FLAMI",
+          "category": "dps",
+          "weapon": "T8 Blazing Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Druid Robe",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": []
+        },
+        {
+          "role": "REPETIDORA",
+          "category": "dps",
+          "weapon": "T8 Weeping Repeater",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Druid Robe",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.2 Calming Potion",
+          "mount": null,
+          "swaps": [],
+          "notes": "Weapon on sheet: Repetidora de desconsuelo del anciano"
+        }
+      ]
+    },
+    {
+      "id": "ava-buff",
+      "name": "BUILDS AVA BUFF",
+      "content": "ava",
+      "style": "",
+      "notes": "TODO EL EQUIPO EN CALIDAD SOBRESALIENTE (all gear Outstanding quality). Icon-only image: every item is a best guess from the icon, tiers not recorded.",
+      "builds": [
+        {
+          "role": "MAIN TANK",
+          "category": "tank",
+          "weapon": "Incubus Mace",
+          "offhand": "Mistcaller",
+          "head": "Guardian Helmet",
+          "chest": "Guardian Armor",
+          "shoes": "Shoes of Tenacity",
+          "cape": "Lymhurst Cape",
+          "food": "Avalonian Beef Sandwich",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "PUTRE",
+          "category": "debuff",
+          "weapon": "Rotcaller Staff",
+          "offhand": "Mistcaller",
+          "head": "Guardian Helmet",
+          "chest": "Royal Jacket",
+          "shoes": "Royal Shoes",
+          "cape": "Lymhurst Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "ENIGMÁTICO",
+          "category": "support",
+          "weapon": "Enigmatic Staff",
+          "offhand": null,
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Royal Shoes",
+          "cape": "Fort Sterling Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "SET SKIP",
+          "category": "support",
+          "weapon": "T4 Malevolent Locus",
+          "offhand": null,
+          "head": "T4 Royal Cowl",
+          "chest": "T4 Royal Jacket",
+          "shoes": "T4 Hellion Shoes",
+          "cape": null,
+          "food": "T5 Cabbage Soup",
+          "potion": "T5 Calming Potion",
+          "mount": null,
+          "notes": "From a close-up image; no cape shown, weapon is two-handed"
+        },
+        {
+          "role": "DPS",
+          "category": "dps",
+          "weapon": "T7.1 Whispering Bow",
+          "offhand": null,
+          "head": null,
+          "chest": "Hunter Jacket",
+          "shoes": "Royal Sandals",
+          "cape": null,
+          "food": "Beef Stew",
+          "potion": "Calming Potion",
+          "mount": null,
+          "notes": "First of two DPS builds; icons too small to read"
+        },
+        {
+          "role": "DPS",
+          "category": "dps",
+          "weapon": "T5.3 Boltcasters",
+          "offhand": null,
+          "head": null,
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "Beef Stew",
+          "potion": "Calming Potion",
+          "mount": null,
+          "notes": "Second of two DPS builds; icons too small to read"
+        },
+        {
+          "role": "MAIN HEALER",
+          "category": "healer",
+          "weapon": "Hallowfall",
+          "offhand": "Celestial Censer",
+          "head": "Guardian Helmet",
+          "chest": "Royal Robe",
+          "shoes": "Shoes of Tenacity",
+          "cape": "Lymhurst Cape",
+          "food": "Pork Omelette",
+          "potion": "Energy Potion",
+          "mount": null
+        },
+        {
+          "role": "PARTY HEALER",
+          "category": "healer",
+          "weapon": "Fallen Staff",
+          "offhand": null,
+          "head": "Guardian Helmet",
+          "chest": "Royal Robe",
+          "shoes": "Royal Shoes",
+          "cape": "Lymhurst Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null
+        }
+      ]
+    },
+    {
+      "id": "wb-astolat",
+      "name": "ASTOLAD BUILTS WB",
+      "content": "world-boss",
+      "style": "",
+      "notes": "Astolat world boss. Party slots in the post: TANK, HEALER, BADON, SHADOW CALLER, PERMA, MISTPIERCER/PERMA/LC ×2, BLAZING/LC/WAPPING, LOOTER, DPS/BM, DEFENDER, SCOUTS. Icon-only image: every item is a best guess from the icon.",
+      "builds": [
+        {
+          "role": "¡TANK!",
+          "category": "tank",
+          "weapon": "T8 Incubus Mace",
+          "offhand": "T8 Astral Aegis",
+          "head": "T8 Soldier Helmet",
+          "chest": "T7 Guardian Armor",
+          "shoes": "T8 Guardian Boots",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Sandwich",
+          "potion": "T5 Resistance Potion",
+          "mount": null,
+          "notes": "Small swap icon on the head slot (dark hood) not identified"
+        },
+        {
+          "role": "HEAL",
+          "category": "healer",
+          "weapon": "T8 Holy Staff",
+          "offhand": "T8 Celestial Censer",
+          "head": "T8 Graveguard Helmet",
+          "chest": "T8 Royal Robe",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T5 Calming Potion",
+          "mount": null,
+          "notes": "Small swap icon on the weapon slot (another staff) not identified"
+        },
+        {
+          "role": "SC",
+          "category": "dps",
+          "weapon": "T8 Shadowcaller",
+          "offhand": "T8 Cryptcandle",
+          "head": "T8 Specter Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Cultist Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T5 Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "LOOTER",
+          "category": "looter",
+          "weapon": "T8 Forgebark Staff",
+          "offhand": null,
+          "head": "T8 Druid Cowl",
+          "chest": "T7 Royal Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T5 Calming Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Assassin Hood",
+            "Incubus Mace",
+            "Guardian Armor",
+            "Mistcaller"
+          ],
+          "notes": "Swaps read from small overlay icons"
+        },
+        {
+          "role": "FLAMI",
+          "category": "dps",
+          "weapon": "T8 Blazing Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T7 Druid Robe",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T5 Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "BADON",
+          "category": "dps",
+          "weapon": "T8 Bow of Badon",
+          "offhand": null,
+          "head": "T8 Specter Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T5 Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "DPS",
+          "category": "dps",
+          "weapon": "T8 Mistpiercer",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T7 Druid Robe",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T5 Calming Potion",
+          "mount": null,
+          "notes": "Small swap icon on the weapon slot not identified"
+        },
+        {
+          "role": "PRISMA",
+          "category": "dps",
+          "weapon": "T8 Permafrost Prism",
+          "offhand": null,
+          "head": "T8 Royal Cowl",
+          "chest": "T7 Scholar Robe",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T5 Calming Potion",
+          "mount": null
+        }
+      ]
+    },
+    {
+      "id": "aspectos-t8",
+      "name": "ASPECTOS T8 2⚔",
+      "content": "aspects",
+      "style": "",
+      "notes": "Thread in #builds-contenido, posted 2026-11-24. Post: calming potions 3.1 (icons show tier VII), the tank tanks, the daggers' W stops the aspects' abilities. Icon-only images: every item except the potion is a best guess from the icon.",
+      "builds": [
+        {
+          "role": "TANK",
+          "category": "tank",
+          "weapon": "T8 Incubus Mace",
+          "offhand": "T8 Astral Aegis",
+          "head": "T8 Soldier Helmet",
+          "chest": "T7 Guardian Armor",
+          "shoes": "T8 Guardian Boots",
+          "cape": "T8 Martlock Cape",
+          "food": "T8 Beef Sandwich",
+          "potion": "T3.1 Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "DAGAS",
+          "category": "dps",
+          "weapon": "T8 Dagger",
+          "offhand": "T8 Torch",
+          "head": "T8 Assassin Hood",
+          "chest": "T7 Hunter Jacket",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "notes": "Two dagger players (the build is posted twice). W stops the aspects' abilities. Rotation: 3× Q (both daggers), then chest and E at the same time, then the assassin ability to reset."
+        },
+        {
+          "role": "HEALER",
+          "category": "healer",
+          "weapon": "T8 Holy Staff",
+          "offhand": "T8 Celestial Censer",
+          "head": "T8 Druid Cowl",
+          "chest": "T7 Guardian Armor",
+          "shoes": "T7 Cleric Sandals",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null
+        }
+      ]
+    },
+    {
+      "id": "dorados-compo-1",
+      "name": "CONTENIDO PVE DORADOS COMPO 1",
+      "content": "ava-roads",
+      "style": "",
+      "notes": "Avalonian roads golden chests (dorados). Icon-only image, icons too small for tiers: every item is a best guess from the icon.",
+      "builds": [
+        {
+          "role": "TANQUE AVALON PVE",
+          "category": "tank",
+          "weapon": "Incubus Mace",
+          "offhand": "Astral Aegis",
+          "head": "Soldier Helmet",
+          "chest": "Guardian Armor",
+          "shoes": "Hunter Shoes",
+          "cape": "Avalonian Cape",
+          "food": "Avalonian Beef Sandwich",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "HEALER AVALON PVE",
+          "category": "healer",
+          "weapon": "Redemption Staff",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Royal Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "SC AVALON PVE",
+          "category": "dps",
+          "weapon": "Shadowcaller",
+          "offhand": "Mistcaller",
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Shoes of Tenacity",
+          "cape": "Caerleon Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "ARCO PALOMA AVALON PVE",
+          "category": "dps",
+          "weapon": "Mistpiercer",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "Beef Stew",
+          "potion": "Calming Potion",
+          "mount": null
+        }
+      ]
+    },
+    {
+      "id": "dorados-f2b",
+      "name": "CONTENIDO PVP DORADOS COMPO FRONT TO BACK",
+      "content": "ava-roads",
+      "style": "front-to-back",
+      "notes": "Image title: CAMINOS DE AVALON! F2B TRIPLE TANQUE. Image text: 'El putrefacto debe llevar SC 4.2' (with Shadowcaller and Royal Jacket icons); 'el golem lleva swap de incubo' (with T4 Incubus Mace and T4 Astral Aegis icons). Image has no role labels or capes. Icon-only: every item is a best guess.",
+      "builds": [
+        {
+          "role": "CAÍDO",
+          "category": "healer",
+          "weapon": "T7 Fallen Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T7 Cleric Robe",
+          "shoes": "T7 Hunter Shoes",
+          "cape": null,
+          "food": "T7 Pork Omelette",
+          "potion": "T7 Major Resistance Potion",
+          "mount": null,
+          "notes": "No role label on the image; role named from the weapon icon (row 1)."
+        },
+        {
+          "role": "TANQUE (maza)",
+          "category": "tank",
+          "weapon": "T7 Heavy Mace",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T7 Armor of Valor",
+          "shoes": "T4 Royal Shoes",
+          "cape": null,
+          "food": "T7 Avalonian Beef Sandwich",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Calming Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 2)."
+        },
+        {
+          "role": "GUJA CRISTAL",
+          "category": "dps",
+          "weapon": "T8.1 Rift Glaive",
+          "offhand": null,
+          "head": "T6 Druid Cowl",
+          "chest": "T6 Mistwalker Jacket",
+          "shoes": "T4 Royal Shoes",
+          "cape": null,
+          "food": "T8 Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Cleansing Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 3)."
+        },
+        {
+          "role": "ARMA AZUL",
+          "category": "dps",
+          "weapon": "T7 Rotcaller Staff",
+          "offhand": "T8 Mistcaller",
+          "head": "T7 Guardian Helmet",
+          "chest": "T6 Mistwalker Jacket",
+          "shoes": "T4 Royal Shoes",
+          "cape": null,
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Cleansing Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 4)."
+        },
+        {
+          "role": "GOLEM",
+          "category": "tank",
+          "weapon": "T6 Earthrune Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T7 Judicator Armor",
+          "shoes": "T6 Guardian Boots",
+          "cape": null,
+          "food": "T7 Pork Omelette",
+          "potion": "T4 Tornado in a Bottle",
+          "mount": null,
+          "swaps": [
+            "T8 Shadowcaller",
+            "T4 Royal Jacket",
+            "T5 Calming Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 5; image text says the golem carries an Incubus swap and the putrefacto carries a SC 4.2 + Royal Jacket; image text: EL putrefacto debe llevar SC 4.2)."
+        },
+        {
+          "role": "LOCUS",
+          "category": "support",
+          "weapon": "T8 Malevolent Locus",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T6 Mistwalker Jacket",
+          "shoes": "T4 Royal Shoes",
+          "cape": null,
+          "food": "T8 Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Cleansing Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 6)."
+        },
+        {
+          "role": "TANQUE (martillo)",
+          "category": "tank",
+          "weapon": "T8 Polehammer",
+          "offhand": null,
+          "head": "T7 Stalker Hood",
+          "chest": "T7 Judicator Armor",
+          "shoes": "T4 Royal Shoes",
+          "cape": null,
+          "food": "T7 Avalonian Beef Sandwich",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T4.1 Nature staff (unidentified)",
+            "T5 Calming Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 7)."
+        }
+      ]
+    },
+    {
+      "id": "dorados-oneshot",
+      "name": "CONTENIDO PVP DORADOS COMPO ONESHOT",
+      "content": "ava-roads",
+      "style": "oneshot",
+      "notes": "Image title: CAMINOS DE AVALON! ONESHOT LECHO. Image text: 'la lecho lleva el sc, chaq real'; 'martillo largo lleva swap de incubo'. Capes are the small icon beside each head. Icon-only: every item is a best guess.",
+      "builds": [
+        {
+          "role": "CAÍDO",
+          "category": "healer",
+          "weapon": "T7 Fallen Staff",
+          "offhand": null,
+          "head": "T6 Druid Cowl",
+          "chest": "T7 Cleric Robe",
+          "shoes": "T7 Hunter Shoes",
+          "cape": "T8.2 Smuggler Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Cleansing Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 1)."
+        },
+        {
+          "role": "MARTILLO LARGO",
+          "category": "tank",
+          "weapon": "T8 Polehammer",
+          "offhand": null,
+          "head": "T6 Hellion Hood",
+          "chest": "T7 Armor of Valor",
+          "shoes": "T4.2 Judicator Boots",
+          "cape": "T8.2 Smuggler Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Calming Potion",
+            "T4 Incubus Mace",
+            "T4 Astral Aegis"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 2). Image text: martillo largo lleva swap de incubo."
+        },
+        {
+          "role": "PALOMA",
+          "category": "dps",
+          "weapon": "T4.3 Mistpiercer",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T7.2 Scholar Robe",
+          "shoes": "T4 Royal Shoes",
+          "cape": "T8.2 Smuggler Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "notes": "No role label on the image; role named from the weapon icon (row 3)."
+        },
+        {
+          "role": "LECHO",
+          "category": "tank",
+          "weapon": "T5.3 Bedrock Mace",
+          "offhand": "T4 Astral Aegis",
+          "head": "T7 Assassin Hood",
+          "chest": "T7 Judicator Armor",
+          "shoes": "T4 Royal Shoes",
+          "cape": "T8.2 Smuggler Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T4 Tornado in a Bottle",
+          "mount": null,
+          "swaps": [
+            "T5 Calming Potion",
+            "T8 Shadowcaller",
+            "Royal Jacket"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 4). Image text: la lecho lleva el sc, chaq real."
+        },
+        {
+          "role": "ENERGY SHAPER",
+          "category": "dps",
+          "weapon": "T8 Energy Shaper",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T6 Mistwalker Jacket",
+          "shoes": "T4 Royal Shoes",
+          "cape": "T8.2 Smuggler Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Cleansing Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 5)."
+        },
+        {
+          "role": "PALOMA",
+          "category": "dps",
+          "weapon": "T4.3 Mistpiercer",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T7.2 Scholar Robe",
+          "shoes": "T4 Royal Shoes",
+          "cape": "T8.2 Smuggler Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Cleansing Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 6)."
+        },
+        {
+          "role": "ENIGMÁTICO",
+          "category": "support",
+          "weapon": "T8 Enigmatic Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T4 Knight Armor",
+          "shoes": "T4 Royal Shoes",
+          "cape": "T4 Lymhurst Cape",
+          "food": "T7 Avalonian Beef Sandwich",
+          "potion": "T4 Tornado in a Bottle",
+          "mount": null,
+          "swaps": [
+            "T5 Calming Potion"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon (row 7)."
+        }
+      ]
+    },
+    {
+      "id": "hce",
+      "name": "BUILDS HCE",
+      "content": "hce",
+      "style": "",
+      "notes": "Text sheets: items are as named on the sheet; only capes come from icons. Alternatives listed with | on the sheet are in swaps.",
+      "builds": [
+        {
+          "role": "Tank - HCE",
+          "category": "tank",
+          "weapon": "T8 Mace",
+          "offhand": "T8 Leering Cane",
+          "head": "T8 Soldier Helmet",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T4 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Royal Helmet",
+            "T3 Sticky Potion",
+            "T4 Hellfire Potion",
+            "T8 Beef Sandwich",
+            "T8 Avalonian Beef Sandwich",
+            "T8 Caerleon Cape"
+          ],
+          "notes": "Optional head: Royal Helmet. Cape not named on the sheet (two cape icons)."
+        },
+        {
+          "role": "Healer - HCE",
+          "category": "healer",
+          "weapon": "T8 Holy Staff",
+          "offhand": "T8 Celestial Censer",
+          "head": "T8 Graveguard Helmet",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T8 Invisibility Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Lifetouch Staff",
+            "T8 Hallowfall",
+            "T8 Royal Robe",
+            "T8 Specter Hood",
+            "T8 Druid Cowl",
+            "T6 Energy Potion",
+            "T7 Sticky Potion",
+            "T3 Calming Potion"
+          ],
+          "notes": "Optional heads: Specter Hood, Druid Cowl."
+        },
+        {
+          "role": "Support Shadowcaller - HCE",
+          "category": "support",
+          "weapon": "T8 Shadowcaller",
+          "offhand": "T8 Mistcaller",
+          "head": "T8 Specter Hood",
+          "chest": "T8 Royal Jacket",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T6 Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Cryptcandle",
+            "T8 Royal Robe",
+            "T8 Cultist Sandals",
+            "T7 Major Sticky Potion"
+          ],
+          "notes": "Optional shoes: Cultist Sandals."
+        },
+        {
+          "role": "DPS Shadowcaller - HCE",
+          "category": "dps",
+          "weapon": "T8 Shadowcaller",
+          "offhand": "T8 Cryptcandle",
+          "head": "T8 Stalker Hood",
+          "chest": "T8 Specter Jacket",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T6 Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "T7 Major Sticky Potion",
+            "T7 Roast Pork",
+            "T8 Morgana Cape"
+          ],
+          "notes": "Cape not named on the sheet (two cape icons)."
+        },
+        {
+          "role": "Frost DPS - HCE",
+          "category": "dps",
+          "weapon": "T8 Chillhowl",
+          "offhand": "T8 Cryptcandle",
+          "head": "T8 Royal Cowl",
+          "chest": "T8 Royal Robe",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Morgana Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T6 Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Druid Robe",
+            "T8 Royal Sandals",
+            "T8 Beef Stew"
+          ],
+          "notes": "Optional shoes: Royal Sandals."
+        },
+        {
+          "role": "Lightcaller DPS - HCE",
+          "category": "dps",
+          "weapon": "T8 Lightcaller",
+          "offhand": null,
+          "head": "T8 Stalker Hood",
+          "chest": "T8 Druid Robe",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T6 Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "T7 Pork Omelette"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gank-zona-roja",
+      "name": "BUILDS GANK ZONA ROJA",
+      "content": "gank",
+      "style": "",
+      "notes": "Red-zone gank. Sheet columns: weapon, swap weapon, head, chest, shoes, cape, food, potions; the green columns are bag swaps. Rows are coloured blue (rows 1-3), red (4-9), white (10); no role labels. Icon-only: every item is a best guess.",
+      "builds": [
+        {
+          "role": "FILA 1",
+          "category": "tank",
+          "weapon": "T8 Staff of Balance",
+          "offhand": null,
+          "head": "T8 Hunter Hood",
+          "chest": "T8.3 Graveguard Armor",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Avalonian Beef Sandwich",
+          "potion": "T5 Sticky Potion",
+          "mount": null,
+          "swaps": [
+            "T5 Calming Potion"
+          ],
+          "notes": "No role label on the sheet; row 1 (row colour: blue)."
+        },
+        {
+          "role": "FILA 2",
+          "category": "tank",
+          "weapon": "T8 Double Bladed Staff",
+          "offhand": null,
+          "head": "T8 Hunter Hood",
+          "chest": "T8.3 Graveguard Armor",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Avalonian Beef Sandwich",
+          "potion": "T8 Major Tornado in a Bottle",
+          "mount": null,
+          "swaps": [
+            "T8 green nature staff (unidentified)",
+            "T5 Calming Potion",
+            "T4 Fort Sterling Cape"
+          ],
+          "notes": "No role label on the sheet; row 2 (row colour: blue)."
+        },
+        {
+          "role": "FILA 3",
+          "category": "tank",
+          "weapon": "T8 Rift Glaive",
+          "offhand": null,
+          "head": "T8 Hunter Hood",
+          "chest": "T8.3 Graveguard Armor",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Avalonian Beef Sandwich",
+          "potion": "T8 Major Tornado in a Bottle",
+          "mount": null,
+          "swaps": [
+            "T8 Leering Cane",
+            "T5 Calming Potion",
+            "T4 Fort Sterling Cape"
+          ],
+          "notes": "No role label on the sheet; row 3 (row colour: blue)."
+        },
+        {
+          "role": "FILA 4",
+          "category": "dps",
+          "weapon": "T8.4 Claws",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Royal Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8.3 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Major Tornado in a Bottle",
+            "T4 Fort Sterling Cape",
+            "T4 dark item (unidentified)"
+          ],
+          "notes": "No role label on the sheet; row 4 (row colour: red)."
+        },
+        {
+          "role": "FILA 5",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8.3 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8.1 Dagger Pair",
+            "T8 Major Tornado in a Bottle",
+            "T4 Fort Sterling Cape",
+            "T4 dark item (unidentified)"
+          ],
+          "notes": "No role label on the sheet; row 5 (row colour: red)."
+        },
+        {
+          "role": "FILA 6",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8.3 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8.1 Dagger Pair",
+            "T8 Major Tornado in a Bottle",
+            "T4 Fort Sterling Cape",
+            "T4 dark item (unidentified)"
+          ],
+          "notes": "No role label on the sheet; row 6 (row colour: red)."
+        },
+        {
+          "role": "FILA 7",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8.3 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8.1 Dagger Pair",
+            "T8 Major Tornado in a Bottle",
+            "T4 Fort Sterling Cape",
+            "T4 dark item (unidentified)"
+          ],
+          "notes": "No role label on the sheet; row 7 (row colour: red)."
+        },
+        {
+          "role": "FILA 8",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T8 Stalker Hood",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8.3 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8.1 Dagger Pair",
+            "T8 Major Tornado in a Bottle",
+            "T4 Fort Sterling Cape",
+            "T4 dark item (unidentified)"
+          ],
+          "notes": "No role label on the sheet; row 8 (row colour: red)."
+        },
+        {
+          "role": "FILA 9",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T8 Stalker Hood",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8.3 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": null,
+          "swaps": [
+            "T8.1 Dagger Pair",
+            "T8 Major Tornado in a Bottle",
+            "T4 Fort Sterling Cape",
+            "T4 dark item (unidentified)"
+          ],
+          "notes": "No role label on the sheet; row 9 (row colour: red)."
+        },
+        {
+          "role": "FILA 10",
+          "category": "healer",
+          "weapon": "T8 Hallowfall",
+          "offhand": null,
+          "head": "T8 Specter Hood",
+          "chest": "T8 Cleric Robe",
+          "shoes": "T8 Shoes of Tenacity",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Avalonian Goose Omelette",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Eye of Secrets",
+            "T5 Calming Potion"
+          ],
+          "notes": "No role label on the sheet; row 10 (row colour: white)."
+        }
+      ]
+    },
+    {
+      "id": "gank-dps",
+      "name": "BUILDS GANK - DPS",
+      "content": "gank",
+      "style": "",
+      "notes": "Thread in #builds-contenido (Sep 2026). Head, weapon, chest and shoes are named on the sheet; tiers come from the item icons (the sheet's tier words disagree with the icons). Post: all these builds should carry as swap tornado, sticky, invisibility and calming potions, and a Fiend or Purity robe depending on the party's needs. All these DPS roles need spec; without it, go CC.",
+      "builds": [
+        {
+          "role": "CAMINALLAMAS",
+          "category": "dps",
+          "weapon": "T8 Flamewalker Staff",
+          "offhand": "T8 Cryptcandle",
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón de Caminallamas del gran maestro, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "DOBLE FILO",
+          "category": "dps",
+          "weapon": "T8 Double Bladed Staff",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Thetford Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón de doble filo, Hábito de pureza, Chaqueta de asesino, Zapatos de cazador"
+        },
+        {
+          "role": "CONCEDEMUERTES",
+          "category": "dps",
+          "weapon": "T8 Deathgivers",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Concedemuertes, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "DAGA DOBLE",
+          "category": "dps",
+          "weapon": "T8 Dagger Pair",
+          "offhand": null,
+          "head": "T8 Royal Hood",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Shoes of Tenacity",
+          "cape": "T8 Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Daga doble del anciano, Capucha real, Chaqueta de asesino, Zapatos de tenacidad"
+        },
+        {
+          "role": "ARCO SUSURRANTE",
+          "category": "dps",
+          "weapon": "T8 Whispering Bow",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T7 Hunter Jacket",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Arco susurrante, Hábito de pureza, Chaqueta de cazador, Zapatos de cazador"
+        },
+        {
+          "role": "GARRAS",
+          "category": "dps",
+          "weapon": "T8 Claws",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Demon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Garras, Hábito de diablo, Chaqueta de asesino, Zapatos de cazador"
+        },
+        {
+          "role": "PICA",
+          "category": "dps",
+          "weapon": "T8 Pike",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Assassin Shoes",
+          "cape": "T8 Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Pica del anciano, Hábito de diablo, Chaqueta de asesino, Zapatos de asesino"
+        },
+        {
+          "role": "BUSCADOR DE GRIAL",
+          "category": "dps",
+          "weapon": "T8 Grailseeker",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Demon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T7 Sticky Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Buscador de grial, Hábito de diablo, Chaqueta de asesino, Zapatos de cazador"
+        },
+        {
+          "role": "MERODEADOR",
+          "category": "dps",
+          "weapon": "T8 Prowling Staff",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón de merodeador, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "BRAZALES DE BATALLA",
+          "category": "dps",
+          "weapon": "T8 Battle Bracers",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Brazales de batalla del anciano, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "ESPADA TALLADA",
+          "category": "dps",
+          "weapon": "T8 Carving Sword",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T7 Robe of Purity",
+          "shoes": "T8 Assassin Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Espada tallada, Hábito de diablo, Túnica de pureza, Zapatos de asesino"
+        },
+        {
+          "role": "INFERNAL",
+          "category": "dps",
+          "weapon": "T8 Infernal Staff",
+          "offhand": null,
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón infernal, Hábito de pureza, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "HIELO",
+          "category": "dps",
+          "weapon": "T8 Frost Staff",
+          "offhand": "T8 Leering Cane",
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Thetford Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón de hielo, Hábito de pureza, Chaqueta de asesino, Zapatos de cazador"
+        },
+        {
+          "role": "PATAS DE OSO",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Undead Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T6 Siege Ballista",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Patas de oso, Hábito de diablo, Chaqueta de asesino, Sandalias reales (version 1)"
+        },
+        {
+          "role": "MALDITO",
+          "category": "dps",
+          "weapon": "T8 Cursed Staff",
+          "offhand": "T8 Muisak",
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": "T8.1 Command Mammoth",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón maldito, Hábito de pureza, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "MALDICIÓN DE VIDA",
+          "category": "dps",
+          "weapon": "T8 Lifecurse Staff",
+          "offhand": "T8 Muisak",
+          "head": "T7 Cowl of Purity",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T7 Major Gigantify Potion",
+          "mount": "T8.1 Command Mammoth",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Bastón de maldición de vida, Hábito de pureza, Chaqueta de asesino, Sandalias reales"
+        },
+        {
+          "role": "PATAS DE OSO",
+          "category": "dps",
+          "weapon": "T8 Bear Paws",
+          "offhand": null,
+          "head": "T7 Fiend Cowl",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T7 Royal Sandals",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T8 Poison Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Tornado in a Bottle",
+            "Sticky Potion",
+            "Invisibility Potion",
+            "Calming Potion",
+            "Fiend Robe",
+            "Robe of Purity"
+          ],
+          "notes": "Names on the sheet: Patas de oso, Hábito de diablo, Chaqueta de asesino, Sandalias reales (version 2)"
+        }
+      ]
+    },
+    {
+      "id": "mazmorras-grupales",
+      "name": "BUILDS MAZMORRAS GRUPALES",
+      "content": "group-dungeon",
+      "style": "",
+      "notes": "GRUPALES 8.3 / 8.4 COMPO ESTABLE (posted 2026-10-03). Icon-only image, icons too small for tiers: every item is a best guess from the icon.",
+      "builds": [
+        {
+          "role": "TANQUE GRUPALES",
+          "category": "tank",
+          "weapon": "Incubus Mace",
+          "offhand": "Astral Aegis",
+          "head": "Soldier Helmet",
+          "chest": "Guardian Armor",
+          "shoes": "Guardian Boots",
+          "cape": "Avalonian Cape",
+          "food": "Avalonian Beef Sandwich",
+          "potion": "Poison Potion",
+          "mount": null
+        },
+        {
+          "role": "HEALER GRUPALES",
+          "category": "healer",
+          "weapon": "Holy Staff",
+          "offhand": "Celestial Censer",
+          "head": "Graveguard Helmet",
+          "chest": "Royal Robe",
+          "shoes": "Shoes of Tenacity",
+          "cape": "Caerleon Cape",
+          "food": "Pork Omelette",
+          "potion": "Major Energy Potion",
+          "mount": null
+        },
+        {
+          "role": "SC GRUPALES",
+          "category": "dps",
+          "weapon": "Shadowcaller",
+          "offhand": "Mistcaller",
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Caerleon Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null,
+          "swaps": [
+            "Druid Cowl"
+          ],
+          "notes": "If there is no Badon, the SC wears the Druid Cowl for mana."
+        },
+        {
+          "role": "PRISMA GRUPALES",
+          "category": "dps",
+          "weapon": "Permafrost Prism",
+          "offhand": null,
+          "head": "Royal Cowl",
+          "chest": "Scholar Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "Beef Stew",
+          "potion": "Calming Potion",
+          "mount": null
+        },
+        {
+          "role": "FLAMI GRUPAL",
+          "category": "dps",
+          "weapon": "Blazing Staff",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "Beef Stew",
+          "potion": "Calming Potion",
+          "mount": null,
+          "swaps": [
+            "Lightcaller"
+          ],
+          "notes": "Can swap the weapon for the Lightcaller (Invocador de Luz)."
+        },
+        {
+          "role": "BADON GRUPALES",
+          "category": "dps",
+          "weapon": "Bow of Badon",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Royal Jacket",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "Pork Omelette",
+          "potion": "Calming Potion",
+          "mount": null
+        }
+      ]
+    },
+    {
+      "id": "gank-cc",
+      "name": "BUILDS GANK - CC",
+      "content": "gank",
+      "style": "",
+      "notes": "Thread in #builds-contenido (Oct 2026). Head, weapon, chest and shoes are named on the sheet; tiers from icons. Post: 'Auto muerte para tumbar monturas pesadas si no hay balista. Importante el mamut de comando.' All these builds use an invisibility potion as swap; carry a Staff of Balance in the inventory. CC roles are filed under the debuff category.",
+      "builds": [
+        {
+          "role": "BUSCADOR DE GRIAL",
+          "category": "debuff",
+          "weapon": "T8 Grailseeker",
+          "offhand": null,
+          "head": "T8 Skinner Cap",
+          "chest": "T8 Graveguard Armor",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Demon Cape",
+          "food": "T7 Avalonian Mutton Sandwich",
+          "potion": "T7 Sticky Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Invisibility Potion",
+            "Staff of Balance"
+          ],
+          "notes": "Names on the sheet: Gorro de peletero, Buscador de grial, Armadura de guardatumbas, Zapatos de cazador."
+        },
+        {
+          "role": "MAZA",
+          "category": "debuff",
+          "weapon": "T8 Mace",
+          "offhand": "T8 Leering Cane",
+          "head": "T8 Skinner Cap",
+          "chest": "T8 Graveguard Armor",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T7 Avalonian Mutton Sandwich",
+          "potion": "T7 Sticky Potion",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Invisibility Potion",
+            "Staff of Balance"
+          ],
+          "notes": "Names on the sheet: Gorro de peletero, Maza del anciano, Armadura de guardatumbas, Zapatos de cazador."
+        },
+        {
+          "role": "EQUILIBRIO (mamut)",
+          "category": "debuff",
+          "weapon": "T8 Staff of Balance",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Specter Jacket",
+          "shoes": "T7 Miner Workboots",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T7 Avalonian Mutton Sandwich",
+          "potion": "T7 Sticky Potion",
+          "mount": "T8 Command Mammoth",
+          "swaps": [
+            "Invisibility Potion",
+            "Staff of Balance"
+          ],
+          "notes": "Names on the sheet: Capucha de asesino, Bastón de equilibrio, Chaqueta de espectro, Botas de trabajo de minero. Post: important to bring the command mammoth."
+        },
+        {
+          "role": "EQUILIBRIO",
+          "category": "debuff",
+          "weapon": "T8 Staff of Balance",
+          "offhand": null,
+          "head": "T8 Skinner Cap",
+          "chest": "T8 Graveguard Armor",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T7 Avalonian Mutton Sandwich",
+          "potion": "T8 Major Tornado in a Bottle",
+          "mount": "T8 Riding Horse",
+          "swaps": [
+            "Invisibility Potion",
+            "Staff of Balance"
+          ],
+          "notes": "Names on the sheet: Gorro de peletero, Bastón de equilibrio, Armadura de guardatumbas, Zapatos de cazador."
+        }
+      ]
+    },
+    {
+      "id": "rastreos",
+      "name": "BUILDS RASTREOS",
+      "content": "tracking",
+      "style": "",
+      "notes": "Tracking tier lists (S/A/B/C), three images: tanks, DPS, healers (healers show a Royal Jacket and a Royal Robe variant). Post: se recomienda armar partys de entre 4 y 5 players (más profit). Icon-only: every item is a best guess; spells are as printed under each build.",
+      "builds": [
+        {
+          "role": "S - INCUBUS MACE",
+          "category": "tank",
+          "weapon": "Incubus Mace",
+          "offhand": "Mistcaller",
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Avalonian Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier S in the tracking tier list."
+        },
+        {
+          "role": "S - EARTHRUNE STAFF",
+          "category": "tank",
+          "weapon": "Earthrune Staff",
+          "offhand": null,
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Royal Shoes",
+          "cape": "Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 4,
+              "w": 4,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 2,
+              "p": 4
+            }
+          },
+          "notes": "Tier S in the tracking tier list."
+        },
+        {
+          "role": "A - BLUE ONE-HANDED WEAPON",
+          "category": "tank",
+          "weapon": "T8 Dreadstorm Monarch",
+          "offhand": "Mistcaller",
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Avalonian Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - CLAWS",
+          "category": "tank",
+          "weapon": "Claws",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - ROOTBOUND STAFF",
+          "category": "tank",
+          "weapon": "Rootbound Staff",
+          "offhand": null,
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Royal Shoes",
+          "cape": "Caerleon Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 4,
+              "w": 4,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 2,
+              "p": 4
+            }
+          },
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "B - HAND OF JUSTICE",
+          "category": "tank",
+          "weapon": "Hand of Justice",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - FORCEPULSE BRACERS",
+          "category": "tank",
+          "weapon": "Forcepulse Bracers",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Avalonian Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "C - SHADOWCALLER",
+          "category": "tank",
+          "weapon": "Shadowcaller",
+          "offhand": "Mistcaller",
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Avalonian Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - CARVING SWORD",
+          "category": "tank",
+          "weapon": "Carving Sword",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Stalker Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 2,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "S - ARCLIGHT BLASTERS",
+          "category": "dps",
+          "weapon": "Arclight Blasters",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier S in the tracking tier list."
+        },
+        {
+          "role": "S - DAGGER PAIR",
+          "category": "dps",
+          "weapon": "Dagger Pair",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier S in the tracking tier list."
+        },
+        {
+          "role": "A - DEMONFANG",
+          "category": "dps",
+          "weapon": "Demonfang",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Frost Staff"
+          ],
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - TWIN SLAYERS",
+          "category": "dps",
+          "weapon": "Twin Slayers",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - CLAWS",
+          "category": "dps",
+          "weapon": "Claws",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - HOARFROST STAFF",
+          "category": "dps",
+          "weapon": "Hoarfrost Staff",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "B - DAGGER",
+          "category": "dps",
+          "weapon": "Dagger",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 1,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Frost Staff"
+          ],
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - DEATHGIVERS",
+          "category": "dps",
+          "weapon": "Deathgivers",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 1,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - MALEVOLENT LOCUS",
+          "category": "dps",
+          "weapon": "Malevolent Locus",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - FLAMEWALKER STAFF",
+          "category": "dps",
+          "weapon": "Flamewalker Staff",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - FORCEPULSE BRACERS",
+          "category": "dps",
+          "weapon": "Forcepulse Bracers",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - RED SPEAR",
+          "category": "dps",
+          "weapon": "T8 Trinity Spear",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 3,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "C - HELLSPAWN STAFF",
+          "category": "dps",
+          "weapon": "Hellspawn Staff",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Cultist Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 4,
+              "w": 4,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - RED-ORANGE STAFF",
+          "category": "dps",
+          "weapon": "T8 Cursed Staff",
+          "offhand": "Blueflame Torch",
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - BATTLE BRACERS",
+          "category": "dps",
+          "weapon": "Battle Bracers",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - HELLFIRE HANDS",
+          "category": "dps",
+          "weapon": "Hellfire Hands",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 4,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - FIRE STAFF",
+          "category": "dps",
+          "weapon": "Fire Staff",
+          "offhand": "Cryptcandle",
+          "head": "Druid Cowl",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - ORANGE TRIDENT STAFF",
+          "category": "dps",
+          "weapon": "T8 Fire Staff",
+          "offhand": "Cryptcandle",
+          "head": "Druid Cowl",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - GRAILSEEKER",
+          "category": "dps",
+          "weapon": "Grailseeker",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Caerleon Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "C - WHISPERING BOW",
+          "category": "dps",
+          "weapon": "Whispering Bow",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Druid Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Morgana Cape",
+          "food": "T8 Beef Stew",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 3,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Tier C in the tracking tier list."
+        },
+        {
+          "role": "S - FORGEBARK STAFF",
+          "category": "healer",
+          "weapon": "Forgebark Staff",
+          "offhand": "Celestial Censer",
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier S in the tracking tier list."
+        },
+        {
+          "role": "A - HALLOWFALL",
+          "category": "healer",
+          "weapon": "Hallowfall",
+          "offhand": "Mistcaller",
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - LIFETOUCH STAFF",
+          "category": "healer",
+          "weapon": "Lifetouch Staff",
+          "offhand": "Mistcaller",
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "A - HOLY STAFF",
+          "category": "healer",
+          "weapon": "Holy Staff",
+          "offhand": "Mistcaller",
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier A in the tracking tier list."
+        },
+        {
+          "role": "B - REDEMPTION STAFF",
+          "category": "healer",
+          "weapon": "Redemption Staff",
+          "offhand": null,
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - FALLEN STAFF",
+          "category": "healer",
+          "weapon": "Fallen Staff",
+          "offhand": null,
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier B in the tracking tier list."
+        },
+        {
+          "role": "B - GREAT HOLY STAFF",
+          "category": "healer",
+          "weapon": "Great Holy Staff",
+          "offhand": null,
+          "head": "Specter Hood",
+          "chest": "Royal Jacket",
+          "shoes": "Cultist Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Pork Omelette",
+          "potion": "T3.1 Calming Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 1
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p": 3
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "Royal Robe (R3 P1)"
+          ],
+          "notes": "Tier B in the tracking tier list."
+        }
+      ]
+    },
+    {
+      "id": "arenas",
+      "name": "BUILDS ARENAS",
+      "content": "arena",
+      "style": "",
+      "notes": "Icon-only image with five builds and no role labels: every item is a best guess from the icon. A second image (a public 2025-12 arena tier list by a content creator) was not transcribed: icons too small to read.",
+      "builds": [
+        {
+          "role": "ALABARDA",
+          "category": "dps",
+          "weapon": "T8 Halberd",
+          "offhand": null,
+          "head": "T8 Stalker Hood",
+          "chest": "T7 Royal Armor",
+          "shoes": "T7 Mistwalker Shoes",
+          "cape": "T8 Thetford Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Sandals of Purity"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon."
+        },
+        {
+          "role": "MAZA",
+          "category": "tank",
+          "weapon": "T8 Mace",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T7 Judicator Armor",
+          "shoes": "T7 Duskweaver Boots",
+          "cape": "T8 Bridgewatch Cape",
+          "food": "T7 Avalonian Mutton Sandwich",
+          "potion": "T8 Hellfire Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Caerleon Cape"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon."
+        },
+        {
+          "role": "ARCO",
+          "category": "dps",
+          "weapon": "T8 Longbow",
+          "offhand": null,
+          "head": "T8 Mercenary Hood",
+          "chest": "T8 Dragonslayer Jacket",
+          "shoes": "T7 Hunter Shoes",
+          "cape": "T8 Thetford Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Resistance Potion",
+          "mount": null,
+          "notes": "No role label on the image; role named from the weapon icon."
+        },
+        {
+          "role": "ARMA AZUL",
+          "category": "dps",
+          "weapon": "T8 Rotcaller Staff",
+          "offhand": "T8 Mistcaller",
+          "head": "T8 Knight Helmet",
+          "chest": "T7 Mercenary Jacket",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T8 Thetford Cape",
+          "food": "T8 Avalonian Beef Stew",
+          "potion": "T7 Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "T8 Dragonslayer Jacket"
+          ],
+          "notes": "No role label on the image; role named from the weapon icon."
+        },
+        {
+          "role": "INFORTUNIO",
+          "category": "healer",
+          "weapon": "T8 Blight Staff",
+          "offhand": null,
+          "head": "T8 Graveguard Helmet",
+          "chest": "T8 Dragonslayer Jacket",
+          "shoes": "T8 Mercenary Shoes",
+          "cape": "T8 Lymhurst Cape",
+          "food": "T7 Dusthole Crab Omelette",
+          "potion": "T7 Major Resistance Potion",
+          "mount": null,
+          "notes": "No role label on the image; role named from the weapon icon."
+        }
+      ]
+    },
+    {
+      "id": "arenas-tier-2025-12",
+      "name": "ARENAS TIER LIST 2025-12",
+      "content": "arena",
+      "style": "",
+      "notes": "Public arena tier list (2025-12) shared in the guild; source graphic by a content creator. Rows are listed best first within each role. Image is very small: every item is a best guess from the icon.",
+      "builds": [
+        {
+          "role": "TANK 1",
+          "category": "tank",
+          "weapon": "Heavy Mace",
+          "offhand": null,
+          "head": "Cowl of Purity",
+          "chest": "Judicator Armor",
+          "shoes": "Demon Boots",
+          "cape": "Smuggler Cape",
+          "food": "Avalonian Pork Omelette",
+          "potion": "Hellfire Potion",
+          "mount": null,
+          "swaps": [
+            "Polehammer",
+            "Helmet of Valor",
+            "Stalker Hood",
+            "Bridgewatch Cape"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "TANK 2",
+          "category": "tank",
+          "weapon": "Mace",
+          "offhand": null,
+          "head": "Assassin Hood",
+          "chest": "Judicator Armor",
+          "shoes": "Duskweaver Boots",
+          "cape": "Bridgewatch Cape",
+          "food": "Avalonian Pork Omelette",
+          "potion": "Hellfire Potion",
+          "mount": null,
+          "swaps": [],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "MDPS 1",
+          "category": "dps",
+          "weapon": "Ravenstrike Cestus",
+          "offhand": null,
+          "head": "Cowl of Purity",
+          "chest": "Royal Armor",
+          "shoes": "Shoes of Tenacity",
+          "cape": "Smuggler Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Stalker Hood",
+            "Sandals of Purity",
+            "Caerleon Cape"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "MDPS 2",
+          "category": "dps",
+          "weapon": "Halberd",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Royal Armor",
+          "shoes": "Mistwalker Shoes",
+          "cape": "Thetford Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Cowl of Purity",
+            "Helmet of Valor",
+            "Stalker Shoes"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "MDPS 3",
+          "category": "dps",
+          "weapon": "Glaive",
+          "offhand": null,
+          "head": "Stalker Hood",
+          "chest": "Royal Armor",
+          "shoes": "Mistwalker Shoes",
+          "cape": "Thetford Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Helmet of Valor"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "RDPS 1",
+          "category": "dps",
+          "weapon": "Lightcaller",
+          "offhand": null,
+          "head": "Feyscale Hat",
+          "chest": "Scholar Robe",
+          "shoes": "Hunter Shoes",
+          "cape": "Caerleon Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Helmet of Valor",
+            "Mercenary Hood"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "RDPS 2",
+          "category": "dps",
+          "weapon": "Wild Staff",
+          "offhand": null,
+          "head": "Graveguard Helmet",
+          "chest": "Dragonslayer Jacket",
+          "shoes": "Hunter Shoes",
+          "cape": "Caerleon Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "Druid Robe",
+            "Mercenary Shoes"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "RDPS 3",
+          "category": "dps",
+          "weapon": "T8 Rotcaller Staff",
+          "offhand": "Mistcaller",
+          "head": "Helmet of Valor",
+          "chest": "Dragonslayer Jacket",
+          "shoes": "Hunter Shoes",
+          "cape": "Thetford Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Knight Helmet",
+            "Mercenary Hood",
+            "Druid Cowl",
+            "Dragonslayer Shoes",
+            "Mercenary Shoes"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "RDPS 4",
+          "category": "dps",
+          "weapon": "Hellspawn Staff",
+          "offhand": null,
+          "head": "Helmet of Valor",
+          "chest": "Hunter Jacket",
+          "shoes": "Hunter Shoes",
+          "cape": "Caerleon Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Knight Helmet",
+            "Mercenary Hood",
+            "Scholar Robe"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "RDPS 5",
+          "category": "dps",
+          "weapon": "Longbow",
+          "offhand": null,
+          "head": "Mercenary Hood",
+          "chest": "Dragonslayer Jacket",
+          "shoes": "Hunter Shoes",
+          "cape": "Thetford Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Mercenary Shoes"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "RDPS 6",
+          "category": "dps",
+          "weapon": "Malevolent Locus",
+          "offhand": null,
+          "head": "Druid Cowl",
+          "chest": "Dragonslayer Jacket",
+          "shoes": "Hunter Shoes",
+          "cape": "Lymhurst Cape",
+          "food": "Avalonian Beef Stew",
+          "potion": "Major Resistance Potion",
+          "mount": null,
+          "swaps": [
+            "Mercenary Shoes",
+            "Thetford Cape"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "HEALER 1",
+          "category": "healer",
+          "weapon": "Blight Staff",
+          "offhand": null,
+          "head": "Graveguard Helmet",
+          "chest": "Dragonslayer Jacket",
+          "shoes": "Mercenary Shoes",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Dusthole Crab Omelette",
+          "potion": "Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "Fort Sterling Cape"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        },
+        {
+          "role": "HEALER 2",
+          "category": "healer",
+          "weapon": "Redemption Staff",
+          "offhand": null,
+          "head": "Mercenary Hood",
+          "chest": "Dragonslayer Jacket",
+          "shoes": "Hunter Shoes",
+          "cape": "Lymhurst Cape",
+          "food": "T7 Dusthole Crab Omelette",
+          "potion": "Major Energy Potion",
+          "mount": null,
+          "swaps": [
+            "Knight Helmet",
+            "Royal Cowl",
+            "Robe of Purity",
+            "Mercenary Shoes",
+            "Dragonslayer Shoes",
+            "Fort Sterling Cape",
+            "Cleansing Potion"
+          ],
+          "notes": "Alternatives shown side by side on the tier list are in swaps."
+        }
+      ]
+    }
+  ]
+}
