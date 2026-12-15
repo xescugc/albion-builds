@@ -29,3 +29,8 @@ test('old links (#q=… and #view=matrix) still work', () => {
   assert.deepEqual(Router.parse('#q=maracas&tree=Mace'), { view: 'search', q: 'maracas', filters: { tree: 'Mace' } });
   assert.deepEqual(Router.parse('#view=matrix'), { view: 'matrix' });
 });
+
+test('a malformed escape in the hash is "not found", not a crash', () => {
+  assert.deepEqual(Router.parse('#/tree/100%'), { view: 'notfound' });
+  assert.deepEqual(Router.parse('#/comp/%E0%A4%A'), { view: 'notfound' });
+});

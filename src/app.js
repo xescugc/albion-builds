@@ -21,7 +21,10 @@
   const SPELL_SLOTS = { weapon: 'Arma', head: 'Casco', chest: 'Pecho', shoes: 'Botas' };
 
   let rows = [];
-  let comps = {};
+  let comps = Object.create(null);
+  // Scroll position per screen, so Back returns to where you were in a long list.
+  const scrolls = Object.create(null);
+  let shownHash = null;
 
   const label = (map, v) => map[v] || v;
   const go = (route) => Router.format(route);
@@ -44,9 +47,9 @@
     const url = Items.icon(name, size || 64);
     if (!url) return null;
     const img = el('img');
+    img.loading = 'lazy';
     img.src = url;
     img.alt = name;
-    img.loading = 'lazy';
     img.addEventListener('error', () => { img.hidden = true; });
     return img;
   }
@@ -287,6 +290,8 @@
   // ---- routing -----------------------------------------------------------
 
   function render() {
+    if (shownHash !== null) scrolls[shownHash] = window.scrollY;
+    shownHash = location.hash;
     const route = Router.parse(location.hash);
     const isSearch = route.view === 'search';
     $('#search').hidden = !isSearch;
@@ -309,10 +314,11 @@
       case 'comp': view = comp(route.compId); break;
       case 'build': view = build(route.compId, route.index); break;
       case 'matrix': view = matrixView(); break;
+      case 'notfound': view = notFound(); break;
       default: view = home();
     }
     $('#app').replaceChildren(...view);
-    window.scrollTo(0, 0);
+    window.scrollTo(0, scrolls[location.hash] || 0);
   }
 
   async function init() {
@@ -345,6 +351,7 @@
       FILTERS.forEach((k) => { $('#f-' + k).value = ''; });
       renderSearchResults();
     });
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('hashchange', render);
     render();
   }

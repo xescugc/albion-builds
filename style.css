@@ -27,6 +27,7 @@ h2 { font-size: 1.05rem; margin: 1.25rem 1rem .5rem; }
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .6rem; min-height: 56px;
 }
 .tile:hover, .row:hover, .chip:hover { border-color: var(--accent); }
+.tile span { min-width: 0; overflow-wrap: anywhere; }
 .tile b { display: block; }
 .tile small { color: var(--muted); }
 .tile img { width: 40px; height: 40px; flex: none; }

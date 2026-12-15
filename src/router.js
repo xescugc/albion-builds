@@ -23,7 +23,12 @@
       return { view: 'home' };
     }
     const qAt = h.indexOf('?');
-    const path = (qAt === -1 ? h : h.slice(0, qAt)).split('/').filter(Boolean).map(decodeURIComponent);
+    let path;
+    try {
+      path = (qAt === -1 ? h : h.slice(0, qAt)).split('/').filter(Boolean).map(decodeURIComponent);
+    } catch (e) {
+      return { view: 'notfound' }; // malformed %-escape (hand-edited or cut link)
+    }
     const query = new URLSearchParams(qAt === -1 ? '' : h.slice(qAt + 1));
     const [view, a, b] = path;
     if (view === 'tree' && a) return { view: 'tree', tree: a };
