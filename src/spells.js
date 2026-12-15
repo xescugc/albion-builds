@@ -1505,5 +1505,15 @@
     return (m && WEAPON_E[m[1]]) || null;
   };
 
-  return { es: es, en: en, icon: icon, weaponE: weaponE, TABLE: TABLE };
+  // Ability slots each item has in game: weapons Q, W, E and a passive; armor an active
+  // and a passive; plate chests a second passive ("p2"). Offhands and capes have none here.
+  const slots = (item, itemId) => {
+    if (!itemId) return [];
+    if (item === 'weapon') return ['q', 'w', 'e', 'p'];
+    if (item === 'chest' && /_ARMOR_PLATE/.test(itemId)) return ['a', 'p', 'p2'];
+    if (item === 'head' || item === 'chest' || item === 'shoes') return ['a', 'p'];
+    return [];
+  };
+
+  return { es: es, en: en, icon: icon, weaponE: weaponE, slots: slots, TABLE: TABLE };
 });

@@ -324,28 +324,35 @@
       const m = /^([a-z]2?)(?:_or(\d*))?$/.exec(k) || [k, k];
       return RANK.indexOf(m[1]) * 10 + (m[2] === undefined ? 0 : 1 + (Number(m[2]) || 0));
     };
-    Object.keys(ab).forEach((k) => {
-      const sorted = {};
-      Object.keys(ab[k]).sort((x, y) => rank(x) - rank(y)).forEach((x) => { sorted[x] = ab[k][x]; });
-      ab[k] = sorted;
-    });
-    const lines = ABILITY_ITEMS.filter((k) => ab[k] && r[k]);
+    // Slots the item has in game but the sheet gives no ability for show a "?" circle.
+    const lines = ABILITY_ITEMS.filter((k) => r[k] && Spells.slots(k, Items.id(r[k])).length);
     if (!lines.length) return null;
     const panel = add(el('div', 'spells'), el('h2', null, 'Habilidades'));
     lines.forEach((k) => {
+      const have = ab[k] || {};
+      const bases = Object.keys(have).map((x) => x.replace(/_or\d*$/, ''));
+      const keys = Object.keys(have).concat(Spells.slots(k, Items.id(r[k])).filter((x) => !bases.includes(x)));
+      keys.sort((x, y) => rank(x) - rank(y));
       const line = el('div', 'sline');
       line.appendChild(cell('si item', Items.icon(r[k], 128), itemName(k, r[k]), caption));
       line.appendChild(el('span', 'arrow', '›'));
-      Object.keys(ab[k]).forEach((key) => {
-        const id = ab[k][key];
-        const es = Spells.es(id) || id;
-        const en = Spells.en(id);
+      keys.forEach((key) => {
+        const id = have[key];
         const isAlt = /_or\d*$/.test(key);
         const base = key.replace(/_or\d*$/, '').replace(/^p2$/, 'p');
-        const alt = isAlt ? ' (alternativa)' : '';
-        const name = ABILITY_LABEL[base] + alt + ': ' + (en && en !== es ? es + ' · ' + en : es);
-        const c = cell('si' + (base === 'p' ? ' passive' : '') + (alt ? ' alt' : ''), Spells.icon(id, 128), name, caption);
         const letter = base === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[base];
+        const shape = base === 'p' ? ' passive' : '';
+        let c;
+        if (!id) {
+          c = cell('si unknown' + shape, null, ABILITY_LABEL[base] + ': sin datos en la hoja', caption);
+          c.appendChild(el('span', 'q', '?'));
+        } else {
+          const es = Spells.es(id) || id;
+          const en = Spells.en(id);
+          const alt = isAlt ? ' (alternativa)' : '';
+          const name = ABILITY_LABEL[base] + alt + ': ' + (en && en !== es ? es + ' · ' + en : es);
+          c = cell('si' + shape + (isAlt ? ' alt' : ''), Spells.icon(id, 128), name, caption);
+        }
         if (letter) c.appendChild(el('small', null, letter));
         line.appendChild(c);
       });

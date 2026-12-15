@@ -165,3 +165,6 @@ button { cursor: pointer; }
   .acts { grid-template-columns: 1fr; } .compcard .wstrip img { width: 46px; height: 46px; }
   .emblem, .emblem img { width: 64px; height: 64px; } .mono { width: 60px; height: 60px; }
 }
+/* An ability the sheet doesn't give: a "?" circle in its slot. */
+.si.unknown { border-style: dashed; display: inline-flex; align-items: center; justify-content: center; }
+.si.unknown .q { font-size: 2.2rem; font-weight: 700; color: var(--muted, #888); line-height: 1; }

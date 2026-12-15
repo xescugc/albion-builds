@@ -20,3 +20,14 @@ test('weaponE gives the fixed E ability of a weapon, any tier or enchant', () =>
   assert.equal(Spells.weaponE('T8_HEAD_PLATE_SET1'), null);
   assert.equal(Spells.weaponE(null), null);
 });
+
+test('slots lists the ability slots an item has in game, in game order', () => {
+  assert.deepEqual(Spells.slots('weapon', 'T8_2H_GLAIVE'), ['q', 'w', 'e', 'p']);
+  assert.deepEqual(Spells.slots('head', 'T8_HEAD_PLATE_SET1'), ['a', 'p']);
+  assert.deepEqual(Spells.slots('shoes', 'T8_SHOES_CLOTH_SET1'), ['a', 'p']);
+  assert.deepEqual(Spells.slots('chest', 'T8_ARMOR_CLOTH_SET1'), ['a', 'p']);
+  assert.deepEqual(Spells.slots('chest', 'T7_ARMOR_PLATE_SET3@1'), ['a', 'p', 'p2']);
+  assert.deepEqual(Spells.slots('chest', 'T7_ARMOR_PLATE_ROYAL'), ['a', 'p', 'p2']);
+  assert.deepEqual(Spells.slots('offhand', 'T8_OFF_SHIELD'), []);
+  assert.deepEqual(Spells.slots('chest', null), []);
+});
