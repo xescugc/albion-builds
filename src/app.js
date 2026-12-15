@@ -241,7 +241,16 @@
 
   // Right-hand panel: one line per item with the abilities to pick on it.
   function abilityPanel(r, caption) {
-    const ab = r.abilities || {};
+    const ab = Object.assign({}, r.abilities || {});
+    // The weapon's E is fixed by the game, so it is filled in for every build.
+    const e = r.weapon && Spells.weaponE(Items.id(r.weapon));
+    if (e) {
+      const w = ab.weapon || {};
+      ab.weapon = {};
+      ['q', 'w'].forEach((k) => { if (w[k]) ab.weapon[k] = w[k]; });
+      ab.weapon.e = e;
+      Object.keys(w).forEach((k) => { if (!(k in ab.weapon)) ab.weapon[k] = w[k]; });
+    }
     const lines = ABILITY_ITEMS.filter((k) => ab[k] && r[k]);
     if (!lines.length) return null;
     const panel = add(el('div', 'spells'), el('h2', null, 'Habilidades'));

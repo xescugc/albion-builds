@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate src/spells.js (names of the abilities used in data/builds.json) from the ao-data dumps.
 
-Usage: python3 -I tools/gen-spells.py SPELLS_JSON LOCALIZATION_JSON data/builds.json > src/spells.js
+Usage: python3 -I tools/gen-spells.py ITEMS_RAW_JSON SPELLS_JSON LOCALIZATION_JSON data/builds.json > src/spells.js
 
+  ITEMS_RAW_JSON     https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/items.json
   SPELLS_JSON        https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/spells.json
   LOCALIZATION_JSON  https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/localization.json
 """
@@ -14,7 +15,38 @@ def lst(x):
     return x if isinstance(x, list) else ([x] if x else [])
 
 
-def main(spells_path, loc_path, data_path):
+def weapon_e(items_path):
+    """T8 weapon id -> its E ability (spell list slot 3), following @reference inheritance."""
+    with open(items_path, encoding='utf-8') as f:
+        raw = json.load(f)['items']
+    items = {}
+    for v in raw.values():
+        for x in (lst(v) if isinstance(v, (list, dict)) else []):
+            if isinstance(x, dict) and '@uniquename' in x:
+                items[x['@uniquename']] = x
+
+    def spells(uid, depth=0):
+        x = items.get(uid)
+        if not x or depth > 10:
+            return []
+        csl = x.get('craftingspelllist') or {}
+        out = spells(csl['@reference'], depth + 1) if csl.get('@reference') else []
+        gone = {r['@uniquename'] for r in lst(csl.get('removespell'))}
+        out = [s for s in out if s[0] not in gone]
+        return out + [(c['@uniquename'], c.get('@slots')) for c in lst(csl.get('craftspell'))]
+
+    table = {}
+    for uid in items:
+        if not uid.startswith('T8_') or ('_MAIN_' not in uid and '_2H_' not in uid) or '@' in uid:
+            continue
+        es = [s for s, slot in spells(uid) if slot == '3']
+        if len(es) == 1:
+            table[uid[3:]] = es[0]
+    return table
+
+
+def main(items_path, spells_path, loc_path, data_path):
+    weapon = weapon_e(items_path)
     with open(data_path, encoding='utf-8') as f:
         data = json.load(f)
     used = set()
@@ -22,6 +54,7 @@ def main(spells_path, loc_path, data_path):
         for b in c['builds']:
             for slot in (b.get('abilities') or {}).values():
                 used.update(slot.values())
+    used.update(weapon.values())
     with open(spells_path, encoding='utf-8') as f:
         sp = json.load(f)['spells']
     tags = {}
@@ -50,6 +83,8 @@ def main(spells_path, loc_path, data_path):
     print("})(typeof self !== 'undefined' ? self : this, function () {")
     print("  'use strict';")
     print('  const TABLE = ' + json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=2).replace('\n', '\n  ') + ';')
+    print('  // Weapon id without tier or enchant -> its fixed E ability.')
+    print('  const WEAPON_E = ' + json.dumps(dict(sorted((k, v) for k, v in weapon.items() if v in table)), indent=2).replace('\n', '\n  ') + ';')
     print(JS_TAIL, end='')
 
 
@@ -58,9 +93,14 @@ JS_TAIL = r"""
   const en = (id) => (TABLE[id] ? TABLE[id][1] : null);
   const icon = (id, size) => (TABLE[id] ? 'https://render.albiononline.com/v1/spell/' + id + '.png?size=' + (size || 64) : null);
 
-  return { es: es, en: en, icon: icon, TABLE: TABLE };
+  const weaponE = (itemId) => {
+    const m = /^T\d_(.+?)(@\d)?$/.exec(itemId || '');
+    return (m && WEAPON_E[m[1]]) || null;
+  };
+
+  return { es: es, en: en, icon: icon, weaponE: weaponE, TABLE: TABLE };
 });
 """
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    main(*sys.argv[1:5])

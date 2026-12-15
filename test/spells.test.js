@@ -12,3 +12,11 @@ test('ability icon from the render service', () => {
   assert.equal(Spells.icon('SPEAR_LUNGE'), 'https://render.albiononline.com/v1/spell/SPEAR_LUNGE.png?size=64');
   assert.equal(Spells.icon('NOPE'), null);
 });
+
+test('weaponE gives the fixed E ability of a weapon, any tier or enchant', () => {
+  assert.equal(Spells.weaponE('T8_2H_GLAIVE'), 'SHOVEL');
+  assert.equal(Spells.weaponE('T6_MAIN_MACE@2'), 'MACELEAP');
+  assert.equal(Spells.es(Spells.weaponE('T7_2H_LONGBOW')), 'Lluvia de flechas');
+  assert.equal(Spells.weaponE('T8_HEAD_PLATE_SET1'), null);
+  assert.equal(Spells.weaponE(null), null);
+});

@@ -10,9 +10,81 @@
       "Imagen posterior",
       "After Image"
     ],
+    "AIR_RAID": [
+      "Furia del Cielo",
+      "Sky's Fury"
+    ],
+    "ARCANECORRIDOR": [
+      "Pasillo del tiempo",
+      "Time Corridor"
+    ],
+    "ARCANEORB2": [
+      "Orbe arcano",
+      "Arcane Orb"
+    ],
+    "ARCANE_METEOR": [
+      "Esfera oscura",
+      "Dark Sphere"
+    ],
+    "AREAOFDECAY": [
+      "Área de putrefacción",
+      "Area of Decay"
+    ],
+    "ARROWRAIN": [
+      "Lluvia de flechas",
+      "Rain of Arrows"
+    ],
+    "AXETHROW": [
+      "Bandido de sangre",
+      "Blood Bandit"
+    ],
+    "AXEWHIRLWIND2": [
+      "Torbellino",
+      "Whirlwind"
+    ],
+    "BACK_SLASH": [
+      "Remate despiadado",
+      "Merciless Finish"
+    ],
+    "BLACKHOLE": [
+      "Agujero negro",
+      "Black Hole"
+    ],
+    "BLADE_AREA": [
+      "Corriente desalmada",
+      "Soulless Stream"
+    ],
+    "BLAZING_GEYSER": [
+      "Géiser ardiente",
+      "Blazing Geyser"
+    ],
+    "BLESSED_MACES": [
+      "Aurora bendita",
+      "Blessed Aurora"
+    ],
+    "BLOODTHIRSTYBLADE": [
+      "Cuchilla sanguinaria",
+      "Bloodthirsty Blade"
+    ],
+    "BLOOD_BLADE": [
+      "Ritual de sangre",
+      "Blood Ritual"
+    ],
+    "BOULDER_TOSS": [
+      "Roca infernal",
+      "Infernal Boulder"
+    ],
+    "BRIEROFLIFE": [
+      "Armadura viviente",
+      "Living Armor"
+    ],
     "BURNINGARROWS": [
       "Flechas explosivas",
       "Explosive Arrows"
+    ],
+    "CELESTIAL_SPHERE": [
+      "Esfera celestial",
+      "Celestial Sphere"
     ],
     "CHARGE_IN": [
       "Embestida aplastante",
@@ -22,41 +94,317 @@
       "Carga cepo",
       "Snare Charge"
     ],
+    "CIRCLEOFLIFE": [
+      "Ciclo de vida",
+      "Circle of Life"
+    ],
+    "CLAYMORECHARGE": [
+      "Carga",
+      "Charge"
+    ],
+    "CLAYMORESLASH": [
+      "Golpe intrépido",
+      "Fearless Strike"
+    ],
     "CLEANSE_DASH": [
       "Libérate",
       "Break Free"
+    ],
+    "COMBATSTAFF_SLASH": [
+      "Hoja fatal",
+      "Fatal Blade"
+    ],
+    "CONEPUNCH2": [
+      "Carrera Imparable",
+      "Unstoppable Rush"
+    ],
+    "CROSSBOW_ARMORPIERCER": [
+      "Flecha arrebatadora",
+      "Sweeping Bolt"
+    ],
+    "CROSSBOW_CONE_ULTIMATE": [
+      "Barrera perversa",
+      "Vicious Barrage"
+    ],
+    "CROSSBOW_DIVINE_SHOT": [
+      "Motor divino",
+      "Divine Engine"
+    ],
+    "CRYSTALWAVE": [
+      "Hiperestática",
+      "Hyperstatic"
+    ],
+    "CRYSTALXBOW": [
+      "Destellos",
+      "Flickershots"
+    ],
+    "CRYSTAL_DAGGER_BLADE_RING": [
+      "Anillo de la Muerte",
+      "Ring of Death"
+    ],
+    "CRYSTAL_SCYTHE_DASH_ZONE": [
+      "Asalto implacable",
+      "Relentless Assault"
     ],
     "CURSEBLADE": [
       "Hoz maldita",
       "Cursed Sickle"
     ],
+    "CURSED_WALL": [
+      "Alma angustiada",
+      "Anguished Soul"
+    ],
+    "CURSEULTIMATE": [
+      "Cataclismo",
+      "Cataclysm"
+    ],
+    "CURSE_SKELETON_BARF_FDHR": [
+      "Portaplagas",
+      "Plaguebringer"
+    ],
     "DARKMATTER": [
       "Materia oscura",
       "Dark Matter"
+    ],
+    "DASHDMG": [
+      "Carga temeraria",
+      "Reckless Charge"
+    ],
+    "DASH_KNOCKBACK": [
+      "Golpe elevado",
+      "Soaring Swipe"
+    ],
+    "DEATHCURSE2": [
+      "Maldición letal",
+      "Death Curse"
+    ],
+    "DISEMBOWEL": [
+      "Destripar",
+      "Disembowel"
+    ],
+    "DIVEPUNCH_RISE": [
+      "Golpetazo de halcón",
+      "Falcon Smash"
+    ],
+    "DIVINE_JUMP": [
+      "Intervención divina",
+      "Divine Intervention"
     ],
     "DMG_BLINK": [
       "Destello embravecido",
       "Raging Blink"
     ],
+    "DUALAXE_CRAWLER": [
+      "Corte al ras",
+      "Razor Cut"
+    ],
+    "DUAL_NATURE": [
+      "Naturaleza Dual",
+      "Dual Nature"
+    ],
+    "DUAL_RAPIDFIRE": [
+      "Clímax mortal",
+      "Deathward Climax"
+    ],
+    "DYNAMIC_CURSE": [
+      "Sombra interior",
+      "Inner Shadow"
+    ],
     "EMERGENCY_SHIELD": [
       "Escudo de emergencia",
       "Emergency Shield"
+    ],
+    "ENFEEBLEBLADES": [
+      "Cuchillas debilitantes",
+      "Enfeeble Blades"
+    ],
+    "EXECUTEDAGGER": [
+      "Rebanacuellos",
+      "Slit Throat"
+    ],
+    "EXPLODING_SHOT": [
+      "Disparo explosivo",
+      "Exploding Shot"
+    ],
+    "FIREPHOENIX": [
+      "Fénix llameante",
+      "Flaming Phoenix"
+    ],
+    "FLAMEDASH": [
+      "Combustión Espontánea",
+      "Spontaneous Combustion"
+    ],
+    "FLAMEPILLAR": [
+      "Pilar de fuego",
+      "Flame Pillar"
+    ],
+    "FLAMETORNADO": [
+      "Tornado de fuego",
+      "Flame Tornado"
     ],
     "FORCESHIELD": [
       "Escudo de fuerza",
       "Force Shield"
     ],
+    "FREEZINGWIND": [
+      "Viento helado",
+      "Freezing Wind"
+    ],
+    "FROST_TARGETED_CHANNEL": [
+      "Descarga ártica",
+      "Arctic Volley"
+    ],
+    "FROST_ULTIMATE": [
+      "Cristal de hielo",
+      "Ice Crystal"
+    ],
+    "FROZEN_CRYSTAL": [
+      "Prisión glacial",
+      "Glacial Prison"
+    ],
+    "GHOSTSTRIKE": [
+      "Golpe fantasmal",
+      "Ghost Strike"
+    ],
+    "GIANTSTEPS": [
+      "Pasos gigantes",
+      "Giant Steps"
+    ],
+    "GLACIALFIELD": [
+      "Infierno helado",
+      "Frozen Hell"
+    ],
+    "GROUNDBREAKER2": [
+      "Rompetierra",
+      "Groundbreaker"
+    ],
+    "GROUNDMINE": [
+      "Mina explosiva",
+      "Explosive Mine"
+    ],
     "GROUNDSPEAR": [
       "Empalador",
       "Impaler"
+    ],
+    "GROWING_PUNCH": [
+      "Trituratierra",
+      "Earth Crusher"
+    ],
+    "HAIL_MULTI_1": [
+      "Granizo",
+      "Hail"
+    ],
+    "HALBERDSMASH": [
+      "Golpe inmovilizador",
+      "Rooting Smash"
+    ],
+    "HAMMERTACKLE": [
+      "Placaje",
+      "Tackle"
+    ],
+    "HAMMERWHIRLWIND2": [
+      "Rompe tierra",
+      "Earth Shatter"
+    ],
+    "HAWK_SHOT_MULTI1": [
+      "Halcón translúcido",
+      "Lucent Hawk"
+    ],
+    "HELL_ARROW": [
+      "Flecha demoníaca",
+      "Demon Arrow"
+    ],
+    "HOLYDESPERATEPRAYER2": [
+      "Oración desesperada",
+      "Desperate Prayer"
+    ],
+    "HOLYEXPLOSION": [
+      "Explosión sagrada",
+      "Holy Explosion"
+    ],
+    "HOLYSHIELD": [
+      "Protección divina",
+      "Divine Protection"
+    ],
+    "HOLYTOUCH": [
+      "Toque sagrado",
+      "Holy Touch"
+    ],
+    "HOLY_DISPEL": [
+      "Santificación",
+      "Sanctify"
+    ],
+    "HOLY_ULTIMATE": [
+      "Salvación",
+      "Salvation"
+    ],
+    "HUMAN_TORCH": [
+      "Combustión",
+      "Combustion"
+    ],
+    "ICEROCK_EXPLODE": [
+      "Avalancha",
+      "Avalanche"
+    ],
+    "ICESTORM2": [
+      "Tormenta de hielo",
+      "Ice Storm"
+    ],
+    "IMPULSE_PUNCH": [
+      "Colapso gravitacional",
+      "Gravitational Collapse"
+    ],
+    "INVULNERABILITY": [
+      "Rayo protector",
+      "Protective Beam"
+    ],
+    "LANCE_CHARGE": [
+      "Ruptura",
+      "Breakthrough"
+    ],
+    "LETHAL_CLEAVER": [
+      "Después del shock",
+      "Aftershock"
     ],
     "LIFESAVIOR": [
       "Espíritu infinito",
       "Everlasting Spirit"
     ],
+    "LIGHTNING_ARROW": [
+      "Tormenta furiosa",
+      "Raging Storm"
+    ],
+    "MACELEAP": [
+      "Salto profundo",
+      "Deep Leap"
+    ],
+    "MACE_CRYSTAL_FRAGMENT_STORM": [
+      "Ojo de la Tormenta",
+      "Eye of the Storm"
+    ],
+    "MAGMASPHERE": [
+      "Esfera de magma",
+      "Magma Sphere"
+    ],
+    "MAJESTIC_SMASH": [
+      "Golpe majestuoso",
+      "Majestic Smash"
+    ],
     "MANADRAIN": [
       "Fuente de energía",
       "Energy Source"
+    ],
+    "METEOR": [
+      "Meteoro",
+      "Meteor"
+    ],
+    "MIGHTYBLOW": [
+      "Golpe poderoso",
+      "Mighty Blow"
+    ],
+    "MIGHTYSWING": [
+      "Corte creciente",
+      "Crescent Slash"
     ],
     "MULTISHOT2": [
       "Multidisparo",
@@ -65,6 +413,10 @@
     "NATURERESILIENCE": [
       "Protección de la naturaleza",
       "Protection of Nature"
+    ],
+    "NATURE_ULTIMATE_SINGLE": [
+      "Semilla espiritual",
+      "Spiritual Seed"
     ],
     "PASSIVE_AASPEEDCHANCE_SPEAR": [
       "Velocidad de auto ataques",
@@ -110,13 +462,61 @@
       "Dureza",
       "Toughness"
     ],
+    "PRIMALSLAM": [
+      "Fuerza de la naturaleza",
+      "Force of Nature"
+    ],
+    "PUMMELING_STRIKES": [
+      "Cien puñetazos",
+      "Hundred Striking Fists"
+    ],
+    "PUNCHCOMBO": [
+      "Golpe devastador",
+      "Devastating Strike"
+    ],
     "PURGINGSHIELD2": [
       "Escudo purgador",
       "Purging Shield"
     ],
+    "PYROBLAST_SKILLSHOT": [
+      "Pirorráfaga",
+      "Pyroblast"
+    ],
+    "QSWHIRLWIND": [
+      "Huracán",
+      "Hurricane"
+    ],
+    "QS_CRYSTAL_COMBO": [
+      "Doble fantasma",
+      "Phantom Twin"
+    ],
+    "QS_SLOWROPE": [
+      "Rocas místicas",
+      "Mystic Rocks"
+    ],
+    "RAM_CHARGE": [
+      "Salto bomba",
+      "Ground Pound"
+    ],
+    "RAPIERSTAB": [
+      "Arremetida acuchilladora",
+      "Lunging Stabs"
+    ],
     "REJUVENATION": [
       "Rejuvenecimiento",
       "Rejuvenation"
+    ],
+    "RENDINGSWING": [
+      "Desgarrar",
+      "Tear Apart"
+    ],
+    "ROOTFIELD": [
+      "Gravitas",
+      "Gravitas"
+    ],
+    "ROTTENVINES": [
+      "Naturaleza elevada",
+      "Elevated Nature"
     ],
     "SACRED_GROUND": [
       "Tierra sagrada",
@@ -126,27 +526,320 @@
       "Sacrificio",
       "Sacrifice"
     ],
+    "SCYTHESWING": [
+      "Segada sangrienta",
+      "Bloody Reap"
+    ],
     "SELF_CLEANSE": [
       "Purificación",
       "Cleanse"
+    ],
+    "SHAPESHIFT_AVALONIAN_EAGLE": [
+      "Transformación de Ave del alba",
+      "Dawnbird Transformation"
+    ],
+    "SHAPESHIFT_BEAR": [
+      "Transformación de Espíritu de oso",
+      "Spirit Bear Transformation"
+    ],
+    "SHAPESHIFT_CRYSTAL_COBRA": [
+      "Transformación de Cobra de Cristal",
+      "Crystal Cobra Transformation"
+    ],
+    "SHAPESHIFT_ENT": [
+      "Transformación de Silvano",
+      "Sylvian Transformation"
+    ],
+    "SHAPESHIFT_IMP": [
+      "Transformación de Diablillo de fuego infernal",
+      "Hellfire Imp Transformation"
+    ],
+    "SHAPESHIFT_PANTHER": [
+      "Transformación de Pantera sombría",
+      "Shadow Panther Transformation"
+    ],
+    "SHAPESHIFT_ROCK_ELEMENTAL": [
+      "Transformación de Gólem de piedra rúnica",
+      "Runestone Golem Transformation"
+    ],
+    "SHAPESHIFT_WEREWOLF": [
+      "Transformación de Hombre lobo",
+      "Werewolf Transformation"
+    ],
+    "SHOCKWAVE": [
+      "Cuervo de Morgana",
+      "Morgana Raven"
+    ],
+    "SHOVEL": [
+      "Arrojar",
+      "Fling"
+    ],
+    "SHRIEKMACE": [
+      "Aullido de batalla",
+      "Battle Howl"
+    ],
+    "SHRINKINGSMASH": [
+      "Maldición reductora",
+      "Shrinking Curse"
+    ],
+    "SKILLSHOT_STUN": [
+      "Flecha mágica",
+      "Magic Arrow"
+    ],
+    "SKULLCURSE": [
+      "Gritos embrujados",
+      "Haunting Screams"
     ],
     "SMELLOFBLOOD": [
       "Agonía mortal",
       "Mortal Agony"
     ],
+    "SNIPESHOT_CROSSBOW": [
+      "Tiro al blanco",
+      "Snipe Shot"
+    ],
+    "SOULSHAKER": [
+      "Agitador de almas",
+      "Soul Shaker"
+    ],
+    "SOUL_LINK": [
+      "Enlace de almas",
+      "Soul Link"
+    ],
+    "SPEARTHROW": [
+      "Lanzamiento de jabalina",
+      "Spear Throw"
+    ],
+    "SPEAR_AOE_FINISHER": [
+      "Filo de la hoja",
+      "Razor's Edge"
+    ],
     "SPEAR_LUNGE": [
       "Golpe acuchillador",
       "Lunging Strike"
     ],
+    "SPEEDARCHER_KITE": [
+      "Aljaba embrujada",
+      "Enchanted Quiver"
+    ],
+    "SPINATTACK": [
+      "Remolino de hojas",
+      "Spinning Blades"
+    ],
+    "SPINNING_SMASH": [
+      "Masacre",
+      "Onslaught"
+    ],
+    "SPIRITANIMAL": [
+      "Espíritu animal",
+      "Spirit Animal"
+    ],
+    "STARFALL_DOT": [
+      "Lluvia de estrellas",
+      "Starfall"
+    ],
     "SUMMONER_CD_REDUCTION": [
       "Meditación",
       "Meditation"
+    ],
+    "SWORD_BERSERK_RUN_RE": [
+      "Rompelímites",
+      "Limitbreaker"
+    ],
+    "TAINTED_STEEL": [
+      "Acero corrupto",
+      "Corrupting Steel"
+    ],
+    "TIME_FREEZE": [
+      "Congelar tiempo",
+      "Time Freeze"
+    ],
+    "TORNADO": [
+      "Tornado",
+      "Tornado"
+    ],
+    "TRIDENTTHROW": [
+      "Tridente espectral",
+      "Spectral Trident"
+    ],
+    "TRIPLECOMBO_DIVEKICK": [
+      "Combinación purificadora",
+      "Purifying Combination"
+    ],
+    "UNDEADARROWS": [
+      "Flechas de muerto viviente",
+      "Undead Arrows"
+    ],
+    "UNDEADHAND": [
+      "Agarrón de muerto viviente",
+      "Grasp of the Undead"
+    ],
+    "VACUUMSLASH": [
+      "Vendetta",
+      "Vendetta"
+    ],
+    "VAULT_ATTACK": [
+      "Salto acorazado",
+      "Vault Leap"
+    ],
+    "VOID": [
+      "El vacío",
+      "The Void"
+    ],
+    "WELLOFLIFE2": [
+      "Refugio vital",
+      "Well Of Life"
     ]
+  };
+  // Weapon id without tier or enchant -> its fixed E ability.
+  const WEAPON_E = {
+    "2H_ARCANESTAFF": "TIME_FREEZE",
+    "2H_ARCANESTAFF_CRYSTAL": "STARFALL_DOT",
+    "2H_ARCANESTAFF_HELL": "ARCANECORRIDOR",
+    "2H_ARCANE_RINGPAIR_AVALON": "ARCANE_METEOR",
+    "2H_AXE": "AXEWHIRLWIND2",
+    "2H_AXE_AVALON": "LETHAL_CLEAVER",
+    "2H_BOW": "SPEEDARCHER_KITE",
+    "2H_BOW_AVALON": "HAWK_SHOT_MULTI1",
+    "2H_BOW_CRYSTAL": "AIR_RAID",
+    "2H_BOW_HELL": "HELL_ARROW",
+    "2H_BOW_KEEPER": "LIGHTNING_ARROW",
+    "2H_CLAWPAIR": "DISEMBOWEL",
+    "2H_CLAYMORE": "CLAYMORECHARGE",
+    "2H_CLAYMORE_AVALON": "MAJESTIC_SMASH",
+    "2H_CLEAVER_HELL": "CLAYMORESLASH",
+    "2H_COMBATSTAFF_MORGANA": "COMBATSTAFF_SLASH",
+    "2H_CROSSBOW": "SNIPESHOT_CROSSBOW",
+    "2H_CROSSBOWLARGE": "CROSSBOW_ARMORPIERCER",
+    "2H_CROSSBOWLARGE_MORGANA": "CROSSBOW_CONE_ULTIMATE",
+    "2H_CROSSBOW_CANNON_AVALON": "CROSSBOW_DIVINE_SHOT",
+    "2H_CURSEDSTAFF": "AREAOFDECAY",
+    "2H_CURSEDSTAFF_MORGANA": "CURSEULTIMATE",
+    "2H_DAGGERPAIR": "EXECUTEDAGGER",
+    "2H_DAGGERPAIR_CRYSTAL": "CRYSTAL_DAGGER_BLADE_RING",
+    "2H_DAGGER_KATAR_AVALON": "BACK_SLASH",
+    "2H_DEMONICSTAFF": "CURSED_WALL",
+    "2H_DIVINESTAFF": "HOLYSHIELD",
+    "2H_DOUBLEBLADEDSTAFF": "DASH_KNOCKBACK",
+    "2H_DOUBLEBLADEDSTAFF_CRYSTAL": "QS_CRYSTAL_COMBO",
+    "2H_DUALAXE_KEEPER": "DUALAXE_CRAWLER",
+    "2H_DUALCROSSBOW_CRYSTAL": "CRYSTALXBOW",
+    "2H_DUALCROSSBOW_HELL": "DUAL_RAPIDFIRE",
+    "2H_DUALHAMMER_HELL": "GIANTSTEPS",
+    "2H_DUALMACE_AVALON": "BLESSED_MACES",
+    "2H_DUALSCIMITAR_UNDEAD": "BLADE_AREA",
+    "2H_DUALSICKLE_UNDEAD": "GHOSTSTRIKE",
+    "2H_DUALSWORD": "SPINATTACK",
+    "2H_ENIGMATICORB_MORGANA": "VOID",
+    "2H_ENIGMATICSTAFF": "INVULNERABILITY",
+    "2H_FIRESTAFF": "FLAMEPILLAR",
+    "2H_FIRESTAFF_HELL": "METEOR",
+    "2H_FIRE_RINGPAIR_AVALON": "FIREPHOENIX",
+    "2H_FLAIL": "ROOTFIELD",
+    "2H_FROSTSTAFF": "HAIL_MULTI_1",
+    "2H_FROSTSTAFF_CRYSTAL": "FROST_TARGETED_CHANNEL",
+    "2H_GLACIALSTAFF": "ICESTORM2",
+    "2H_GLAIVE": "SHOVEL",
+    "2H_GLAIVE_CRYSTAL": "SPEAR_AOE_FINISHER",
+    "2H_HALBERD": "RENDINGSWING",
+    "2H_HALBERD_MORGANA": "SHOCKWAVE",
+    "2H_HAMMER": "HAMMERTACKLE",
+    "2H_HAMMER_AVALON": "SPINNING_SMASH",
+    "2H_HAMMER_CRYSTAL": "CRYSTALWAVE",
+    "2H_HAMMER_UNDEAD": "UNDEADHAND",
+    "2H_HARPOON_HELL": "TAINTED_STEEL",
+    "2H_HOLYSTAFF": "HOLYEXPLOSION",
+    "2H_HOLYSTAFF_CRYSTAL": "HOLY_DISPEL",
+    "2H_HOLYSTAFF_HELL": "HOLY_ULTIMATE",
+    "2H_HOLYSTAFF_UNDEAD": "CELESTIAL_SPHERE",
+    "2H_ICECRYSTAL_UNDEAD": "FROST_ULTIMATE",
+    "2H_ICEGAUNTLETS_HELL": "GLACIALFIELD",
+    "2H_INFERNOSTAFF": "HUMAN_TORCH",
+    "2H_INFERNOSTAFF_MORGANA": "FLAMETORNADO",
+    "2H_IRONCLADEDSTAFF": "QSWHIRLWIND",
+    "2H_IRONGAUNTLETS_HELL": "PUNCHCOMBO",
+    "2H_KNUCKLES_AVALON": "TRIPLECOMBO_DIVEKICK",
+    "2H_KNUCKLES_CRYSTAL": "CONEPUNCH2",
+    "2H_KNUCKLES_HELL": "BOULDER_TOSS",
+    "2H_KNUCKLES_KEEPER": "PUMMELING_STRIKES",
+    "2H_KNUCKLES_MORGANA": "GROWING_PUNCH",
+    "2H_KNUCKLES_SET1": "BLAZING_GEYSER",
+    "2H_KNUCKLES_SET2": "DIVEPUNCH_RISE",
+    "2H_KNUCKLES_SET3": "IMPULSE_PUNCH",
+    "2H_LONGBOW": "ARROWRAIN",
+    "2H_LONGBOW_UNDEAD": "UNDEADARROWS",
+    "2H_MACE": "SHRIEKMACE",
+    "2H_MACE_MORGANA": "VACUUMSLASH",
+    "2H_NATURESTAFF": "BRIEROFLIFE",
+    "2H_NATURESTAFF_HELL": "ROTTENVINES",
+    "2H_NATURESTAFF_KEEPER": "SPIRITANIMAL",
+    "2H_POLEHAMMER": "GROUNDBREAKER2",
+    "2H_QUARTERSTAFF": "VAULT_ATTACK",
+    "2H_QUARTERSTAFF_AVALON": "SOULSHAKER",
+    "2H_RAM_KEEPER": "RAM_CHARGE",
+    "2H_REPEATINGCROSSBOW_UNDEAD": "GROUNDMINE",
+    "2H_ROCKSTAFF_KEEPER": "QS_SLOWROPE",
+    "2H_SCYTHE_CRYSTAL": "CRYSTAL_SCYTHE_DASH_ZONE",
+    "2H_SCYTHE_HELL": "SCYTHESWING",
+    "2H_SHAPESHIFTER_AVALON": "SHAPESHIFT_AVALONIAN_EAGLE",
+    "2H_SHAPESHIFTER_CRYSTAL": "SHAPESHIFT_CRYSTAL_COBRA",
+    "2H_SHAPESHIFTER_HELL": "SHAPESHIFT_IMP",
+    "2H_SHAPESHIFTER_KEEPER": "SHAPESHIFT_ROCK_ELEMENTAL",
+    "2H_SHAPESHIFTER_MORGANA": "SHAPESHIFT_WEREWOLF",
+    "2H_SHAPESHIFTER_SET1": "SHAPESHIFT_PANTHER",
+    "2H_SHAPESHIFTER_SET2": "SHAPESHIFT_ENT",
+    "2H_SHAPESHIFTER_SET3": "SHAPESHIFT_BEAR",
+    "2H_SKULLORB_HELL": "SKULLCURSE",
+    "2H_SPEAR": "HALBERDSMASH",
+    "2H_TRIDENT_UNDEAD": "TRIDENTTHROW",
+    "2H_TWINSCYTHE_HELL": "TORNADO",
+    "2H_WARBOW": "SKILLSHOT_STUN",
+    "2H_WILDSTAFF": "WELLOFLIFE2",
+    "MAIN_1HCROSSBOW": "EXPLODING_SHOT",
+    "MAIN_ARCANESTAFF": "ARCANEORB2",
+    "MAIN_ARCANESTAFF_UNDEAD": "BLACKHOLE",
+    "MAIN_AXE": "AXETHROW",
+    "MAIN_CURSEDSTAFF": "DEATHCURSE2",
+    "MAIN_CURSEDSTAFF_AVALON": "DYNAMIC_CURSE",
+    "MAIN_CURSEDSTAFF_CRYSTAL": "CURSE_SKELETON_BARF_FDHR",
+    "MAIN_CURSEDSTAFF_UNDEAD": "ENFEEBLEBLADES",
+    "MAIN_DAGGER": "BLOODTHIRSTYBLADE",
+    "MAIN_DAGGER_HELL": "BLOOD_BLADE",
+    "MAIN_FIRESTAFF": "PYROBLAST_SKILLSHOT",
+    "MAIN_FIRESTAFF_CRYSTAL": "FLAMEDASH",
+    "MAIN_FIRESTAFF_KEEPER": "MAGMASPHERE",
+    "MAIN_FROSTSTAFF": "FREEZINGWIND",
+    "MAIN_FROSTSTAFF_AVALON": "FROZEN_CRYSTAL",
+    "MAIN_FROSTSTAFF_KEEPER": "ICEROCK_EXPLODE",
+    "MAIN_HAMMER": "HAMMERWHIRLWIND2",
+    "MAIN_HOLYSTAFF": "HOLYDESPERATEPRAYER2",
+    "MAIN_HOLYSTAFF_AVALON": "DIVINE_JUMP",
+    "MAIN_HOLYSTAFF_MORGANA": "HOLYTOUCH",
+    "MAIN_MACE": "MACELEAP",
+    "MAIN_MACE_CRYSTAL": "MACE_CRYSTAL_FRAGMENT_STORM",
+    "MAIN_MACE_HELL": "SHRINKINGSMASH",
+    "MAIN_NATURESTAFF": "CIRCLEOFLIFE",
+    "MAIN_NATURESTAFF_AVALON": "SOUL_LINK",
+    "MAIN_NATURESTAFF_CRYSTAL": "DUAL_NATURE",
+    "MAIN_NATURESTAFF_KEEPER": "NATURE_ULTIMATE_SINGLE",
+    "MAIN_RAPIER_MORGANA": "RAPIERSTAB",
+    "MAIN_ROCKMACE_KEEPER": "PRIMALSLAM",
+    "MAIN_SCIMITAR_MORGANA": "MIGHTYSWING",
+    "MAIN_SPEAR": "DASHDMG",
+    "MAIN_SPEAR_KEEPER": "SPEARTHROW",
+    "MAIN_SPEAR_LANCE_AVALON": "LANCE_CHARGE",
+    "MAIN_SWORD": "MIGHTYBLOW",
+    "MAIN_SWORD_CRYSTAL": "SWORD_BERSERK_RUN_RE"
   };
 
   const es = (id) => (TABLE[id] ? TABLE[id][0] : null);
   const en = (id) => (TABLE[id] ? TABLE[id][1] : null);
   const icon = (id, size) => (TABLE[id] ? 'https://render.albiononline.com/v1/spell/' + id + '.png?size=' + (size || 64) : null);
 
-  return { es: es, en: en, icon: icon, TABLE: TABLE };
+  const weaponE = (itemId) => {
+    const m = /^T\d_(.+?)(@\d)?$/.exec(itemId || '');
+    return (m && WEAPON_E[m[1]]) || null;
+  };
+
+  return { es: es, en: en, icon: icon, weaponE: weaponE, TABLE: TABLE };
 });

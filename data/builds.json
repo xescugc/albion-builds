@@ -1968,7 +1968,7 @@
           "potion": "T7 Major Gigantify Potion",
           "mount": null,
           "swaps": [
-            "T4.1 Nature staff (unidentified)",
+            "T4.1 Ironroot Staff",
             "T5 Calming Potion"
           ],
           "notes": "No role label on the image; role named from the weapon icon (row 7)."
@@ -2270,7 +2270,7 @@
           "potion": "T8 Major Tornado in a Bottle",
           "mount": null,
           "swaps": [
-            "T8 green nature staff (unidentified)",
+            "T8 Great Nature Staff",
             "T5 Calming Potion",
             "T4 Fort Sterling Cape"
           ],
@@ -2310,7 +2310,7 @@
           "swaps": [
             "T8 Major Tornado in a Bottle",
             "T4 Fort Sterling Cape",
-            "T4 dark item (unidentified)"
+            "T4 Fiend Robe"
           ],
           "notes": "No role label on the sheet; row 4 (row colour: red)."
         },
@@ -2330,7 +2330,7 @@
             "T8.1 Dagger Pair",
             "T8 Major Tornado in a Bottle",
             "T4 Fort Sterling Cape",
-            "T4 dark item (unidentified)"
+            "T4 Fiend Robe"
           ],
           "notes": "No role label on the sheet; row 5 (row colour: red)."
         },
@@ -2350,7 +2350,7 @@
             "T8.1 Dagger Pair",
             "T8 Major Tornado in a Bottle",
             "T4 Fort Sterling Cape",
-            "T4 dark item (unidentified)"
+            "T4 Fiend Robe"
           ],
           "notes": "No role label on the sheet; row 6 (row colour: red)."
         },
@@ -2370,7 +2370,7 @@
             "T8.1 Dagger Pair",
             "T8 Major Tornado in a Bottle",
             "T4 Fort Sterling Cape",
-            "T4 dark item (unidentified)"
+            "T4 Fiend Robe"
           ],
           "notes": "No role label on the sheet; row 7 (row colour: red)."
         },
@@ -2390,7 +2390,7 @@
             "T8.1 Dagger Pair",
             "T8 Major Tornado in a Bottle",
             "T4 Fort Sterling Cape",
-            "T4 dark item (unidentified)"
+            "T4 Fiend Robe"
           ],
           "notes": "No role label on the sheet; row 8 (row colour: red)."
         },
@@ -2410,7 +2410,7 @@
             "T8.1 Dagger Pair",
             "T8 Major Tornado in a Bottle",
             "T4 Fort Sterling Cape",
-            "T4 dark item (unidentified)"
+            "T4 Fiend Robe"
           ],
           "notes": "No role label on the sheet; row 9 (row colour: red)."
         },

@@ -42,3 +42,15 @@ test('every ability id in data/builds.json is a known game ability', () => {
     .forEach((slot) => Object.values(slot).forEach((id) => { if (!Spells.en(id)) unknown.push(c.id + ': ' + id); }))));
   assert.deepEqual(unknown, []);
 });
+
+test('every weapon in data/builds.json has a known E ability', () => {
+  const Spells = require('../src/spells');
+  const Items = require('../src/items');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const missing = [];
+  data.comps.forEach((c) => c.builds.forEach((b) => {
+    const id = Items.id(b.weapon);
+    if (id && !Spells.weaponE(id)) missing.push(c.id + ': ' + b.weapon);
+  }));
+  assert.deepEqual(missing, []);
+});
