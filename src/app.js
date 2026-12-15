@@ -74,7 +74,7 @@
     const txt = el('span', 'txt');
     add(txt, el('b', null, r.role), el('small', null, weaponNames(r)));
     if (showComp) txt.appendChild(el('small', null, label(CONTENT, r.content) + ' · ' + r.compName));
-    return add(a, icon(r.weapon || r.mount, 64), txt);
+    return add(a, icon(r.weapon || r.mount, 128), txt);
   }
 
   function crumbs(parts) {
@@ -125,7 +125,7 @@
   function weaponStrip(list, max) {
     const strip = el('span', 'wstrip');
     list.slice(0, max).forEach((w) => {
-      const i = icon(w.weapon, 64);
+      const i = icon(w.weapon, 128);
       if (i) { i.title = bilingual(w.es, w.en) + (w.count > 1 ? ' ×' + w.count : ''); strip.appendChild(i); }
     });
     if (list.length > max) strip.appendChild(el('span', 'more', '+' + (list.length - max)));
@@ -184,7 +184,7 @@
       a.weapons.forEach((w) => {
         const first = w.rows[0];
         const chip = link(go({ view: 'build', compId: first.compId, index: first.index }), 'chip');
-        add(chip, icon(w.en, 64), el('span', null, bilingual(w.es, w.en)));
+        add(chip, icon(w.en, 128), el('span', null, bilingual(w.es, w.en)));
         if (w.rows.length > 1) chip.appendChild(el('span', 'n', '×' + w.rows.length));
         chips.appendChild(chip);
         if (w.rows.length > 1) {
@@ -334,7 +334,7 @@
     const panel = add(el('div', 'spells'), el('h2', null, 'Habilidades'));
     lines.forEach((k) => {
       const line = el('div', 'sline');
-      line.appendChild(cell('si item', Items.icon(r[k], 64), itemName(k, r[k]), caption));
+      line.appendChild(cell('si item', Items.icon(r[k], 128), itemName(k, r[k]), caption));
       line.appendChild(el('span', 'arrow', '›'));
       Object.keys(ab[k]).forEach((key) => {
         const id = ab[k][key];
@@ -344,7 +344,7 @@
         const base = key.replace(/_or\d*$/, '').replace(/^p2$/, 'p');
         const alt = isAlt ? ' (alternativa)' : '';
         const name = ABILITY_LABEL[base] + alt + ': ' + (en && en !== es ? es + ' · ' + en : es);
-        const c = cell('si' + (base === 'p' ? ' passive' : '') + (alt ? ' alt' : ''), Spells.icon(id, 64), name, caption);
+        const c = cell('si' + (base === 'p' ? ' passive' : '') + (alt ? ' alt' : ''), Spells.icon(id, 128), name, caption);
         const letter = base === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[base];
         if (letter) c.appendChild(el('small', null, letter));
         line.appendChild(c);
@@ -376,7 +376,7 @@
       const p = add(el('div', 'extra'), el('b', null, 'Cambios / alternativas'));
       const chips = el('div', 'chips');
       r.swaps.forEach((s) => {
-        const chip = add(el('span', 'chip'), icon(s, 64), el('span', null, Items.es(s) || s));
+        const chip = add(el('span', 'chip'), icon(s, 128), el('span', null, Items.es(s) || s));
         chip.title = s;
         chips.appendChild(chip);
       });
