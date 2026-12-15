@@ -41,6 +41,14 @@
   }
 
   const FILTER_KEYS = ['content', 'compId', 'style', 'category', 'tree'];
+  // The weapon whose icon stands for each tree on the home screen.
+  const TREE_ICON = {
+    Arcane: 'Arcane Staff', Axe: 'Battleaxe', Bow: 'Bow', Crossbow: 'Crossbow', Cursed: 'Cursed Staff',
+    Dagger: 'Dagger', Fire: 'Fire Staff', Frost: 'Frost Staff', Hammer: 'Hammer', Holy: 'Holy Staff',
+    Mace: 'Mace', Nature: 'Nature Staff', Quarterstaff: 'Quarterstaff', Shapeshifter: 'Prowling Staff',
+    Spear: 'Spear', Sword: 'Broadsword', 'War Gloves': 'Brawler Gloves', Mount: 'Command Mammoth',
+  };
+
   // Spanish names of the weapon trees (shown in the page and searchable).
   const TREE_ES = {
     Arcane: 'Arcano', Axe: 'Hacha', Bow: 'Arco', Crossbow: 'Ballesta', Cursed: 'Maldito',
@@ -183,5 +191,6 @@
     ITEM_FIELDS: ITEM_FIELDS,
     FILTER_KEYS: FILTER_KEYS,
     TREE_ES: TREE_ES,
+    TREE_ICON: TREE_ICON,
   };
 });

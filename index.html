@@ -8,16 +8,17 @@
 </head>
 <body>
   <header class="top">
-    <h1>Albion Builds <span class="guild">· Muspelmheim</span></h1>
-    <nav class="tabs">
-      <button type="button" id="tab-builds" class="tab">Builds</button>
-      <button type="button" id="tab-matrix" class="tab">Matriz</button>
+    <a class="brand" href="#/">Albion Builds <span class="guild">· Muspelmheim</span></a>
+    <nav class="nav">
+      <a href="#/" id="nav-home">Inicio</a>
+      <a href="#/search" id="nav-search">Buscar</a>
+      <a href="#/matrix" id="nav-matrix">Matriz</a>
     </nav>
     <span id="updated"></span>
   </header>
-  <section id="view-builds">
+  <section id="search" hidden>
     <div class="controls">
-      <input id="q" type="search" placeholder="Buscar: juradores, patas de oso, oathkeepers, maza…" autofocus>
+      <input id="q" type="search" placeholder="Buscar: juradores, patas de oso, oathkeepers, maza…">
       <select id="f-content"><option value="">Todo el contenido</option></select>
       <select id="f-compId"><option value="">Todas las compos</option></select>
       <select id="f-style"><option value="">Todos los estilos</option></select>
@@ -25,16 +26,15 @@
       <select id="f-tree"><option value="">Todas las ramas</option></select>
       <button type="button" id="clear">Limpiar</button>
     </div>
-    <p id="status">Cargando…</p>
-    <main id="results"></main>
+    <p id="status" class="muted"></p>
+    <div id="results" class="list"></div>
   </section>
-  <section id="view-matrix" hidden>
-    <p class="hint">Número de armas distintas de cada rama con build para cada contenido. Pulsa una casilla para ver esas builds.</p>
-    <div class="matrix-wrap"><table id="matrix"></table></div>
-  </section>
+  <main id="app"><p class="muted pad">Cargando…</p></main>
   <script src="src/aliases.js"></script>
   <script src="src/weapons.js"></script>
+  <script src="src/items.js"></script>
   <script src="src/builds.js"></script>
+  <script src="src/router.js"></script>
   <script src="src/app.js"></script>
 </body>
 </html>

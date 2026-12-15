@@ -22,3 +22,10 @@ test('icon gives the render URL', () => {
   assert.equal(Items.icon('T8 Bear Paws'), 'https://render.albiononline.com/v1/item/T8_2H_DUALAXE_KEEPER.png?size=64');
   assert.equal(Items.icon('nothing'), null);
 });
+
+test('every tree tile weapon has an icon', () => {
+  const TREE_ICON = require('../src/builds').TREE_ICON;
+  const missing = Object.keys(TREE_ICON).filter((t) => !Items.id('T8 ' + TREE_ICON[t]));
+  assert.deepEqual(missing, []);
+  assert.equal(Object.keys(TREE_ICON).length, 18);
+});

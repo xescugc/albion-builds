@@ -2,14 +2,15 @@
   'use strict';
   const $ = (s) => document.querySelector(s);
   const FILTERS = Builds.FILTER_KEYS;
-  const LABELS = {
+  const SLOTS = {
     weapon: 'Arma', offhand: 'Secundaria', head: 'Casco', chest: 'Pecho', shoes: 'Botas',
     cape: 'Capa', food: 'Comida', potion: 'Poción', mount: 'Montura',
   };
+  // Also the order activities appear on the home screen.
   const CONTENT = {
-    zvz: 'ZvZ', ava: 'Ava', drag: 'Drag', 'world-boss': 'World Boss', aspects: 'Aspectos',
-    'ava-roads': 'Caminos de Avalon', hce: 'HCE', gank: 'Gank', 'group-dungeon': 'Mazmorras grupales',
-    tracking: 'Rastreos', arena: 'Arenas',
+    zvz: 'ZvZ', ava: 'Ava', 'ava-roads': 'Caminos de Avalon', gank: 'Gank', hce: 'HCE',
+    'group-dungeon': 'Mazmorras grupales', tracking: 'Rastreos', 'world-boss': 'World Boss',
+    aspects: 'Aspectos', drag: 'Drag', arena: 'Arenas',
   };
   const TREE = Builds.TREE_ES;
   const CATEGORY = {
@@ -18,11 +19,12 @@
   };
   const STYLE = { kite: 'Kite', 'front-to-back': 'Front to back', oneshot: 'Oneshot' };
   const SPELL_SLOTS = { weapon: 'Arma', head: 'Casco', chest: 'Pecho', shoes: 'Botas' };
+
   let rows = [];
-  let compNames = {};
-  let view = 'builds';
+  let comps = {};
 
   const label = (map, v) => map[v] || v;
+  const go = (route) => Router.format(route);
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -31,24 +33,154 @@
     return n;
   }
 
-  function readState() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    $('#q').value = p.get('q') || '';
-    FILTERS.forEach((k) => { $('#f-' + k).value = p.get(k) || ''; });
-    view = p.get('view') === 'matrix' ? 'matrix' : 'builds';
+  function link(href, cls, text) {
+    const a = el('a', cls, text);
+    a.href = href;
+    return a;
   }
 
-  function writeState() {
-    const p = new URLSearchParams();
-    if (view === 'matrix') p.set('view', 'matrix');
-    if ($('#q').value) p.set('q', $('#q').value);
-    FILTERS.forEach((k) => { const v = $('#f-' + k).value; if (v) p.set(k, v); });
-    history.replaceState(null, '', '#' + p.toString());
+  // Item icon from the game's render service; hidden if it fails to load.
+  function icon(name, size) {
+    const url = Items.icon(name, size || 64);
+    if (!url) return null;
+    const img = el('img');
+    img.src = url;
+    img.alt = name;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => { img.hidden = true; });
+    return img;
   }
 
-  function fillSelect(id, values, map) {
-    const s = $(id);
-    values.forEach((v) => { const o = el('option', null, label(map || {}, v)); o.value = v; s.appendChild(o); });
+  function add(parent, ...kids) {
+    kids.forEach((k) => { if (k) parent.appendChild(k); });
+    return parent;
+  }
+
+  function weaponNames(r) {
+    return r.es && r.es !== r.en ? r.en + ' · ' + r.es : r.en;
+  }
+
+  // One build as a clickable row: weapon icon, role, weapon names, where it's from.
+  function buildRow(r, showComp) {
+    const a = link(go({ view: 'build', compId: r.compId, index: r.index }), 'row cat-' + r.category);
+    const txt = el('span', 'txt');
+    add(txt, el('b', null, r.role), el('small', null, weaponNames(r)));
+    if (showComp) txt.appendChild(el('small', null, label(CONTENT, r.content) + ' · ' + r.compName));
+    return add(a, icon(r.weapon || r.mount, 64), txt);
+  }
+
+  function crumbs(parts) {
+    const p = el('p', 'crumbs');
+    parts.forEach((x, i) => {
+      if (i) p.appendChild(document.createTextNode(' › '));
+      p.appendChild(x.href ? link(x.href, null, x.text) : document.createTextNode(x.text));
+    });
+    return p;
+  }
+
+  function notFound() {
+    return [el('h1', null, 'No encontrado'), add(el('p', 'pad'), link('#/', null, 'Volver al inicio'))];
+  }
+
+  function contentsInOrder() {
+    const present = new Set(rows.map((r) => r.content));
+    const known = Object.keys(CONTENT).filter((c) => present.has(c));
+    return known.concat([...present].filter((c) => !CONTENT[c]).sort());
+  }
+
+  // ---- screens ---------------------------------------------------------
+
+  function home() {
+    const trees = Builds.facets(rows).tree;
+    const treeTiles = el('div', 'tiles');
+    trees.forEach((t) => {
+      const acts = Builds.byTree(rows, t);
+      const a = link(go({ view: 'tree', tree: t }), 'tile');
+      const txt = el('span');
+      add(txt, el('b', null, label(TREE, t)), el('small', null, acts.length + (acts.length === 1 ? ' actividad' : ' actividades')));
+      treeTiles.appendChild(add(a, icon('T8 ' + Builds.TREE_ICON[t], 64), txt));
+    });
+    const actTiles = el('div', 'tiles');
+    contentsInOrder().forEach((c) => {
+      const list = Builds.byActivity(rows, c);
+      const builds = list.reduce((n, x) => n + x.count, 0);
+      const a = link(go({ view: 'activity', content: c }), 'tile');
+      const txt = el('span');
+      add(txt, el('b', null, label(CONTENT, c)),
+        el('small', null, list.length + (list.length === 1 ? ' compo · ' : ' compos · ') + builds + ' builds'));
+      actTiles.appendChild(add(a, txt));
+    });
+    return [
+      el('h1', null, '¿Qué quieres hacer?'),
+      el('h2', null, 'Tengo… (elige tu rama de arma)'), treeTiles,
+      el('h2', null, 'Voy a… (elige la actividad)'), actTiles,
+    ];
+  }
+
+  function tree(t) {
+    const acts = Builds.byTree(rows, t);
+    if (!acts.length) return notFound();
+    const out = [
+      crumbs([{ text: 'Inicio', href: '#/' }, { text: 'Tengo: ' + label(TREE, t) }]),
+      el('h1', null, 'Con ' + label(TREE, t) + ' puedes ir a…'),
+    ];
+    acts.forEach((a) => {
+      const block = el('section', 'block');
+      block.appendChild(add(el('h3'), link(go({ view: 'activity', content: a.content }), null, label(CONTENT, a.content))));
+      const chips = el('div', 'chips');
+      const uses = el('ul', 'uses');
+      a.weapons.forEach((w) => {
+        const first = w.rows[0];
+        const chip = link(go({ view: 'build', compId: first.compId, index: first.index }), 'chip');
+        add(chip, icon('T8 ' + w.en, 64), el('span', null, w.es && w.es !== w.en ? w.en + ' · ' + w.es : w.en));
+        if (w.rows.length > 1) chip.appendChild(el('span', 'n', '×' + w.rows.length));
+        chips.appendChild(chip);
+        if (w.rows.length > 1) {
+          w.rows.forEach((r) => {
+            const li = el('li');
+            li.appendChild(link(go({ view: 'build', compId: r.compId, index: r.index }), null, w.en + ': ' + r.role + ' (' + r.compName + ')'));
+            uses.appendChild(li);
+          });
+        }
+      });
+      add(block, chips, uses.children.length ? uses : null);
+      out.push(block);
+    });
+    return out;
+  }
+
+  function activity(c) {
+    const list = Builds.byActivity(rows, c);
+    if (!list.length) return notFound();
+    const box = el('div', 'list');
+    list.forEach((x) => {
+      const a = link(go({ view: 'comp', compId: x.compId }), 'row');
+      const txt = el('span', 'txt');
+      add(txt, el('b', null, x.compName),
+        el('small', null, x.count + ' builds' + (x.style ? ' · ' + label(STYLE, x.style) : '')));
+      box.appendChild(add(a, txt));
+    });
+    return [
+      crumbs([{ text: 'Inicio', href: '#/' }, { text: 'Voy a: ' + label(CONTENT, c) }]),
+      el('h1', null, label(CONTENT, c) + ': compos'),
+      box,
+    ];
+  }
+
+  function comp(id) {
+    const c = comps[id];
+    if (!c) return notFound();
+    const out = [
+      crumbs([{ text: 'Inicio', href: '#/' }, { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) }, { text: c.name }]),
+      el('h1', null, c.name),
+    ];
+    Builds.compRoles(rows, id).forEach((g) => {
+      out.push(el('h2', null, label(CATEGORY, g.category) + ' (' + g.rows.length + ')'));
+      const box = el('div', 'list');
+      g.rows.forEach((r) => box.appendChild(buildRow(r, false)));
+      out.push(box);
+    });
+    return out;
   }
 
   function spellsText(sp) {
@@ -57,95 +189,130 @@
     ).join(' · ');
   }
 
-  function card(r) {
-    const c = el('article', 'card cat-' + r.category);
-    const h = el('div', 'card-head');
-    h.appendChild(el('h2', null, r.role));
-    const names = r.es && r.es !== r.en ? r.en + ' · ' + r.es : r.en;
-    if (names && names !== r.role) h.appendChild(el('span', 'en', names));
-    const b = el('span', 'badges');
-    b.appendChild(el('span', 'badge', label(CATEGORY, r.category)));
-    b.appendChild(el('span', 'badge', label(TREE, r.tree)));
-    h.appendChild(b);
-    c.appendChild(h);
-    const party = r.party && r.party.length ? ' · Party ' + r.party.join('/') : '';
-    c.appendChild(el('p', 'meta', label(CONTENT, r.content) + ' · ' + r.compName + party));
-    const dl = el('dl');
-    Object.keys(LABELS).forEach((k) => {
+  function build(id, index) {
+    const c = comps[id];
+    const r = rows.find((x) => x.compId === id && x.index === index);
+    if (!c || !r) return notFound();
+    const head = el('h1', null, r.role);
+    head.appendChild(el('span', 'badge', label(CATEGORY, r.category)));
+    head.appendChild(el('span', 'badge', label(TREE, r.tree)));
+    const out = [
+      crumbs([
+        { text: 'Inicio', href: '#/' },
+        { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) },
+        { text: c.name, href: go({ view: 'comp', compId: id }) },
+        { text: r.role },
+      ]),
+      head,
+      el('p', 'pad muted', weaponNames(r)),
+    ];
+    const slots = el('div', 'slots');
+    Object.keys(SLOTS).forEach((k) => {
       if (!r[k]) return;
-      dl.appendChild(el('dt', null, LABELS[k]));
-      const dd = el('dd', null, r[k]);
-      if ((r.verify || []).includes(k)) dd.appendChild(el('span', 'verify', 'verificar'));
-      dl.appendChild(dd);
+      const txt = el('span');
+      add(txt, el('small', null, SLOTS[k]), el('span', null, r[k]));
+      slots.appendChild(add(el('div', 'slot'), icon(r[k], 80), txt));
     });
-    c.appendChild(dl);
-    if (r.spells) c.appendChild(el('p', 'spells', 'Habilidades: ' + spellsText(r.spells)));
-    if (r.swaps && r.swaps.length) c.appendChild(el('p', 'swaps', 'Cambios: ' + r.swaps.join(', ')));
-    if (r.notes) c.appendChild(el('p', 'notes', r.notes));
-    return c;
+    out.push(slots);
+    if (r.spells) out.push(add(el('p', 'extra'), el('b', null, 'Habilidades: '), document.createTextNode(spellsText(r.spells))));
+    if (r.swaps && r.swaps.length) {
+      const p = add(el('div', 'extra'), el('b', null, 'Cambios / alternativas'));
+      const chips = el('div', 'chips');
+      r.swaps.forEach((s) => chips.appendChild(add(el('span', 'chip'), icon(s, 64), el('span', null, s))));
+      out.push(add(p, chips));
+    }
+    if (r.notes) out.push(el('p', 'extra muted', r.notes));
+    out.push(add(el('p', 'extra'), link(go({ view: 'comp', compId: id }), null, '← Ver toda la compo')));
+    return out;
   }
 
-  function renderBuilds() {
-    const filters = {};
-    FILTERS.forEach((k) => { filters[k] = $('#f-' + k).value; });
-    const found = Builds.search(rows, $('#q').value, filters);
-    $('#status').textContent = rows.length
-      ? found.length + ' de ' + rows.length + ' builds'
-      : 'Todavía no hay builds.';
-    $('#results').replaceChildren(...found.map(card));
-  }
-
-  function renderMatrix() {
+  function matrixView() {
     const m = Builds.matrix(rows);
-    const table = $('#matrix');
+    const table = el('table');
+    table.id = 'matrix';
     const head = el('tr');
     head.appendChild(el('th', null, ''));
     m.trees.forEach((t) => head.appendChild(el('th', null, label(TREE, t))));
     head.appendChild(el('th', null, 'Total'));
-    const thead = el('thead');
-    thead.appendChild(head);
+    const thead = add(el('thead'), head);
     const tbody = el('tbody');
-    const max = Math.max(1, ...m.contents.flatMap((c) => m.trees.map((t) => (m.cells[c][t] || []).length)));
-    m.contents.forEach((c) => {
+    const order = contentsInOrder();
+    const max = Math.max(1, ...order.flatMap((c) => m.trees.map((t) => (m.cells[c][t] || []).length)));
+    order.forEach((c) => {
       const tr = el('tr');
-      tr.appendChild(el('th', null, label(CONTENT, c)));
+      tr.appendChild(add(el('th'), link(go({ view: 'activity', content: c }), null, label(CONTENT, c))));
       let total = 0;
       m.trees.forEach((t) => {
         const list = m.cells[c][t] || [];
         total += list.length;
-        const td = el('td', list.length ? 'has' : '', list.length ? String(list.length) : '');
+        const td = el('td');
         if (list.length) {
           td.title = list.join('\n');
           td.style.background = 'rgba(232, 116, 59, ' + (0.15 + 0.6 * list.length / max).toFixed(2) + ')';
-          td.addEventListener('click', () => {
-            $('#q').value = '';
-            FILTERS.forEach((k) => { $('#f-' + k).value = ''; });
-            $('#f-content').value = c;
-            $('#f-tree').value = t;
-            show('builds');
-          });
+          td.appendChild(link(go({ view: 'search', q: '', filters: { content: c, tree: t } }), null, String(list.length)));
         }
         tr.appendChild(td);
       });
       tr.appendChild(el('td', 'total', String(total)));
       tbody.appendChild(tr);
     });
-    table.replaceChildren(thead, tbody);
+    return [
+      el('h1', null, 'Matriz: contenido × rama'),
+      el('p', 'pad muted', 'Número de armas distintas de cada rama con build para cada contenido. Pulsa un número para ver esas builds.'),
+      add(el('div', 'matrix-wrap'), add(table, thead, tbody)),
+    ];
   }
+
+  // ---- search (kept mounted so typing doesn't lose focus) ---------------
+
+  function searchState() {
+    const filters = {};
+    FILTERS.forEach((k) => { if ($('#f-' + k).value) filters[k] = $('#f-' + k).value; });
+    return { view: 'search', q: $('#q').value, filters: filters };
+  }
+
+  function renderSearchResults() {
+    const s = searchState();
+    history.replaceState(null, '', Router.format(s));
+    const found = Builds.search(rows, s.q, s.filters);
+    $('#status').textContent = found.length + ' de ' + rows.length + ' builds';
+    $('#results').replaceChildren(...found.map((r) => buildRow(r, true)));
+  }
+
+  function fillSelect(id, values, map) {
+    const s = $(id);
+    values.forEach((v) => { const o = el('option', null, label(map || {}, v)); o.value = v; s.appendChild(o); });
+  }
+
+  // ---- routing -----------------------------------------------------------
 
   function render() {
-    $('#view-builds').hidden = view !== 'builds';
-    $('#view-matrix').hidden = view !== 'matrix';
-    $('#tab-builds').setAttribute('aria-selected', String(view === 'builds'));
-    $('#tab-matrix').setAttribute('aria-selected', String(view === 'matrix'));
-    writeState();
-    if (view === 'matrix') renderMatrix();
-    else renderBuilds();
-  }
-
-  function show(v) {
-    view = v;
-    render();
+    const route = Router.parse(location.hash);
+    const isSearch = route.view === 'search';
+    $('#search').hidden = !isSearch;
+    $('#app').hidden = isSearch;
+    ['home', 'search', 'matrix'].forEach((v) => {
+      const a = $('#nav-' + v);
+      if (route.view === v) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (isSearch) {
+      if (document.activeElement !== $('#q')) $('#q').value = route.q;
+      FILTERS.forEach((k) => { $('#f-' + k).value = route.filters[k] || ''; });
+      renderSearchResults();
+      return;
+    }
+    let view;
+    switch (route.view) {
+      case 'tree': view = tree(route.tree); break;
+      case 'activity': view = activity(route.content); break;
+      case 'comp': view = comp(route.compId); break;
+      case 'build': view = build(route.compId, route.index); break;
+      case 'matrix': view = matrixView(); break;
+      default: view = home();
+    }
+    $('#app').replaceChildren(...view);
+    window.scrollTo(0, 0);
   }
 
   async function init() {
@@ -159,27 +326,26 @@
       rows = Builds.flatten(data);
       if (data.updated) $('#updated').textContent = 'Actualizado ' + data.updated;
     } catch (e) {
-      $('#status').textContent = 'No se pudieron cargar las builds: ' + e.message;
+      $('#app').replaceChildren(el('p', 'pad', 'No se pudieron cargar las builds: ' + e.message));
       return;
     }
+    data.comps.forEach((c) => { comps[c.id] = c; });
+    const compNames = {};
     data.comps.forEach((c) => { compNames[c.id] = c.name; });
     const f = Builds.facets(rows);
-    fillSelect('#f-content', f.content, CONTENT);
-    fillSelect('#f-compId', f.compId, compNames);
+    fillSelect('#f-content', contentsInOrder(), CONTENT);
+    fillSelect('#f-compId', data.comps.map((c) => c.id), compNames);
     fillSelect('#f-style', f.style, STYLE);
-    fillSelect('#f-category', f.category, CATEGORY);
-    fillSelect('#f-tree', f.tree, TREE);
-    readState();
-    $('#q').addEventListener('input', render);
-    FILTERS.forEach((k) => $('#f-' + k).addEventListener('change', render));
+    fillSelect('#f-category', Builds.CATEGORY_ORDER.filter((c) => f.category.includes(c)), CATEGORY);
+    fillSelect('#f-tree', f.tree.slice().sort((a, b) => label(TREE, a).localeCompare(label(TREE, b))), TREE);
+    $('#q').addEventListener('input', renderSearchResults);
+    FILTERS.forEach((k) => $('#f-' + k).addEventListener('change', renderSearchResults));
     $('#clear').addEventListener('click', () => {
       $('#q').value = '';
       FILTERS.forEach((k) => { $('#f-' + k).value = ''; });
-      render();
+      renderSearchResults();
     });
-    $('#tab-builds').addEventListener('click', () => show('builds'));
-    $('#tab-matrix').addEventListener('click', () => show('matrix'));
-    window.addEventListener('hashchange', () => { readState(); render(); });
+    window.addEventListener('hashchange', render);
     render();
   }
 
