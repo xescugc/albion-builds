@@ -1,7 +1,7 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./aliases'), require('./weapons'));
-  else root.Builds = factory(root.Aliases, root.Weapons);
-})(typeof self !== 'undefined' ? self : this, function (Aliases, Weapons) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./aliases'), require('./weapons'), require('./items'));
+  else root.Builds = factory(root.Aliases, root.Weapons, root.Items);
+})(typeof self !== 'undefined' ? self : this, function (Aliases, Weapons, Items) {
   'use strict';
 
   const CATEGORIES = ['caller', 'tank', 'support', 'debuff', 'dps', 'healer', 'mount', 'scout', 'looter'];
@@ -86,7 +86,9 @@
         row._roleEn = byRole ? byRole.en : '';
         const parts = [row.role, row.en, row.es, row.tree, TREE_ES[row.tree], row.compName, row.notes]
           .concat(ITEM_FIELDS.map(function (f) { return row[f]; }))
-          .concat(row.swaps || []);
+          .concat(row.swaps || [])
+          .concat(ITEM_FIELDS.map(function (f) { return Items.es(row[f]); }))
+          .concat((row.swaps || []).map(Items.es));
         row._hay = Aliases.normalize(parts.filter(Boolean).join(' '));
         out.push(row);
       });

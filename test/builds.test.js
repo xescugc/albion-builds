@@ -163,3 +163,7 @@ test('compRoles groups a comp by role type in a fixed order', () => {
   assert.deepEqual(roles(g[1].rows), ['JURADORES', 'GA']);
   assert.equal(Builds.CATEGORY_ORDER[0], 'caller');
 });
+
+test('Spanish item names are searchable', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'tunica de clerigo')), ['JURADORES']);
+});

@@ -18,8 +18,11 @@ test('id maps sheet names to game item ids', () => {
   assert.equal(Items.id(null), null);
 });
 
-test('icon gives the render URL', () => {
+test('icon always shows the T8 (or highest) version, without enchant', () => {
   assert.equal(Items.icon('T8 Bear Paws'), 'https://render.albiononline.com/v1/item/T8_2H_DUALAXE_KEEPER.png?size=64');
+  assert.equal(Items.icon('T4.4 Incubus Mace'), 'https://render.albiononline.com/v1/item/T8_MAIN_MACE_HELL.png?size=64');
+  assert.equal(Items.icon('T3.1 Calming Potion'), 'https://render.albiononline.com/v1/item/T7_POTION_MOB_RESET.png?size=64');
+  assert.equal(Items.icon('Command Mammoth'), 'https://render.albiononline.com/v1/item/T8_MOUNT_MAMMOTH_BATTLE@1.png?size=64');
   assert.equal(Items.icon('nothing'), null);
 });
 
@@ -28,4 +31,10 @@ test('every tree tile weapon has an icon', () => {
   const missing = Object.keys(TREE_ICON).filter((t) => !Items.id('T8 ' + TREE_ICON[t]));
   assert.deepEqual(missing, []);
   assert.equal(Object.keys(TREE_ICON).length, 18);
+});
+
+test('es gives the Spanish name without tier words', () => {
+  assert.equal(Items.es('T8.1 Bear Paws'), 'Patas de oso');
+  assert.equal(Items.es('T8 Assassin Hood'), 'Capucha de asesino');
+  assert.equal(Items.es('nothing'), null);
 });

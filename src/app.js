@@ -8,9 +8,9 @@
   };
   // Also the order activities appear on the home screen.
   const CONTENT = {
-    zvz: 'ZvZ', ava: 'Ava', 'ava-roads': 'Caminos de Avalon', gank: 'Gank', hce: 'HCE',
+    zvz: 'ZvZ', ava: 'Ava', 'ava-roads': 'Caminos de Avalon', gank: 'Gank', hce: 'HCE (Expediciones)',
     'group-dungeon': 'Mazmorras grupales', tracking: 'Rastreos', 'world-boss': 'World Boss',
-    aspects: 'Aspectos', drag: 'Drag', arena: 'Arenas',
+    drag: 'Drag', arena: 'Arenas',
   };
   const TREE = Builds.TREE_ES;
   const CATEGORY = {
@@ -59,8 +59,13 @@
     return parent;
   }
 
+  // Spanish first, English after: "Patas de oso · Bear Paws".
+  function bilingual(es, en) {
+    return es && es !== en ? es + ' · ' + en : en;
+  }
+
   function weaponNames(r) {
-    return r.es && r.es !== r.en ? r.en + ' · ' + r.es : r.en;
+    return bilingual(r.es, r.en);
   }
 
   // One build as a clickable row: weapon icon, role, weapon names, where it's from.
@@ -115,8 +120,8 @@
     });
     return [
       el('h1', null, '¿Qué quieres hacer?'),
-      el('h2', null, 'Tengo… (elige tu rama de arma)'), treeTiles,
       el('h2', null, 'Voy a… (elige la actividad)'), actTiles,
+      el('h2', null, 'Tengo… (elige tu rama de arma)'), treeTiles,
     ];
   }
 
@@ -135,13 +140,13 @@
       a.weapons.forEach((w) => {
         const first = w.rows[0];
         const chip = link(go({ view: 'build', compId: first.compId, index: first.index }), 'chip');
-        add(chip, icon('T8 ' + w.en, 64), el('span', null, w.es && w.es !== w.en ? w.en + ' · ' + w.es : w.en));
+        add(chip, icon(w.en, 64), el('span', null, bilingual(w.es, w.en)));
         if (w.rows.length > 1) chip.appendChild(el('span', 'n', '×' + w.rows.length));
         chips.appendChild(chip);
         if (w.rows.length > 1) {
           w.rows.forEach((r) => {
             const li = el('li');
-            li.appendChild(link(go({ view: 'build', compId: r.compId, index: r.index }), null, w.en + ': ' + r.role + ' (' + r.compName + ')'));
+            li.appendChild(link(go({ view: 'build', compId: r.compId, index: r.index }), null, (w.es || w.en) + ': ' + r.role + ' (' + r.compName + ')'));
             uses.appendChild(li);
           });
         }
@@ -213,7 +218,8 @@
     Object.keys(SLOTS).forEach((k) => {
       if (!r[k]) return;
       const txt = el('span');
-      add(txt, el('small', null, SLOTS[k]), el('span', null, r[k]));
+      const es = Items.es(r[k]);
+      add(txt, el('small', null, SLOTS[k]), el('b', null, es || r[k]), es ? el('small', null, r[k]) : null);
       slots.appendChild(add(el('div', 'slot'), icon(r[k], 80), txt));
     });
     out.push(slots);
@@ -221,7 +227,11 @@
     if (r.swaps && r.swaps.length) {
       const p = add(el('div', 'extra'), el('b', null, 'Cambios / alternativas'));
       const chips = el('div', 'chips');
-      r.swaps.forEach((s) => chips.appendChild(add(el('span', 'chip'), icon(s, 64), el('span', null, s))));
+      r.swaps.forEach((s) => {
+        const chip = add(el('span', 'chip'), icon(s, 64), el('span', null, Items.es(s) || s));
+        chip.title = s;
+        chips.appendChild(chip);
+      });
       out.push(add(p, chips));
     }
     if (r.notes) out.push(el('p', 'extra muted', r.notes));
