@@ -137,3 +137,29 @@ test('Spanish tree names search the whole tree', () => {
   assert.deepEqual(roles(Builds.search(rows, 'maldito')), ['SHADOW']);
   assert.equal(Builds.TREE_ES.Mace, 'Maza');
 });
+
+test('flatten records each build position inside its comp', () => {
+  assert.equal(rows[2].index, 2);
+  assert.equal(rows[3].index, 0);
+});
+
+test('byTree groups a tree by activity, then by weapon', () => {
+  const t = Builds.byTree(rows, 'Mace');
+  assert.deepEqual(t.map((a) => a.content), ['static', 'zvz']);
+  assert.deepEqual(t[1].weapons.map((w) => w.en), ['Bedrock Mace', 'Oathkeepers']);
+  assert.deepEqual(t[0].weapons[0].rows.map((r) => r.role), ['Tank']);
+  assert.deepEqual(Builds.byTree(rows, 'Bow'), []);
+});
+
+test('byActivity lists the comps of an activity', () => {
+  assert.deepEqual(Builds.byActivity(rows, 'zvz'),
+    [{ compId: 'zvz-kite-test', compName: 'TEST ZVZ KITE', style: 'kite', count: 3 }]);
+  assert.deepEqual(Builds.byActivity(rows, 'nope'), []);
+});
+
+test('compRoles groups a comp by role type in a fixed order', () => {
+  const g = Builds.compRoles(rows, 'zvz-kite-test');
+  assert.deepEqual(g.map((x) => x.category), ['tank', 'support']);
+  assert.deepEqual(roles(g[1].rows), ['JURADORES', 'GA']);
+  assert.equal(Builds.CATEGORY_ORDER[0], 'caller');
+});

@@ -62,10 +62,11 @@
   function flatten(data) {
     const out = [];
     data.comps.forEach(function (c) {
-      c.builds.forEach(function (b) {
+      c.builds.forEach(function (b, index) {
         const info = identify(b);
         const row = Object.assign({}, b, {
           compId: c.id,
+          index: index,
           compName: c.name,
           content: c.content,
           style: c.style || '',
@@ -128,7 +129,51 @@
     return { contents: f.content, trees: f.tree, cells: cells };
   }
 
+  const CATEGORY_ORDER = CATEGORIES; // the sheet legend order
+
+  // A tree's activities, each with its weapons (and the builds using each weapon).
+  function byTree(rows, tree) {
+    const acts = {};
+    rows.forEach(function (r) {
+      if (r.tree !== tree) return;
+      const a = acts[r.content] = acts[r.content] || {};
+      const w = a[r.en] = a[r.en] || { en: r.en, es: r.es, rows: [] };
+      w.rows.push(r);
+    });
+    return Object.keys(acts).sort().map(function (content) {
+      const weapons = Object.keys(acts[content]).sort().map(function (en) { return acts[content][en]; });
+      return { content: content, weapons: weapons };
+    });
+  }
+
+  // The comps of an activity, in data order.
+  function byActivity(rows, content) {
+    const out = [];
+    const seen = {};
+    rows.forEach(function (r) {
+      if (r.content !== content) return;
+      if (!seen[r.compId]) {
+        seen[r.compId] = { compId: r.compId, compName: r.compName, style: r.style, count: 0 };
+        out.push(seen[r.compId]);
+      }
+      seen[r.compId].count++;
+    });
+    return out;
+  }
+
+  // A comp's builds grouped by role type, in CATEGORY_ORDER.
+  function compRoles(rows, compId) {
+    const mine = rows.filter(function (r) { return r.compId === compId; });
+    return CATEGORY_ORDER.map(function (cat) {
+      return { category: cat, rows: mine.filter(function (r) { return r.category === cat; }) };
+    }).filter(function (g) { return g.rows.length; });
+  }
+
   return {
+    byTree: byTree,
+    byActivity: byActivity,
+    compRoles: compRoles,
+    CATEGORY_ORDER: CATEGORY_ORDER,
     matrix: matrix,
     validate: validate,
     flatten: flatten,
