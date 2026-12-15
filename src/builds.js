@@ -40,7 +40,7 @@
     return errors;
   }
 
-  const FILTER_KEYS = ['content', 'style', 'category', 'tree'];
+  const FILTER_KEYS = ['content', 'compId', 'style', 'category', 'tree'];
 
   function identify(b) {
     // The weapon item (game data) is the truth; sheet role labels can mislead.
@@ -104,7 +104,23 @@
     return out;
   }
 
+  // Content x weapon tree: the distinct weapons that have a build for that content.
+  function matrix(rows) {
+    const cells = {};
+    rows.forEach(function (r) {
+      const byTree = cells[r.content] = cells[r.content] || {};
+      const list = byTree[r.tree] = byTree[r.tree] || [];
+      if (list.indexOf(r.en) === -1) list.push(r.en);
+    });
+    Object.keys(cells).forEach(function (c) {
+      Object.keys(cells[c]).forEach(function (t) { cells[c][t].sort(); });
+    });
+    const f = facets(rows);
+    return { contents: f.content, trees: f.tree, cells: cells };
+  }
+
   return {
+    matrix: matrix,
     validate: validate,
     flatten: flatten,
     search: search,

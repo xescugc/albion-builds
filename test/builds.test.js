@@ -106,3 +106,22 @@ test('the weapon item decides the tree over a misleading role label', () => {
   assert.deepEqual(roles(Builds.search([golem, fila], 'golem')), ['GOLEM']);
   assert.deepEqual(roles(Builds.search([golem, fila], 'equilibrio')), ['FILA 1']);
 });
+
+test('matrix lists the distinct weapons per content and tree', () => {
+  const m = Builds.matrix(rows);
+  assert.deepEqual(m.contents, ['static', 'zvz']);
+  assert.deepEqual(m.trees, ['Arcane', 'Cursed', 'Mace']);
+  assert.deepEqual(m.cells.zvz.Mace, ['Bedrock Mace', 'Oathkeepers']);
+  assert.deepEqual(m.cells.static.Mace, ['Incubus Mace']);
+  assert.equal(m.cells.static.Arcane, undefined);
+});
+
+test('matrix counts a weapon once even if several builds use it', () => {
+  const twice = rows.concat([Object.assign({}, rows[0], { role: 'JURADORES 2' })]);
+  assert.deepEqual(Builds.matrix(twice).cells.zvz.Mace, ['Bedrock Mace', 'Oathkeepers']);
+});
+
+test('filter and facets by comp', () => {
+  assert.deepEqual(Builds.facets(rows).compId, ['pve-static-test', 'zvz-kite-test']);
+  assert.deepEqual(roles(Builds.search(rows, '', { compId: 'pve-static-test' })), ['SHADOW', 'Tank']);
+});
