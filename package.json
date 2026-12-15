@@ -1,0 +1,9 @@
+{
+  "name": "albion-builds",
+  "private": true,
+  "description": "Search the guild's Albion Online comp builds",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8000"
+  }
+}
