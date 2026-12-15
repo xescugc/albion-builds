@@ -18,6 +18,10 @@
       "Furia del Cielo",
       "Sky's Fury"
     ],
+    "AMBUSH": [
+      "Emboscada",
+      "Ambush"
+    ],
     "ARCANECORRIDOR": [
       "Pasillo del tiempo",
       "Time Corridor"
@@ -38,6 +42,10 @@
       "Área de putrefacción",
       "Area of Decay"
     ],
+    "ARMORCHAIN": [
+      "Encadenar alma",
+      "Soul Chain"
+    ],
     "ARMORPIERCER": [
       "Perforador de armaduras",
       "Armor Piercer"
@@ -53,6 +61,18 @@
     "ARROWRAIN": [
       "Lluvia de flechas",
       "Rain of Arrows"
+    ],
+    "ASSASSINSPIRIT": [
+      "Espíritu asesino",
+      "Assassin Spirit"
+    ],
+    "ASSASSIN_DASH": [
+      "Corte veloz",
+      "Swift Cut"
+    ],
+    "AVALON_BEAM": [
+      "Rayo avaloniano",
+      "Avalonian Beam"
     ],
     "AXETHROW": [
       "Bandido de sangre",
@@ -74,6 +94,10 @@
       "Frenesí de batalla",
       "Battle Frenzy"
     ],
+    "BEARTRAP": [
+      "Trampa para osos",
+      "Bear Trap"
+    ],
     "BLACKHOLE": [
       "Agujero negro",
       "Black Hole"
@@ -89,6 +113,10 @@
     "BLESSED_MACES": [
       "Aurora bendita",
       "Blessed Aurora"
+    ],
+    "BLINDSPOT": [
+      "Punto ciego",
+      "Blind Spot"
     ],
     "BLINK": [
       "Destello",
@@ -118,6 +146,10 @@
       "Armadura viviente",
       "Living Armor"
     ],
+    "BURNAURA": [
+      "Auto combustión",
+      "Self Ignition"
+    ],
     "BURNINGARROWS": [
       "Flechas explosivas",
       "Explosive Arrows"
@@ -137,6 +169,10 @@
     "CELESTIAL_SPHERE": [
       "Esfera celestial",
       "Celestial Sphere"
+    ],
+    "CHAINDASH": [
+      "Corte de cadena",
+      "Chain Slash"
     ],
     "CHARGESLOWAE": [
       "Carga ralentizadora",
@@ -218,9 +254,17 @@
       "Hoz maldita",
       "Cursed Sickle"
     ],
+    "CURSEDBEAM": [
+      "Rayo maldito",
+      "Cursed Beam"
+    ],
     "CURSEDHANDS_STACKUP": [
       "Rencor",
       "Grudge"
+    ],
+    "CURSEDOT": [
+      "Maldición vil",
+      "Vile Curse"
     ],
     "CURSED_SPLAT": [
       "Brea maldita",
@@ -229,6 +273,10 @@
     "CURSED_WALL": [
       "Alma angustiada",
       "Anguished Soul"
+    ],
+    "CURSENOVA": [
+      "Profanar",
+      "Desecrate"
     ],
     "CURSEULTIMATE": [
       "Cataclismo",
@@ -302,6 +350,10 @@
       "Destello embravecido",
       "Raging Blink"
     ],
+    "DODGE": [
+      "Esquivar",
+      "Dodge"
+    ],
     "DUALAXE_CRAWLER": [
       "Corte al ras",
       "Razor Cut"
@@ -366,6 +418,10 @@
       "Campo ardiente",
       "Burning Field"
     ],
+    "FIRESTAFFIGNITE2_SPREAD": [
+      "Explosión de llamas",
+      "Flame Blast"
+    ],
     "FIREWALL": [
       "Muro llameante",
       "Wall of Flames"
@@ -385,6 +441,10 @@
     "FLAMETORNADO": [
       "Tornado de fuego",
       "Flame Tornado"
+    ],
+    "FLEE": [
+      "Huida",
+      "Flee"
     ],
     "FORCESHIELD": [
       "Escudo de fuerza",
@@ -422,6 +482,10 @@
       "Prisión glacial",
       "Glacial Prison"
     ],
+    "GENEROUSHEAL": [
+      "Curación generosa",
+      "Generous Heal"
+    ],
     "GHOSTSTRIKE": [
       "Golpe fantasmal",
       "Ghost Strike"
@@ -458,6 +522,10 @@
       "Trituratierra",
       "Earth Crusher"
     ],
+    "GROWING_RAGE": [
+      "Rabia creciente",
+      "Growing Rage"
+    ],
     "GUARDRUNE": [
       "Runa guardiana",
       "Guard Rune"
@@ -481,6 +549,10 @@
     "HAMMER_TREMOR": [
       "Temblor sísmico",
       "Seismic Tremor"
+    ],
+    "HASTE": [
+      "Premura",
+      "Haste"
     ],
     "HAWK_SHOT_MULTI1": [
       "Halcón translúcido",
@@ -610,6 +682,10 @@
       "Ojo de la Tormenta",
       "Eye of the Storm"
     ],
+    "MAGICCIRCLE": [
+      "Runa mágica",
+      "Magic Rune"
+    ],
     "MAGICSHOCK": [
       "Choque mágico",
       "Magic Shock"
@@ -625,6 +701,10 @@
     "MANADRAIN": [
       "Fuente de energía",
       "Energy Source"
+    ],
+    "MAXHEALTHBUFF": [
+      "Gigante",
+      "Giant"
     ],
     "METEOR": [
       "Meteoro",
@@ -658,6 +738,10 @@
       "Semilla espiritual",
       "Spiritual Seed"
     ],
+    "OVERSPRINT": [
+      "Ráfaga",
+      "Rush"
+    ],
     "PASSIVE_AASPEEDCHANCE_BOW": [
       "Velocidad de auto ataques",
       "Auto-Attack Speed"
@@ -686,6 +770,10 @@
       "Decisiones rápidas",
       "Quick Thinker"
     ],
+    "PASSIVE_ARMOR_INCREASED_AASPEED": [
+      "Prontitud",
+      "Swiftness"
+    ],
     "PASSIVE_ARMOR_INCREASED_CASTSPEED": [
       "Concentración",
       "Concentration"
@@ -710,6 +798,10 @@
       "Cortes profundos",
       "Deep Cuts"
     ],
+    "PASSIVE_BURN": [
+      "Arder",
+      "Burn"
+    ],
     "PASSIVE_CASTINGSPEED_CHANCE_FIRESTAFF": [
       "Atacante agresivo",
       "Aggressive Caster"
@@ -721,6 +813,10 @@
     "PASSIVE_CASTSPEED": [
       "Concentración",
       "Concentration"
+    ],
+    "PASSIVE_CCDURATION": [
+      "Autoridad",
+      "Authority"
     ],
     "PASSIVE_CCDURATION_CHANCE_MACE": [
       "Combate aterrador",
@@ -746,6 +842,10 @@
       "Enérgico",
       "Energetic"
     ],
+    "PASSIVE_ENERGYCHANCE_FROSTSTAFF": [
+      "Enérgico",
+      "Energetic"
+    ],
     "PASSIVE_ENERGYCHANCE_HAMMER": [
       "Enérgico",
       "Energetic"
@@ -761,6 +861,10 @@
     "PASSIVE_FROST": [
       "Congelado",
       "Frost"
+    ],
+    "PASSIVE_HEAD_YIELD_HIDE_T8": [
+      "Habilidades de despellejadura",
+      "Skinning Skills"
     ],
     "PASSIVE_HEALPOWERCHANCE": [
       "Caridad llena de adrenalina",
@@ -786,6 +890,10 @@
       "Furia fatal",
       "Fatal Fury"
     ],
+    "PASSIVE_KNUCKLE_BRAWLER_SPEED": [
+      "Furia fatal",
+      "Fatal Fury"
+    ],
     "PASSIVE_KNUCKLE_COMBOBREAKER": [
       "Difícil de atrapar",
       "Hard to Catch"
@@ -801,6 +909,10 @@
     "PASSIVE_PLATEARMOR_HEALTH_REDUCTION": [
       "Aplastamiento del espíritu",
       "Spirit Crush"
+    ],
+    "PASSIVE_PLATEARMOR_THREATGENERATION": [
+      "Instinto protector",
+      "Protective Instinct"
     ],
     "PASSIVE_REDUCED_ENERGYCOST": [
       "Eficiencia",
@@ -818,9 +930,17 @@
       "Romperreglas",
       "Rule Bender"
     ],
+    "PASSIVE_SHOES_YIELD_ORE_T8": [
+      "Habilidades de minería",
+      "Mining Skills"
+    ],
     "PASSIVE_SLOWPOISON": [
       "Veneno lento",
       "Slow Poison"
+    ],
+    "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF": [
+      "Furioso",
+      "Furious"
     ],
     "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF": [
       "Furioso",
@@ -834,6 +954,14 @@
       "Golpe aturdidor",
       "Stunning Strike"
     ],
+    "PASSIVE_STUNCHANCE_QUARTERSTAFF": [
+      "Golpe aturdidor",
+      "Stunning Strike"
+    ],
+    "PERPETUALENERGY": [
+      "Energía perpetua",
+      "Perpetual Energy"
+    ],
     "PRIMALSLAM": [
       "Fuerza de la naturaleza",
       "Force of Nature"
@@ -845,6 +973,10 @@
     "PUNCHCOMBO": [
       "Golpe devastador",
       "Devastating Strike"
+    ],
+    "PURGE_HELMET": [
+      "Purga",
+      "Purge"
     ],
     "PURGINGSHIELD2": [
       "Escudo purgador",
@@ -930,6 +1062,10 @@
       "Segada sangrienta",
       "Bloody Reap"
     ],
+    "SEARING_FLAME": [
+      "Llama abrasadora",
+      "Searing Flame"
+    ],
     "SELF_CLEANSE": [
       "Purificación",
       "Cleanse"
@@ -978,9 +1114,17 @@
       "Deriva posicional",
       "Positional Drift"
     ],
+    "SHAPE_W_DAMAGE_AOE": [
+      "Distorsión",
+      "Distortion"
+    ],
     "SHAPE_W_POLYMORPH": [
       "Polimorfo",
       "Polymorph"
+    ],
+    "SHAPE_W_TETHERBEAM": [
+      "Atadura móvil",
+      "Tether Shift"
     ],
     "SHATTER_Q": [
       "Ola helada",
@@ -993,6 +1137,10 @@
     "SHOCKWAVE": [
       "Cuervo de Morgana",
       "Morgana Raven"
+    ],
+    "SHOCKWAVE_PUNCH": [
+      "Onda de Choque",
+      "Shockwave"
     ],
     "SHOVEL": [
       "Arrojar",
@@ -1017,6 +1165,10 @@
     "SKILLSHOT_STUN": [
       "Flecha mágica",
       "Magic Arrow"
+    ],
+    "SKILLSHOT_TELEPORT": [
+      "Borde de sombra",
+      "Shadow Edge"
     ],
     "SKULLCURSE": [
       "Gritos embrujados",
@@ -1106,6 +1258,10 @@
       "Rompelímites",
       "Limitbreaker"
     ],
+    "SWORD_SPIN": [
+      "Ciclón de cuchillas",
+      "Blade Cyclone"
+    ],
     "TAINTED_STEEL": [
       "Acero corrupto",
       "Corrupting Steel"
@@ -1113,6 +1269,14 @@
     "TAR_RING": [
       "Anillo inercial",
       "Inertia Ring"
+    ],
+    "TAUNT": [
+      "Provocar",
+      "Taunt"
+    ],
+    "THREATENINGSMASH": [
+      "Golpe amenazante",
+      "Threatening Smash"
     ],
     "THREATENINGSTRIKE_HAMMER": [
       "Golpe amenazante",

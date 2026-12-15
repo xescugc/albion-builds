@@ -2439,7 +2439,26 @@
           "cape": "T8 Martlock Cape",
           "food": "T8 Beef Sandwich",
           "potion": "T3.1 Calming Potion",
-          "mount": null
+          "mount": null,
+          "abilities": {
+            "weapon": {
+              "q": "THREATENINGSMASH",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "TAUNT",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "MAXHEALTHBUFF",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "DAGAS",
@@ -2448,25 +2467,64 @@
           "offhand": "T8 Torch",
           "head": "T8 Assassin Hood",
           "chest": "T7 Hunter Jacket",
-          "shoes": "T8 Stalker Shoes",
+          "shoes": "T8 Mage Sandals",
           "cape": "T8 Lymhurst Cape",
           "food": "T8 Beef Stew",
           "potion": "T3.1 Calming Potion",
           "mount": null,
-          "notes": "Two dagger players (the build is posted twice). W stops the aspects' abilities. Rotation: 3× Q (both daggers), then chest and E at the same time, then the assassin ability to reset."
+          "notes": "Two dagger players (the build is posted twice). W stops the aspects' abilities. Rotation: 3× Q (both daggers), then chest and E at the same time, then the assassin ability to reset. Shoes corrected from the screenshot (was Stalker Shoes).",
+          "abilities": {
+            "weapon": {
+              "q": "SUNDERARMOR2",
+              "w": "DEEPCUTS",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "HASTE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DODGE",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "HEALER",
           "category": "healer",
-          "weapon": "T8 Holy Staff",
+          "weapon": "T8 Hallowfall",
           "offhand": "T8 Celestial Censer",
           "head": "T8 Druid Cowl",
           "chest": "T7 Guardian Armor",
-          "shoes": "T7 Cleric Sandals",
+          "shoes": "T7 Scholar Sandals",
           "cape": "T8 Lymhurst Cape",
           "food": "T7 Pork Omelette",
           "potion": "T3.1 Calming Potion",
-          "mount": null
+          "mount": null,
+          "notes": "Weapon and shoes corrected from the screenshot (was Holy Staff / Cleric Sandals).",
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HOLY_ASCENDED"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "DODGE",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
         }
       ]
     },
@@ -2815,7 +2873,27 @@
             "T8 Avalonian Beef Sandwich",
             "T8 Caerleon Cape"
           ],
-          "notes": "Optional head: Royal Helmet. Cape not named on the sheet (two cape icons)."
+          "notes": "Optional head: Royal Helmet. Cape not named on the sheet (two cape icons).",
+          "abilities": {
+            "weapon": {
+              "q": "THREATENINGSMASH",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_CCDURATION_CHANCE_MACE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_CCDURATION"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_CCDURATION",
+              "p2": "PASSIVE_PLATEARMOR_THREATGENERATION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "Healer - HCE",
@@ -2839,7 +2917,26 @@
             "T7 Sticky Potion",
             "T3 Calming Potion"
           ],
-          "notes": "Optional heads: Specter Hood, Druid Cowl."
+          "notes": "Optional heads: Specter Hood, Druid Cowl.",
+          "abilities": {
+            "weapon": {
+              "q": "GENEROUSHEAL",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SACRIFICE_HEAL",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "Support Shadowcaller - HCE",
@@ -2859,7 +2956,26 @@
             "T8 Cultist Sandals",
             "T7 Major Sticky Potion"
           ],
-          "notes": "Optional shoes: Cultist Sandals."
+          "notes": "Optional shoes: Cultist Sandals.",
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "DPS Shadowcaller - HCE",
@@ -2878,7 +2994,26 @@
             "T7 Roast Pork",
             "T8 Morgana Cape"
           ],
-          "notes": "Cape not named on the sheet (two cape icons)."
+          "notes": "Cape not named on the sheet (two cape icons).",
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "CURSEDBEAM",
+              "p": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "BURNAURA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "Frost DPS - HCE",
@@ -2897,7 +3032,26 @@
             "T8 Royal Sandals",
             "T8 Beef Stew"
           ],
-          "notes": "Optional shoes: Royal Sandals."
+          "notes": "Optional shoes: Royal Sandals.",
+          "abilities": {
+            "weapon": {
+              "q": "ICESHARD",
+              "w": "ICE_SCULPTURE",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF"
+            },
+            "head": {
+              "a": "PERPETUALENERGY",
+              "p": "PASSIVE_CASTSPEED"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_CASTSPEED"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "Lightcaller DPS - HCE",
@@ -2913,7 +3067,26 @@
           "mount": null,
           "swaps": [
             "T7 Pork Omelette"
-          ]
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_DAMAGE_AOE",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         }
       ]
     },
@@ -3145,7 +3318,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón de Caminallamas del gran maestro, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Bastón de Caminallamas del gran maestro, Hábito de diablo, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "SEARING_FLAME",
+              "w": "FIRESTAFFIGNITE2_SPREAD",
+              "p": "PASSIVE_BURN"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "DOBLE FILO",
@@ -3167,7 +3359,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón de doble filo, Hábito de pureza, Chaqueta de asesino, Zapatos de cazador"
+          "notes": "Names on the sheet: Bastón de doble filo, Hábito de pureza, Chaqueta de asesino, Zapatos de cazador",
+          "abilities": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "STUNRUN",
+              "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "CONCEDEMUERTES",
@@ -3189,7 +3400,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Concedemuertes, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Concedemuertes, Hábito de diablo, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "ASSASSINSPIRIT",
+              "w": "CHAINDASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "DAGA DOBLE",
@@ -3211,7 +3441,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Daga doble del anciano, Capucha real, Chaqueta de asesino, Zapatos de tenacidad"
+          "notes": "Names on the sheet: Daga doble del anciano, Capucha real, Chaqueta de asesino, Zapatos de tenacidad",
+          "abilities": {
+            "weapon": {
+              "q": "ASSASSINSPIRIT",
+              "w": "SKILLSHOT_TELEPORT",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "GROWING_RAGE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "ARCO SUSURRANTE",
@@ -3233,7 +3482,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Arco susurrante, Hábito de pureza, Chaqueta de cazador, Zapatos de cazador"
+          "notes": "Names on the sheet: Arco susurrante, Hábito de pureza, Chaqueta de cazador, Zapatos de cazador",
+          "abilities": {
+            "weapon": {
+              "q": "MULTISHOT2",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "HASTE",
+              "p": "PASSIVE_ARMOR_INCREASED_AASPEED"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            }
+          }
         },
         {
           "role": "GARRAS",
@@ -3255,7 +3523,25 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Garras, Hábito de diablo, Chaqueta de asesino, Zapatos de cazador"
+          "notes": "Names on the sheet: Garras, Hábito de diablo, Chaqueta de asesino, Zapatos de cazador",
+          "abilities": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "SKILLSHOT_TELEPORT",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "PURGE_HELMET"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            }
+          }
         },
         {
           "role": "PICA",
@@ -3277,7 +3563,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Pica del anciano, Hábito de diablo, Chaqueta de asesino, Zapatos de asesino"
+          "notes": "Names on the sheet: Pica del anciano, Hábito de diablo, Chaqueta de asesino, Zapatos de asesino",
+          "abilities": {
+            "weapon": {
+              "q": "SPIRITSPEAR",
+              "w": "SKILLSHOT_PULL",
+              "p": "PASSIVE_AASPEEDCHANCE_SPEAR"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_AASPEED"
+            },
+            "shoes": {
+              "a": "ASSASSIN_DASH",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            }
+          }
         },
         {
           "role": "BUSCADOR DE GRIAL",
@@ -3299,7 +3604,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Buscador de grial, Hábito de diablo, Chaqueta de asesino, Zapatos de cazador"
+          "notes": "Names on the sheet: Buscador de grial, Hábito de diablo, Chaqueta de asesino, Zapatos de cazador",
+          "abilities": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "STUNRUN",
+              "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "MERODEADOR",
@@ -3321,7 +3645,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón de merodeador, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Bastón de merodeador, Hábito de diablo, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_TETHERBEAM",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "BRAZALES DE BATALLA",
@@ -3343,7 +3686,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Brazales de batalla del anciano, Hábito de diablo, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Brazales de batalla del anciano, Hábito de diablo, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "SHOCKWAVE_PUNCH",
+              "w": "TRIPLE_KICK",
+              "p": "PASSIVE_KNUCKLE_BRAWLER_SPEED"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "ESPADA TALLADA",
@@ -3365,7 +3727,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Espada tallada, Hábito de diablo, Túnica de pureza, Zapatos de asesino"
+          "notes": "Names on the sheet: Espada tallada, Hábito de diablo, Túnica de pureza, Zapatos de asesino",
+          "abilities": {
+            "weapon": {
+              "q": "HEROICSTRIKE2",
+              "w": "SWORD_SPIN",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "CASTBUBBLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "ASSASSIN_DASH",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "INFERNAL",
@@ -3387,7 +3768,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón infernal, Hábito de pureza, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Bastón infernal, Hábito de pureza, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "SEARING_FLAME",
+              "w": "FIRESTAFFIGNITE2_SPREAD",
+              "p": "PASSIVE_BURN"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "HIELO",
@@ -3409,7 +3809,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón de hielo, Hábito de pureza, Chaqueta de asesino, Zapatos de cazador"
+          "notes": "Names on the sheet: Bastón de hielo, Hábito de pureza, Chaqueta de asesino, Zapatos de cazador",
+          "abilities": {
+            "weapon": {
+              "q": "SHATTER_Q",
+              "w": "FROSTNOVA",
+              "p": "PASSIVE_ENERGYCHANCE_FROSTSTAFF"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "PATAS DE OSO",
@@ -3431,7 +3850,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Patas de oso, Hábito de diablo, Chaqueta de asesino, Sandalias reales (version 1)"
+          "notes": "Names on the sheet: Patas de oso, Hábito de diablo, Chaqueta de asesino, Sandalias reales (version 1)",
+          "abilities": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXE_CHARGE",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "MALDITO",
@@ -3453,7 +3891,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón maldito, Hábito de pureza, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Bastón maldito, Hábito de pureza, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "CURSEDOT",
+              "w": "CURSENOVA",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "MALDICIÓN DE VIDA",
@@ -3475,7 +3932,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Bastón de maldición de vida, Hábito de pureza, Chaqueta de asesino, Sandalias reales"
+          "notes": "Names on the sheet: Bastón de maldición de vida, Hábito de pureza, Chaqueta de asesino, Sandalias reales",
+          "abilities": {
+            "weapon": {
+              "q": "CURSEDOT",
+              "w": "CURSENOVA",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "PATAS DE OSO",
@@ -3497,7 +3973,26 @@
             "Fiend Robe",
             "Robe of Purity"
           ],
-          "notes": "Names on the sheet: Patas de oso, Hábito de diablo, Chaqueta de asesino, Sandalias reales (version 2)"
+          "notes": "Names on the sheet: Patas de oso, Hábito de diablo, Chaqueta de asesino, Sandalias reales (version 2)",
+          "abilities": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXE_CHARGE",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },
@@ -3619,7 +4114,25 @@
             "Invisibility Potion",
             "Staff of Balance"
           ],
-          "notes": "Names on the sheet: Gorro de peletero, Buscador de grial, Armadura de guardatumbas, Zapatos de cazador."
+          "notes": "Names on the sheet: Gorro de peletero, Buscador de grial, Armadura de guardatumbas, Zapatos de cazador.",
+          "abilities": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "STUNRUN",
+              "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "BEARTRAP"
+            },
+            "chest": {
+              "a": "ARMORCHAIN",
+              "p": "PASSIVE_ARMOR_CCDURATION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "MAZA",
@@ -3637,7 +4150,26 @@
             "Invisibility Potion",
             "Staff of Balance"
           ],
-          "notes": "Names on the sheet: Gorro de peletero, Maza del anciano, Armadura de guardatumbas, Zapatos de cazador."
+          "notes": "Names on the sheet: Gorro de peletero, Maza del anciano, Armadura de guardatumbas, Zapatos de cazador.",
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_STUNCHANCE"
+            },
+            "head": {
+              "a": "BEARTRAP",
+              "p": "PASSIVE_HEAD_YIELD_HIDE_T8"
+            },
+            "chest": {
+              "a": "ARMORCHAIN",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "EQUILIBRIO (mamut)",
@@ -3655,7 +4187,26 @@
             "Invisibility Potion",
             "Staff of Balance"
           ],
-          "notes": "Names on the sheet: Capucha de asesino, Bastón de equilibrio, Chaqueta de espectro, Botas de trabajo de minero. Post: important to bring the command mammoth."
+          "notes": "Names on the sheet: Capucha de asesino, Bastón de equilibrio, Chaqueta de espectro, Botas de trabajo de minero. Post: important to bring the command mammoth.",
+          "abilities": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "STUNRUN",
+              "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "BURNAURA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "FLEE",
+              "p": "PASSIVE_SHOES_YIELD_ORE_T8"
+            }
+          }
         },
         {
           "role": "EQUILIBRIO",
@@ -3673,7 +4224,26 @@
             "Invisibility Potion",
             "Staff of Balance"
           ],
-          "notes": "Names on the sheet: Gorro de peletero, Bastón de equilibrio, Armadura de guardatumbas, Zapatos de cazador."
+          "notes": "Names on the sheet: Gorro de peletero, Bastón de equilibrio, Armadura de guardatumbas, Zapatos de cazador.",
+          "abilities": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "STUNRUN",
+              "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "BEARTRAP",
+              "p": "PASSIVE_HEAD_YIELD_HIDE_T8"
+            },
+            "chest": {
+              "a": "ARMORCHAIN",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         }
       ]
     },
