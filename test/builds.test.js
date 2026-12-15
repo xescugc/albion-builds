@@ -35,3 +35,59 @@ test('validate reports bad build fields', () => {
   assert.ok(errors.includes('comps[0].builds[1]: needs a weapon or a mount'));
   assert.ok(errors.includes('comps[0].builds[2]: party must be an array of integers'));
 });
+
+const rows = Builds.flatten(sample);
+const roles = (list) => list.map((r) => r.role);
+
+test('flatten gives one row per build with comp info and English name/tree', () => {
+  assert.equal(rows.length, 5);
+  const j = rows[0];
+  assert.equal(j.role, 'JURADORES');
+  assert.equal(j.en, 'Oathkeepers');
+  assert.equal(j.tree, 'Mace');
+  assert.equal(j.compName, 'TEST ZVZ KITE');
+  assert.equal(j.content, 'zvz');
+  assert.equal(j.style, 'kite');
+});
+
+test('flatten uses the weapon when the role is generic', () => {
+  const tank = rows.find((r) => r.role === 'Tank');
+  assert.equal(tank.en, 'Incubus Mace');
+  assert.equal(tank.tree, 'Mace');
+});
+
+test('search by Spanish slang, English name or accented spelling', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'maracas')), ['JURADORES']);
+  assert.deepEqual(roles(Builds.search(rows, 'oathkeepers')), ['JURADORES']);
+  assert.deepEqual(roles(Builds.search(rows, 'JURÁDORES')), ['JURADORES']);
+});
+
+test('short aliases match only their weapon', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'sc')), ['SHADOW']);
+  assert.deepEqual(roles(Builds.search(rows, 'ga')), ['GA']);
+});
+
+test('a tree name finds the whole tree', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'mace')), ['JURADORES', 'Lecho (Demon Deff)', 'Tank']);
+});
+
+test('free text matches items, all words required', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'judicator')), ['JURADORES']);
+  assert.deepEqual(roles(Builds.search(rows, 'demon armor')), ['Lecho (Demon Deff)']);
+  assert.deepEqual(roles(Builds.search(rows, 'demon robe')), []);
+});
+
+test('filters combine with the query', () => {
+  assert.equal(Builds.search(rows, '', { content: 'static' }).length, 2);
+  assert.deepEqual(roles(Builds.search(rows, '', { category: 'tank', content: 'zvz' })), ['Lecho (Demon Deff)']);
+  assert.deepEqual(roles(Builds.search(rows, 'mace', { style: 'kite' })), ['JURADORES', 'Lecho (Demon Deff)']);
+  assert.equal(Builds.search(rows, '', {}).length, 5);
+});
+
+test('facets list the distinct filter values, sorted', () => {
+  const f = Builds.facets(rows);
+  assert.deepEqual(f.content, ['static', 'zvz']);
+  assert.deepEqual(f.style, ['kite']);
+  assert.deepEqual(f.category, ['dps', 'support', 'tank']);
+  assert.deepEqual(f.tree, ['Arcane', 'Cursed', 'Mace']);
+});

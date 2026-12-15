@@ -40,5 +40,71 @@
     return errors;
   }
 
-  return { validate: validate, CATEGORIES: CATEGORIES, ITEM_FIELDS: ITEM_FIELDS };
+  const FILTER_KEYS = ['content', 'style', 'category', 'tree'];
+
+  function identify(b) {
+    const byRole = Aliases.resolve(b.role);
+    if (byRole && byRole.tree !== 'Generic') return byRole;
+    return Aliases.resolve(b.weapon) || Aliases.resolve(b.mount) || byRole ||
+      { en: b.weapon || b.mount || b.role, tree: '?' };
+  }
+
+  function flatten(data) {
+    const out = [];
+    data.comps.forEach(function (c) {
+      c.builds.forEach(function (b) {
+        const info = identify(b);
+        const row = Object.assign({}, b, {
+          compId: c.id,
+          compName: c.name,
+          content: c.content,
+          style: c.style || '',
+          en: info.en,
+          tree: info.tree,
+        });
+        const parts = [row.role, row.en, row.tree, row.compName, row.notes]
+          .concat(ITEM_FIELDS.map(function (f) { return row[f]; }))
+          .concat(row.swaps || []);
+        row._hay = Aliases.normalize(parts.filter(Boolean).join(' '));
+        out.push(row);
+      });
+    });
+    return out;
+  }
+
+  function search(rows, query, filters) {
+    filters = filters || {};
+    const q = Aliases.normalize(query);
+    const exact = q ? Aliases.lookup(q) : null;
+    const tokens = q ? q.split(' ') : [];
+    return rows.filter(function (r) {
+      for (let i = 0; i < FILTER_KEYS.length; i++) {
+        const k = FILTER_KEYS[i];
+        if (filters[k] && r[k] !== filters[k]) return false;
+      }
+      if (!q) return true;
+      // Query is exactly a weapon alias ("sc", "maracas", "mace"):
+      // match that weapon, or the whole tree when the query is a tree name.
+      if (exact) return r.en === exact.en || Aliases.normalize(r.tree) === q;
+      return tokens.every(function (t) { return r._hay.indexOf(t) !== -1; });
+    });
+  }
+
+  function facets(rows) {
+    const out = {};
+    FILTER_KEYS.forEach(function (k) {
+      out[k] = Array.from(new Set(rows.map(function (r) { return r[k]; }).filter(Boolean))).sort();
+    });
+    return out;
+  }
+
+  return {
+    validate: validate,
+    flatten: flatten,
+    search: search,
+    facets: facets,
+    CATEGORIES: CATEGORIES,
+    ITEM_FIELDS: ITEM_FIELDS,
+    FILTER_KEYS: FILTER_KEYS,
+  };
 });
