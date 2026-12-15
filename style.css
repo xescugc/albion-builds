@@ -106,3 +106,4 @@ button { cursor: pointer; }
   border-radius: 4px; font-size: .65rem; padding: 0 3px; color: var(--accent); }
 .caption { margin: .6rem 1rem; min-height: 1.4em; font-size: .9rem; }
 @media (max-width: 420px) { .gear { grid-template-columns: repeat(3, 64px); grid-auto-rows: 64px; } .si { width: 44px; height: 44px; } }
+@media (max-width: 420px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile small { font-size: .75rem; } }
