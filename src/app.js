@@ -303,11 +303,16 @@
     // The weapon's E is fixed by the game, so it is filled in for every build.
     const e = r.weapon && Spells.weaponE(Items.id(r.weapon));
     if (e) ab.weapon = Object.assign({}, ab.weapon || {}, { e: e });
-    // Game order: Q, W, E, then passives; a key ending in 2 is a second option for the same slot.
-    const ORDER = ['q', 'w', 'w2', 'q2', 'e', 'a', 'a2', 'p', 'p2'];
+    // Game order: Q, W, E, active, passives. "p2" is a plate chest's second passive;
+    // a key ending in "_or", "_or2"… is an alternative to the same slot, in order of preference.
+    const RANK = ['q', 'w', 'e', 'a', 'p', 'p2'];
+    const rank = (k) => {
+      const m = /^([a-z]2?)(?:_or(\d*))?$/.exec(k) || [k, k];
+      return RANK.indexOf(m[1]) * 10 + (m[2] === undefined ? 0 : 1 + (Number(m[2]) || 0));
+    };
     Object.keys(ab).forEach((k) => {
       const sorted = {};
-      Object.keys(ab[k]).sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y)).forEach((x) => { sorted[x] = ab[k][x]; });
+      Object.keys(ab[k]).sort((x, y) => rank(x) - rank(y)).forEach((x) => { sorted[x] = ab[k][x]; });
       ab[k] = sorted;
     });
     const lines = ABILITY_ITEMS.filter((k) => ab[k] && r[k]);
@@ -321,8 +326,9 @@
         const id = ab[k][key];
         const es = Spells.es(id) || id;
         const en = Spells.en(id);
-        const base = key.replace(/2$/, '');
-        const alt = key !== base && base !== 'p' ? ' (alternativa)' : '';
+        const isAlt = /_or\d*$/.test(key);
+        const base = key.replace(/_or\d*$/, '').replace(/^p2$/, 'p');
+        const alt = isAlt ? ' (alternativa)' : '';
         const name = ABILITY_LABEL[base] + alt + ': ' + (en && en !== es ? es + ' · ' + en : es);
         const c = cell('si' + (base === 'p' ? ' passive' : '') + (alt ? ' alt' : ''), Spells.icon(id, 64), name, caption);
         const letter = base === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[base];

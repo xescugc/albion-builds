@@ -458,6 +458,10 @@
       "Viento helado",
       "Freezing Wind"
     ],
+    "FROSTBOMB_CASTSLOW": [
+      "Bomba helada",
+      "Frost Bomb"
+    ],
     "FROSTNOVA": [
       "Nova helada",
       "Frost Nova"
@@ -885,6 +889,10 @@
     "PASSIVE_KNOCKBACKCHANCE": [
       "Rayos forzosos",
       "Forceful Bolts"
+    ],
+    "PASSIVE_KNOCKBACK_CASTER_HOLYSTAFF": [
+      "Fuerza mágica",
+      "Magic Force"
     ],
     "PASSIVE_KNUCKLE_BRAWLER": [
       "Furia fatal",

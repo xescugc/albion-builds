@@ -1639,8 +1639,8 @@
             "weapon": {
               "q": "HOLYFLASH",
               "w": "HEALINGBEAM",
-              "w2": "HOLYORB",
-              "p": "PASSIVE_HOLY_ASCENDED"
+              "p": "PASSIVE_HOLY_ASCENDED",
+              "w_or": "HOLYORB"
             },
             "head": {
               "a": "SELF_CLEANSE",
@@ -2922,7 +2922,8 @@
             "weapon": {
               "q": "GENEROUSHEAL",
               "w": "HEALINGBEAM",
-              "p": "PASSIVE_HEALPOWERCHANCE"
+              "p": "PASSIVE_HEALPOWERCHANCE",
+              "p_or": "PASSIVE_KNOCKBACK_CASTER_HOLYSTAFF"
             },
             "head": {
               "a": "SACRIFICE_HEAL",
@@ -2961,7 +2962,9 @@
             "weapon": {
               "q": "CURSED_SPLAT",
               "w": "ARMORPIERCER",
-              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF"
+              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF",
+              "w_or": "CURSEDBEAM",
+              "p_or": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
             },
             "head": {
               "a": "ARMOR_CD_RESET",
@@ -2973,7 +2976,8 @@
             },
             "shoes": {
               "a": "BLINDSPOT",
-              "p": "PASSIVE_CD_REDUCTION"
+              "p": "PASSIVE_CD_REDUCTION",
+              "a_or": "SPRINT_CD_REDUCTION"
             }
           }
         },
@@ -2999,19 +3003,23 @@
             "weapon": {
               "q": "CURSED_SPLAT",
               "w": "CURSEDBEAM",
-              "p": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
+              "p": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF",
+              "w_or": "ARMORPIERCER"
             },
             "head": {
               "a": "SMELLOFBLOOD",
-              "p": "PASSIVE_BALANCE"
+              "p": "PASSIVE_BALANCE",
+              "p_or": "PASSIVE_CD_REDUCTION"
             },
             "chest": {
               "a": "BURNAURA",
-              "p": "PASSIVE_ARMOR_BALANCE"
+              "p": "PASSIVE_ARMOR_BALANCE",
+              "p_or": "PASSIVE_ARMOR_CD_REDUCTION"
             },
             "shoes": {
               "a": "BLINDSPOT",
-              "p": "PASSIVE_BALANCE"
+              "p": "PASSIVE_BALANCE",
+              "p_or": "PASSIVE_CD_REDUCTION"
             }
           }
         },
@@ -3037,15 +3045,19 @@
             "weapon": {
               "q": "ICESHARD",
               "w": "ICE_SCULPTURE",
-              "p": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF"
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF",
+              "w_or": "FROST_LANCE",
+              "w_or2": "FROSTBOMB_CASTSLOW"
             },
             "head": {
               "a": "PERPETUALENERGY",
-              "p": "PASSIVE_CASTSPEED"
+              "p": "PASSIVE_CASTSPEED",
+              "p_or": "PASSIVE_INCREASED_DAMAGE"
             },
             "chest": {
               "a": "MAGICCIRCLE",
-              "p": "PASSIVE_ARMOR_INCREASED_CASTSPEED"
+              "p": "PASSIVE_ARMOR_INCREASED_CASTSPEED",
+              "p_or": "PASSIVE_ARMOR_INCREASED_DAMAGE"
             },
             "shoes": {
               "a": "BLINDSPOT",
@@ -3531,7 +3543,8 @@
               "p": "PASSIVE_BLEEDCHANCE"
             },
             "head": {
-              "a": "PURGE_HELMET"
+              "a": "PURGE_HELMET",
+              "p": "PASSIVE_INCREASED_DAMAGE"
             },
             "chest": {
               "a": "AMBUSH",
@@ -4122,11 +4135,13 @@
               "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
             },
             "head": {
-              "a": "BEARTRAP"
+              "a": "BEARTRAP",
+              "p": "PASSIVE_HEAD_YIELD_HIDE_T8"
             },
             "chest": {
               "a": "ARMORCHAIN",
-              "p": "PASSIVE_ARMOR_CCDURATION"
+              "p": "PASSIVE_ARMOR_CCDURATION",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             },
             "shoes": {
               "a": "OVERSPRINT",
@@ -4163,7 +4178,8 @@
             },
             "chest": {
               "a": "ARMORCHAIN",
-              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION",
+              "p": "PASSIVE_ARMOR_CCDURATION"
             },
             "shoes": {
               "a": "OVERSPRINT",
@@ -4237,7 +4253,8 @@
             },
             "chest": {
               "a": "ARMORCHAIN",
-              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION",
+              "p": "PASSIVE_ARMOR_CCDURATION"
             },
             "shoes": {
               "a": "OVERSPRINT",
