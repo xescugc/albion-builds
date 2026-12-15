@@ -1213,7 +1213,7 @@
           "potion": "T4 Minor Poison Potion",
           "mount": null,
           "swaps": [
-            "T8 Black Monk Stave",
+            "T8 Black Monk Staff",
             "T8 Knight Helmet"
           ],
           "notes": "Sheet: Martillo Relámpago 6.4"
@@ -3995,9 +3995,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier S in the tracking tier list."
+          "notes": "Tier S in the tracking tier list. Royal Robe swap abilities: R3 P1."
         },
         {
           "role": "A - HALLOWFALL",
@@ -4031,9 +4031,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1."
         },
         {
           "role": "A - LIFETOUCH STAFF",
@@ -4067,9 +4067,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1."
         },
         {
           "role": "A - HOLY STAFF",
@@ -4103,9 +4103,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier A in the tracking tier list."
+          "notes": "Tier A in the tracking tier list. Royal Robe swap abilities: R3 P1."
         },
         {
           "role": "B - REDEMPTION STAFF",
@@ -4139,9 +4139,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1."
         },
         {
           "role": "B - FALLEN STAFF",
@@ -4175,9 +4175,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1."
         },
         {
           "role": "B - GREAT HOLY STAFF",
@@ -4211,9 +4211,9 @@
             }
           },
           "swaps": [
-            "Royal Robe (R3 P1)"
+            "Royal Robe"
           ],
-          "notes": "Tier B in the tracking tier list."
+          "notes": "Tier B in the tracking tier list. Royal Robe swap abilities: R3 P1."
         }
       ]
     },

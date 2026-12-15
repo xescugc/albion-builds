@@ -20,3 +20,16 @@ test('every build in data/builds.json resolves to a known tree', () => {
   const allowed = unknown.filter((s) => !/pasillo|arbol/i.test(s));
   assert.deepEqual(allowed, [], 'add these roles to src/aliases.js');
 });
+
+test('every item in data/builds.json maps to a game item id (for its icon)', () => {
+  const Items = require('../src/items');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const misses = new Set();
+  data.comps.forEach((c) => c.builds.forEach((b) => {
+    // Items the sheet leaves unnamed or that are still unidentified are allowed (shown without icon).
+    const ok = (s) => Items.id(s) || /\b(unidentified|unspecified)\)/i.test(s);
+    Builds.ITEM_FIELDS.forEach((f) => { if (b[f] && !ok(b[f])) misses.add(b[f]); });
+    (b.swaps || []).forEach((s) => { if (!ok(s)) misses.add(s); });
+  }));
+  assert.deepEqual([...misses], []);
+});
