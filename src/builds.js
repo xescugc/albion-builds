@@ -32,6 +32,20 @@
         (b.verify || []).forEach(function (f) {
           if (ITEM_FIELDS.indexOf(f) === -1) errors.push(w + ': verify field "' + f + '" is not an item field');
         });
+        if (b.abilities !== undefined) {
+          Object.keys(b.abilities || {}).forEach(function (slot) {
+            if (ITEM_FIELDS.indexOf(slot) === -1) {
+              errors.push(w + ': abilities slot "' + slot + '" is not an item field');
+              return;
+            }
+            const picks = b.abilities[slot] || {};
+            Object.keys(picks).forEach(function (k) {
+              if (typeof picks[k] !== 'string' || !picks[k]) {
+                errors.push(w + ': abilities.' + slot + '.' + k + ' must be an ability id');
+              }
+            });
+          });
+        }
         if (b.party !== undefined && !(Array.isArray(b.party) && b.party.every(Number.isInteger))) {
           errors.push(w + ': party must be an array of integers');
         }

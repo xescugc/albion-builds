@@ -1728,7 +1728,7 @@
           "weapon": "T8 Permafrost Prism",
           "offhand": null,
           "head": "T8 Royal Cowl",
-          "chest": "T7 Scholar Robe",
+          "chest": "T7 Mage Robe",
           "shoes": "T7 Royal Sandals",
           "cape": "T8 Morgana Cape",
           "food": "T8 Beef Stew",
@@ -4225,13 +4225,13 @@
       "notes": "Icon-only image with five builds and no role labels: every item is a best guess from the icon. A second image (a public 2025-12 arena tier list by a content creator) was not transcribed: icons too small to read.",
       "builds": [
         {
-          "role": "ALABARDA",
+          "role": "GUJA",
           "category": "dps",
-          "weapon": "T8 Halberd",
+          "weapon": "T8 Glaive",
           "offhand": null,
           "head": "T8 Stalker Hood",
           "chest": "T7 Royal Armor",
-          "shoes": "T7 Mistwalker Shoes",
+          "shoes": "T7 Stalker Shoes",
           "cape": "T8 Thetford Cape",
           "food": "T8 Avalonian Beef Stew",
           "potion": "T7 Major Resistance Potion",
@@ -4239,7 +4239,25 @@
           "swaps": [
             "T8 Sandals of Purity"
           ],
-          "notes": "No role label on the image; role named from the weapon icon."
+          "notes": "No role label on the image; role named from the weapon icon. Weapon and shoes corrected from the ability icons (was Halberd / Mistwalker Shoes).",
+          "abilities": {
+            "weapon": {
+              "q": "SPEAR_LUNGE",
+              "w": "GROUNDSPEAR",
+              "p": "PASSIVE_AASPEEDCHANCE_SPEAR"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "DMG_BLINK"
+            }
+          }
         },
         {
           "role": "MAZA",
@@ -4256,7 +4274,26 @@
           "swaps": [
             "T8 Caerleon Cape"
           ],
-          "notes": "No role label on the image; role named from the weapon icon."
+          "notes": "No role label on the image; role named from the weapon icon.",
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_CCDURATION_CHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "CHARGE_IN",
+              "p": "PASSIVE_INCREASED_CCR"
+            }
+          }
         },
         {
           "role": "ARCO",
@@ -4264,22 +4301,41 @@
           "weapon": "T8 Longbow",
           "offhand": null,
           "head": "T8 Mercenary Hood",
-          "chest": "T8 Dragonslayer Jacket",
-          "shoes": "T7 Hunter Shoes",
+          "chest": "T8 Cleric Robe",
+          "shoes": "T7 Mistwalker Shoes",
           "cape": "T8 Thetford Cape",
           "food": "T8 Avalonian Beef Stew",
           "potion": "T7 Major Resistance Potion",
           "mount": null,
-          "notes": "No role label on the image; role named from the weapon icon."
+          "notes": "No role label on the image; role named from the weapon icon. Chest and shoes corrected from the ability icons (was Dragonslayer Jacket / Hunter Shoes).",
+          "abilities": {
+            "weapon": {
+              "q": "MULTISHOT2",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_ENERGYCHANCE_BOW"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "LIFESAVIOR",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "AFTER_IMAGE",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "ARMA AZUL",
           "category": "dps",
           "weapon": "T8 Rotcaller Staff",
           "offhand": "T8 Mistcaller",
-          "head": "T8 Knight Helmet",
-          "chest": "T7 Mercenary Jacket",
-          "shoes": "T8 Hunter Shoes",
+          "head": "T8 Guardian Helmet",
+          "chest": "T7 Mage Robe",
+          "shoes": "T8 Mercenary Shoes",
           "cape": "T8 Thetford Cape",
           "food": "T8 Avalonian Beef Stew",
           "potion": "T7 Major Resistance Potion",
@@ -4287,7 +4343,25 @@
           "swaps": [
             "T8 Dragonslayer Jacket"
           ],
-          "notes": "No role label on the image; role named from the weapon icon."
+          "notes": "No role label on the image; role named from the weapon icon. Head, chest and shoes corrected from the ability icons (was Knight Helmet / Mercenary Jacket / Hunter Shoes).",
+          "abilities": {
+            "weapon": {
+              "q": "CURSEBLADE",
+              "w": "DARKMATTER",
+              "p": "PASSIVE_ENERGYCHANCE_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "PURGINGSHIELD2"
+            },
+            "shoes": {
+              "a": "CLEANSE_DASH",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "INFORTUNIO",
@@ -4295,13 +4369,32 @@
           "weapon": "T8 Blight Staff",
           "offhand": null,
           "head": "T8 Graveguard Helmet",
-          "chest": "T8 Dragonslayer Jacket",
+          "chest": "T8 Cleric Robe",
           "shoes": "T8 Mercenary Shoes",
           "cape": "T8 Lymhurst Cape",
           "food": "T7 Dusthole Crab Omelette",
           "potion": "T7 Major Resistance Potion",
           "mount": null,
-          "notes": "No role label on the image; role named from the weapon icon."
+          "notes": "No role label on the image; role named from the weapon icon. Chest corrected from the ability icons (was Dragonslayer Jacket).",
+          "abilities": {
+            "weapon": {
+              "q": "REJUVENATION",
+              "w": "NATURERESILIENCE",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SACRIFICE_HEAL",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "LIFESAVIOR",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "CLEANSE_DASH",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         }
       ]
     },

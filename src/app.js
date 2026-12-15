@@ -191,6 +191,30 @@
     return out;
   }
 
+  const ABILITY_KEY = { q: 'Q', w: 'W', e: 'E', a: 'Activa', p: 'Pasiva' };
+
+  // The abilities to pick on one item: small icon, key and Spanish name.
+  function abilityChips(picks) {
+    const box = el('span', 'abilities');
+    Object.keys(picks).forEach((k) => {
+      const id = picks[k];
+      const chip = el('span', 'ability');
+      chip.title = Spells.en(id) || id;
+      const url = Spells.icon(id, 40);
+      if (url) {
+        const img = el('img');
+        img.loading = 'lazy';
+        img.src = url;
+        img.alt = '';
+        img.addEventListener('error', () => { img.hidden = true; });
+        chip.appendChild(img);
+      }
+      add(chip, el('small', null, ABILITY_KEY[k] || k.toUpperCase()), el('span', null, Spells.es(id) || id));
+      box.appendChild(chip);
+    });
+    return box;
+  }
+
   function spellsText(sp) {
     return Object.keys(SPELL_SLOTS).filter((k) => sp[k]).map((k) =>
       SPELL_SLOTS[k] + ' ' + Object.keys(sp[k]).map((s) => s.toUpperCase() + sp[k][s]).join(' ')
@@ -220,6 +244,8 @@
       const txt = el('span');
       const es = Items.es(r[k]);
       add(txt, el('small', null, SLOTS[k]), el('b', null, es || r[k]), es ? el('small', null, r[k]) : null);
+      const picks = r.abilities && r.abilities[k];
+      if (picks) txt.appendChild(abilityChips(picks));
       slots.appendChild(add(el('div', 'slot'), icon(r[k], 80), txt));
     });
     out.push(slots);

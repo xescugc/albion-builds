@@ -167,3 +167,15 @@ test('compRoles groups a comp by role type in a fixed order', () => {
 test('Spanish item names are searchable', () => {
   assert.deepEqual(roles(Builds.search(rows, 'tunica de clerigo')), ['JURADORES']);
 });
+
+test('validate checks the abilities field', () => {
+  const d = clone(sample);
+  d.comps[0].builds[0].abilities = { weapon: { q: 'SPEAR_LUNGE' }, hat: { a: 'X' } };
+  d.comps[0].builds[1].abilities = { weapon: { q: 3 } };
+  const errors = Builds.validate(d);
+  assert.ok(errors.includes('comps[0].builds[0]: abilities slot "hat" is not an item field'));
+  assert.ok(errors.includes('comps[0].builds[1]: abilities.weapon.q must be an ability id'));
+  d.comps[0].builds[0].abilities = { weapon: { q: 'SPEAR_LUNGE', p: 'PASSIVE_X' } };
+  d.comps[0].builds[1].abilities = undefined;
+  assert.deepEqual(Builds.validate(d), []);
+});

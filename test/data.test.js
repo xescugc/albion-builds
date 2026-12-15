@@ -33,3 +33,12 @@ test('every item in data/builds.json maps to a game item id (for its icon)', () 
   }));
   assert.deepEqual([...misses], []);
 });
+
+test('every ability id in data/builds.json is a known game ability', () => {
+  const Spells = require('../src/spells');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const unknown = [];
+  data.comps.forEach((c) => c.builds.forEach((b) => Object.values(b.abilities || {})
+    .forEach((slot) => Object.values(slot).forEach((id) => { if (!Spells.en(id)) unknown.push(c.id + ': ' + id); }))));
+  assert.deepEqual(unknown, []);
+});
