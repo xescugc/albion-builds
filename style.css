@@ -21,7 +21,7 @@ h1 { font-size: 1.3rem; margin: 1rem 1rem .25rem; }
 h2 { font-size: 1.05rem; margin: 1.25rem 1rem .5rem; }
 .crumbs { margin: .75rem 1rem 0; font-size: .85rem; color: var(--muted); }
 .crumbs a { color: var(--muted); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; padding: 0 1rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .5rem; padding: 0 1rem; }
 .tile {
   display: flex; align-items: center; gap: .5rem; text-decoration: none;
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .6rem; min-height: 56px;
@@ -29,7 +29,7 @@ h2 { font-size: 1.05rem; margin: 1.25rem 1rem .5rem; }
 .tile:hover, .row:hover, .chip:hover { border-color: var(--accent); }
 .tile span { min-width: 0; overflow-wrap: anywhere; }
 .tile b { display: block; }
-.tile small { color: var(--muted); }
+.tile small { color: var(--muted); display: block; white-space: nowrap; }
 .tile img { width: 40px; height: 40px; flex: none; }
 .list { display: grid; gap: .4rem; padding: 0 1rem 1.5rem; }
 .row {
