@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "updated": "2026-12-15",
+  "comps": [
+    {
+      "id": "zvz-kite-test",
+      "name": "TEST ZVZ KITE",
+      "content": "zvz",
+      "style": "kite",
+      "builds": [
+        {
+          "role": "JURADORES",
+          "category": "support",
+          "party": [1],
+          "weapon": "Oathkeepers",
+          "head": "Judicator Helmet",
+          "chest": "Cleric Robe",
+          "shoes": "Royal Sandals",
+          "cape": "Lymhurst Cape",
+          "food": "Beef Stew",
+          "potion": "Resistance Potion",
+          "verify": ["cape"]
+        },
+        { "role": "Lecho (Demon Deff)", "category": "tank", "party": [1, 2], "weapon": "Bedrock Mace", "chest": "Demon Armor" },
+        { "role": "GA", "category": "support", "party": [2], "weapon": "Great Arcane Staff" }
+      ]
+    },
+    {
+      "id": "pve-static-test",
+      "name": "TEST STATIC",
+      "content": "static",
+      "style": "",
+      "builds": [
+        { "role": "SHADOW", "category": "dps", "weapon": "Shadowcaller", "head": "Scholar Cowl" },
+        { "role": "Tank", "category": "tank", "weapon": "Incubus Mace" }
+      ]
+    }
+  ]
+}
