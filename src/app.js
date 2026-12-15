@@ -276,24 +276,38 @@
     return box;
   }
 
-  function itemName(k, v) {
+  // Only ZvZ/CTA sheets set minimum tiers that matter; elsewhere the tier is left out.
+  const TIER_CONTENT = ['zvz'];
+
+  function itemName(k, v, showTier) {
     const es = Items.es(v);
-    return SLOTS[k] + ': ' + (es ? es + ' · ' + v : v);
+    const t = showTier && Items.tierLabel(v);
+    const base = Items.parse(v).base;
+    return SLOTS[k] + ': ' + (es ? es + ' · ' + base : v) + (t ? ' (tier mínimo ' + t + ')' : '');
+  }
+
+  // An equipment slot with the sheet's minimum tier in the corner, like the game's tier mark.
+  function gearCell(k, v, caption, showTier) {
+    const c = cell('g', Items.icon(v, 128), itemName(k, v, showTier), caption);
+    const t = showTier && Items.tierLabel(v);
+    if (t) c.appendChild(el('small', 'tier', t));
+    return c;
   }
 
   function gearGrid(r, caption) {
     const grid = el('div', 'gear');
+    const showTier = TIER_CONTENT.includes(r.content);
     const twoHanded = r.weapon && !r.offhand && (Weapons.find(r.weapon) || {}).hands === 2;
     GEAR_AREAS.forEach((k) => {
       let c;
-      if (r[k]) c = cell('g', Items.icon(r[k], 128), itemName(k, r[k]), caption);
+      if (r[k]) c = gearCell(k, r[k], caption, showTier);
       else if (k === 'offhand' && twoHanded) c = cell('g ghost', Items.icon(r.weapon, 128), 'Arma a dos manos', caption);
       else { c = el('span', 'g empty'); }
       c.style.gridArea = k;
       grid.appendChild(c);
     });
     const extra = el('div', 'consumables');
-    CONSUMABLES.forEach((k) => { if (r[k]) extra.appendChild(cell('g', Items.icon(r[k], 128), itemName(k, r[k]), caption)); });
+    CONSUMABLES.forEach((k) => { if (r[k]) extra.appendChild(gearCell(k, r[k], caption, showTier)); });
     return add(el('div', 'equipment'), add(el('h2', null, 'Equipo'), null), grid, extra.children.length ? extra : null);
   }
 
@@ -354,7 +368,8 @@
       head,
       el('p', 'pad muted', weaponNames(r)),
     ];
-    const caption = el('p', 'caption muted', 'Pasa el ratón o toca un icono para ver su nombre.');
+    const caption = el('p', 'caption muted', 'Pasa el ratón o toca un icono para ver su nombre.' +
+      (TIER_CONTENT.includes(r.content) ? ' El número en la esquina es el tier mínimo que pide la CTA (T9 = equivalente, p. ej. 8.1).' : ''));
     out.push(add(el('div', 'loadout'), gearGrid(r, caption), abilityPanel(r, caption)), caption);
     if (r.spells && !r.abilities) out.push(add(el('p', 'extra'), el('b', null, 'Habilidades: '), document.createTextNode(spellsText(r.spells))));
     if (r.swaps && r.swaps.length) {

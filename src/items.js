@@ -48,5 +48,11 @@
     return e && e.es ? e.es : null;
   }
 
-  return { parse: parse, id: id, icon: icon, es: es };
+  // The tier the sheet asks for, as written ("T7.1"); null when the sheet gives none.
+  function tierLabel(name) {
+    const p = parse(name);
+    return p.tier === null ? null : 'T' + p.tier + (p.enchant ? '.' + p.enchant : '');
+  }
+
+  return { parse: parse, id: id, icon: icon, es: es, tierLabel: tierLabel };
 });

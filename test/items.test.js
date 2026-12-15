@@ -38,3 +38,11 @@ test('es gives the Spanish name without tier words', () => {
   assert.equal(Items.es('T8 Assassin Hood'), 'Capucha de asesino');
   assert.equal(Items.es('nothing'), null);
 });
+
+test('tierLabel gives the tier the sheet asks for, with enchant', () => {
+  assert.equal(Items.tierLabel('T9 Armor of Valor'), 'T9');
+  assert.equal(Items.tierLabel('T7.1 Whispering Bow'), 'T7.1');
+  assert.equal(Items.tierLabel('T8 Black Monk Staff'), 'T8');
+  assert.equal(Items.tierLabel('Royal Robe'), null);
+  assert.equal(Items.tierLabel(null), null);
+});
