@@ -41,6 +41,13 @@
   }
 
   const FILTER_KEYS = ['content', 'compId', 'style', 'category', 'tree'];
+  // Spanish names of the weapon trees (shown in the page and searchable).
+  const TREE_ES = {
+    Arcane: 'Arcano', Axe: 'Hacha', Bow: 'Arco', Crossbow: 'Ballesta', Cursed: 'Maldito',
+    Dagger: 'Daga', Fire: 'Fuego', Frost: 'Escarcha', Hammer: 'Martillo', Holy: 'Sagrado',
+    Mace: 'Maza', Nature: 'Naturaleza', Quarterstaff: 'Bastón', Shapeshifter: 'Cambiaformas',
+    Spear: 'Lanza', Sword: 'Espada', 'War Gloves': 'Guanteletes', Mount: 'Montura',
+  };
 
   function identify(b) {
     // The weapon item (game data) is the truth; sheet role labels can mislead.
@@ -68,7 +75,7 @@
         });
         const byRole = Aliases.resolve(b.role);
         row._roleEn = byRole ? byRole.en : '';
-        const parts = [row.role, row.en, row.es, row.tree, row.compName, row.notes]
+        const parts = [row.role, row.en, row.es, row.tree, TREE_ES[row.tree], row.compName, row.notes]
           .concat(ITEM_FIELDS.map(function (f) { return row[f]; }))
           .concat(row.swaps || []);
         row._hay = Aliases.normalize(parts.filter(Boolean).join(' '));
@@ -91,6 +98,8 @@
       if (!q) return true;
       // Query is exactly a weapon alias ("sc", "maracas", "mace"):
       // match that weapon, or the whole tree when the query is a tree name.
+      // Role words (tank, dps, healer) mean the build's role category.
+      if (exact && exact.tree === 'Generic') return r.category === Aliases.normalize(exact.en);
       if (exact) return r.en === exact.en || r._roleEn === exact.en || Aliases.normalize(r.tree) === q;
       return tokens.every(function (t) { return r._hay.indexOf(t) !== -1; });
     });
@@ -128,5 +137,6 @@
     CATEGORIES: CATEGORIES,
     ITEM_FIELDS: ITEM_FIELDS,
     FILTER_KEYS: FILTER_KEYS,
+    TREE_ES: TREE_ES,
   };
 });

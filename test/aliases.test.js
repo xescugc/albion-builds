@@ -15,7 +15,7 @@ test('resolve finds the weapon inside a sheet role label', () => {
 });
 
 test('resolve prefers the longest alias', () => {
-  assert.equal(Aliases.resolve('HOJ/GOLEM').en, 'Golem / Hand of Justice');
+  assert.equal(Aliases.resolve('HOJ/GOLEM').en, 'Earthrune Staff');
   assert.equal(Aliases.resolve('GUADAÑA INFERNAL').en, 'Infernal Scythe');
   assert.equal(Aliases.resolve('MALDI DE VIDA').en, 'Lifecurse Staff');
 });
@@ -45,3 +45,17 @@ test('lookup is an exact alias match', () => {
 function pick(e) {
   return e && { en: e.en, tree: e.tree };
 }
+
+test('every weapon alias uses the game name, so it matches the weapon item', () => {
+  const Weapons = require('../src/weapons');
+  const wrong = Aliases.TABLE
+    .filter((row) => !['Generic', '?', 'Mount'].includes(row[2]))
+    .filter((row) => { const w = Weapons.find(row[1]); return !w || w.tree !== row[2]; })
+    .map((row) => row[0][0] + ' -> ' + row[1] + ' (' + row[2] + ')');
+  assert.deepEqual(wrong, []);
+});
+
+test('hoj and golem are separate weapons', () => {
+  assert.equal(Aliases.lookup('hoj').en, 'Hand of Justice');
+  assert.equal(Aliases.lookup('golem').en, 'Earthrune Staff');
+});

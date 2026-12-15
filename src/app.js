@@ -11,12 +11,7 @@
     'ava-roads': 'Caminos de Avalon', hce: 'HCE', gank: 'Gank', 'group-dungeon': 'Mazmorras grupales',
     tracking: 'Rastreos', arena: 'Arenas',
   };
-  const TREE = {
-    Arcane: 'Arcano', Axe: 'Hacha', Bow: 'Arco', Crossbow: 'Ballesta', Cursed: 'Maldito',
-    Dagger: 'Daga', Fire: 'Fuego', Frost: 'Escarcha', Hammer: 'Martillo', Holy: 'Sagrado',
-    Mace: 'Maza', Nature: 'Naturaleza', Quarterstaff: 'Bastón', Shapeshifter: 'Cambiaformas',
-    Spear: 'Lanza', Sword: 'Espada', 'War Gloves': 'Guanteletes', Mount: 'Montura',
-  };
+  const TREE = Builds.TREE_ES;
   const CATEGORY = {
     caller: 'Caller', tank: 'Tanque', support: 'Soporte', debuff: 'Debuff', dps: 'DPS',
     healer: 'Healer', mount: 'Montura', scout: 'Scout', looter: 'Looter',

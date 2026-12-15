@@ -125,3 +125,15 @@ test('filter and facets by comp', () => {
   assert.deepEqual(Builds.facets(rows).compId, ['pve-static-test', 'zvz-kite-test']);
   assert.deepEqual(roles(Builds.search(rows, '', { compId: 'pve-static-test' })), ['SHADOW', 'Tank']);
 });
+
+test('role words (tank, dps, healer) find every build of that role', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'tank')), ['Lecho (Demon Deff)', 'Tank']);
+  assert.deepEqual(roles(Builds.search(rows, 'tanque')), ['Lecho (Demon Deff)', 'Tank']);
+  assert.deepEqual(roles(Builds.search(rows, 'dps')), ['SHADOW']);
+});
+
+test('Spanish tree names search the whole tree', () => {
+  assert.deepEqual(roles(Builds.search(rows, 'maza')), ['JURADORES', 'Lecho (Demon Deff)', 'Tank']);
+  assert.deepEqual(roles(Builds.search(rows, 'maldito')), ['SHADOW']);
+  assert.equal(Builds.TREE_ES.Mace, 'Maza');
+});

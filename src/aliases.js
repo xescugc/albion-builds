@@ -6,10 +6,10 @@
 
   // [sheet aliases (Spanish/slang), English name, tree]
   const TABLE = [
-    [['GOLEM', 'HOJ/GOLEM'], 'Golem / Hand of Justice', 'Hammer'],
-    [['MANO JUSTICIA'], 'Hand of Justice', 'Hammer'],
+    [['GOLEM', 'HOJ/GOLEM'], 'Earthrune Staff', 'Shapeshifter'],
+    [['MANO JUSTICIA', 'HOJ'], 'Hand of Justice', 'Hammer'],
     [['MARTILLO LARGO'], 'Polehammer', 'Hammer'],
-    [['MARTILLO CRISTAL'], 'Crystal Hammer', 'Hammer'],
+    [['MARTILLO CRISTAL'], 'Truebolt Hammer', 'Hammer'],
     [['GRAN MARTILLO'], 'Great Hammer', 'Hammer'],
     [['MARTILLO 1H'], 'Hammer', 'Hammer'],
     [['MARTILLOS DE FORJA'], 'Forge Hammers', 'Hammer'],
@@ -36,7 +36,7 @@
     [['DESENFRENADO'], 'Rampant Staff', 'Nature'],
     [['NATURE 1H'], 'Nature Staff', 'Nature'],
     [['SALVAJE'], 'Wild Staff', 'Nature'],
-    [['MALDICIONES'], 'Cursed artifact staff', 'Cursed'],
+    [['MALDICIONES'], 'Damnation Staff', 'Cursed'],
     [['MALDI VIDA', 'MALDI DE VIDA'], 'Lifecurse Staff', 'Cursed'],
     [['PUTREFACTO', 'PUTRE'], 'Rotcaller Staff', 'Cursed'],
     [['INVOCADOR OSCURO', 'SC', 'SHADOW'], 'Shadowcaller', 'Cursed'],
@@ -63,7 +63,7 @@
     [['MISTPIERCER', 'PALOMA', 'MP', 'PIERCE'], 'Mistpiercer', 'Bow'],
     [['SUSURRANTE'], 'Whispering Bow', 'Bow'],
     [['ENRAIZADO'], 'Rootbound Staff', 'Shapeshifter'],
-    [['MONJE NEGRO'], 'Black Monk Stave', 'Quarterstaff'],
+    [['MONJE NEGRO'], 'Black Monk Staff', 'Quarterstaff'],
     [['GUADANA DE ALMAS'], 'Soulscythe', 'Quarterstaff'],
     [['AGUILA'], 'Battle Eagle', 'Mount'],
     [['CHARIOT'], 'Chariot', 'Mount'],
