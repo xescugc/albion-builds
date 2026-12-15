@@ -179,3 +179,15 @@ test('validate checks the abilities field', () => {
   d.comps[0].builds[1].abilities = undefined;
   assert.deepEqual(Builds.validate(d), []);
 });
+
+test('compWeapons lists a comp\'s distinct weapons, most used first', () => {
+  const rows = Builds.flatten(sample);
+  const id = sample.comps[0].id;
+  const list = Builds.compWeapons(rows, id);
+  const names = rows.filter((r) => r.compId === id).map((r) => r.en);
+  assert.equal(list.length, new Set(names).size);
+  assert.equal(list.reduce((n, w) => n + w.count, 0), names.length);
+  for (let i = 1; i < list.length; i++) assert.ok(list[i - 1].count >= list[i].count);
+  assert.ok(list.every((w) => w.weapon && w.en));
+  assert.deepEqual(Builds.compWeapons(rows, 'nope'), []);
+});

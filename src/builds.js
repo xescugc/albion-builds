@@ -193,7 +193,26 @@
     }).filter(function (g) { return g.rows.length; });
   }
 
+  // A comp's distinct weapons (sheet text in `weapon`, game name in `en`), most used first.
+  function compWeapons(rows, compId) {
+    const out = [];
+    const seen = {};
+    rows.forEach(function (r) {
+      if (r.compId !== compId || !r.weapon) return;
+      const key = r.en || r.weapon;
+      if (!seen[key]) {
+        seen[key] = { weapon: r.weapon, en: key, es: r.es, count: 0 };
+        out.push(seen[key]);
+      }
+      seen[key].count++;
+    });
+    return out.map(function (w, i) { return [w, i]; })
+      .sort(function (a, b) { return b[0].count - a[0].count || a[1] - b[1]; })
+      .map(function (x) { return x[0]; });
+  }
+
   return {
+    compWeapons: compWeapons,
     byTree: byTree,
     byActivity: byActivity,
     compRoles: compRoles,

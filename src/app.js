@@ -98,30 +98,74 @@
 
   // ---- screens ---------------------------------------------------------
 
-  function home() {
-    const trees = Builds.facets(rows).tree;
-    const treeTiles = el('div', 'tiles');
-    trees.forEach((t) => {
-      const acts = Builds.byTree(rows, t);
-      const a = link(go({ view: 'tree', tree: t }), 'tile');
-      const txt = el('span');
-      add(txt, el('b', null, label(TREE, t)), el('small', null, acts.length + (acts.length === 1 ? ' actividad' : ' actividades')));
-      treeTiles.appendChild(add(a, icon('T8 ' + Builds.TREE_ICON[t], 64), txt));
+  // Game items that stand for an activity; activities without one get a monogram.
+  const ACTIVITY_ICON = {
+    zvz: 'T8_MOUNT_MAMMOTH_BATTLE', ava: 'QUESTITEM_TOKEN_AVALON', 'ava-roads': 'QUESTITEM_TOKEN_AVALON',
+    'group-dungeon': 'T4_RANDOM_DUNGEON_TOKEN_1', tracking: 'T8_2H_TOOL_TRACKING', arena: 'QUESTITEM_TOKEN_ARENA_UNRANKED',
+  };
+
+  function img(url, title) {
+    const i = el('img');
+    i.loading = 'lazy';
+    i.src = url;
+    i.alt = title || '';
+    if (title) i.title = title;
+    i.addEventListener('error', () => { i.hidden = true; });
+    return i;
+  }
+
+  function activityEmblem(c) {
+    const id = ACTIVITY_ICON[c];
+    if (id) return img('https://render.albiononline.com/v1/item/' + id + '.png?size=128');
+    const words = label(CONTENT, c).replace(/\(.*\)/, '').trim().split(/\s+/);
+    return el('span', 'mono', words.length > 1 ? words.map((w) => w[0]).join('').slice(0, 3).toUpperCase() : words[0].slice(0, 4).toUpperCase());
+  }
+
+  // A row of weapon icons (name on hover), at most `max`, then "+N".
+  function weaponStrip(list, max) {
+    const strip = el('span', 'wstrip');
+    list.slice(0, max).forEach((w) => {
+      const i = icon(w.weapon, 64);
+      if (i) { i.title = bilingual(w.es, w.en) + (w.count > 1 ? ' ×' + w.count : ''); strip.appendChild(i); }
     });
-    const actTiles = el('div', 'tiles');
+    if (list.length > max) strip.appendChild(el('span', 'more', '+' + (list.length - max)));
+    return strip;
+  }
+
+  function activityWeapons(c) {
+    const all = {};
+    Builds.byActivity(rows, c).forEach((x) => Builds.compWeapons(rows, x.compId).forEach((w) => {
+      if (all[w.en]) all[w.en].count += w.count; else all[w.en] = Object.assign({}, w);
+    }));
+    return Object.values(all).sort((p, q) => q.count - p.count);
+  }
+
+  function home() {
+    const actTiles = el('div', 'acts');
     contentsInOrder().forEach((c) => {
       const list = Builds.byActivity(rows, c);
       const builds = list.reduce((n, x) => n + x.count, 0);
-      const a = link(go({ view: 'activity', content: c }), 'tile');
-      const txt = el('span');
+      const a = link(go({ view: 'activity', content: c }), 'act');
+      const txt = el('span', 'txt');
       add(txt, el('b', null, label(CONTENT, c)),
-        el('small', null, list.length + (list.length === 1 ? ' compo · ' : ' compos · ') + builds + ' builds'));
-      actTiles.appendChild(add(a, txt));
+        el('small', null, list.length + (list.length === 1 ? ' compo · ' : ' compos · ') + builds + ' builds'),
+        weaponStrip(activityWeapons(c), 6));
+      actTiles.appendChild(add(a, add(el('span', 'emblem'), activityEmblem(c)), txt));
+    });
+    const treeTiles = el('div', 'trees');
+    Builds.facets(rows).tree.forEach((t) => {
+      const n = Builds.byTree(rows, t).length;
+      const a = link(go({ view: 'tree', tree: t }), 'treetile');
+      const name = label(TREE, t);
+      a.title = name + ' · ' + n + (n === 1 ? ' actividad' : ' actividades');
+      a.setAttribute('aria-label', a.title);
+      add(a, icon('T8 ' + Builds.TREE_ICON[t], 128), el('span', 'count', String(n)));
+      treeTiles.appendChild(a);
     });
     return [
       el('h1', null, '¿Qué quieres hacer?'),
       el('h2', null, 'Voy a… (elige la actividad)'), actTiles,
-      el('h2', null, 'Tengo… (elige tu rama de arma)'), treeTiles,
+      el('h2', null, 'Tengo… (elige tu rama de arma; el número es cuántas actividades)'), treeTiles,
     ];
   }
 
@@ -160,35 +204,49 @@
   function activity(c) {
     const list = Builds.byActivity(rows, c);
     if (!list.length) return notFound();
-    const box = el('div', 'list');
+    const box = el('div', 'comps');
     list.forEach((x) => {
-      const a = link(go({ view: 'comp', compId: x.compId }), 'row');
-      const txt = el('span', 'txt');
-      add(txt, el('b', null, x.compName),
-        el('small', null, x.count + ' builds' + (x.style ? ' · ' + label(STYLE, x.style) : '')));
-      box.appendChild(add(a, txt));
+      const a = link(go({ view: 'comp', compId: x.compId }), 'compcard');
+      add(a, el('b', null, x.compName),
+        el('small', null, x.count + ' builds' + (x.style ? ' · ' + label(STYLE, x.style) : '')),
+        weaponStrip(Builds.compWeapons(rows, x.compId), 14));
+      box.appendChild(a);
     });
     return [
       crumbs([{ text: 'Inicio', href: '#/' }, { text: 'Voy a: ' + label(CONTENT, c) }]),
-      el('h1', null, label(CONTENT, c) + ': compos'),
+      add(el('h1', 'withemblem'), add(el('span', 'emblem small'), activityEmblem(c)), document.createTextNode(label(CONTENT, c) + ': compos')),
       box,
     ];
   }
 
-  function comp(id) {
+  // The comp screen: every role as a big weapon icon, grouped by type; the chosen build below.
+  function comp(id, index) {
     const c = comps[id];
     if (!c) return notFound();
-    const out = [
+    const groups = Builds.compRoles(rows, id);
+    const order = groups.flatMap((g) => g.rows);
+    const r = index === undefined ? order[0] : order.find((x) => x.index === index);
+    if (!r) return notFound();
+    const roster = el('div', 'roster');
+    groups.forEach((g) => {
+      const grp = add(el('div', 'rgroup cat-' + g.category), el('small', null, label(CATEGORY, g.category) + ' · ' + g.rows.length));
+      const icons = el('div', 'ricons');
+      g.rows.forEach((x) => {
+        const a = link(go({ view: 'build', compId: id, index: x.index }), 'role' + (x === r ? ' on' : ''));
+        a.title = x.role + ' · ' + weaponNames(x);
+        a.setAttribute('aria-label', a.title);
+        if (x === r) a.setAttribute('aria-current', 'true');
+        add(a, icon(x.weapon || x.mount, 128));
+        icons.appendChild(a);
+      });
+      roster.appendChild(add(grp, icons));
+    });
+    return [
       crumbs([{ text: 'Inicio', href: '#/' }, { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) }, { text: c.name }]),
       el('h1', null, c.name),
+      roster,
+      add(el('section', 'detail cat-' + r.category), ...buildDetail(r)),
     ];
-    Builds.compRoles(rows, id).forEach((g) => {
-      out.push(el('h2', null, label(CATEGORY, g.category) + ' (' + g.rows.length + ')'));
-      const box = el('div', 'list');
-      g.rows.forEach((r) => box.appendChild(buildRow(r, false)));
-      out.push(box);
-    });
-    return out;
   }
 
   // In-game inventory layout (bag slot left empty: builds don't set it).
@@ -279,20 +337,11 @@
     ).join(' · ');
   }
 
-  function build(id, index) {
-    const c = comps[id];
-    const r = rows.find((x) => x.compId === id && x.index === index);
-    if (!c || !r) return notFound();
-    const head = el('h1', null, r.role);
+  function buildDetail(r) {
+    const head = el('h2', 'buildname', r.role);
     head.appendChild(el('span', 'badge', label(CATEGORY, r.category)));
     head.appendChild(el('span', 'badge', label(TREE, r.tree)));
     const out = [
-      crumbs([
-        { text: 'Inicio', href: '#/' },
-        { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) },
-        { text: c.name, href: go({ view: 'comp', compId: id }) },
-        { text: r.role },
-      ]),
       head,
       el('p', 'pad muted', weaponNames(r)),
     ];
@@ -310,7 +359,6 @@
       out.push(add(p, chips));
     }
     if (r.notes) out.push(el('p', 'extra muted', r.notes));
-    out.push(add(el('p', 'extra'), link(go({ view: 'comp', compId: id }), null, '← Ver toda la compo')));
     return out;
   }
 
@@ -376,8 +424,11 @@
 
   function render() {
     if (shownHash !== null) scrolls[shownHash] = window.scrollY;
+    const before = shownHash === null ? null : Router.parse(shownHash);
     shownHash = location.hash;
     const route = Router.parse(location.hash);
+    const sameComp = before && route.compId && before.compId === route.compId &&
+      ['comp', 'build'].includes(before.view) && ['comp', 'build'].includes(route.view);
     const isSearch = route.view === 'search';
     $('#search').hidden = !isSearch;
     $('#app').hidden = isSearch;
@@ -397,13 +448,14 @@
       case 'tree': view = tree(route.tree); break;
       case 'activity': view = activity(route.content); break;
       case 'comp': view = comp(route.compId); break;
-      case 'build': view = build(route.compId, route.index); break;
+      case 'build': view = comp(route.compId, route.index); break;
       case 'matrix': view = matrixView(); break;
       case 'notfound': view = notFound(); break;
       default: view = home();
     }
     $('#app').replaceChildren(...view);
-    window.scrollTo(0, scrolls[location.hash] || 0);
+    // Picking another role of the same comp keeps the page where it is.
+    if (!sameComp) window.scrollTo(0, scrolls[location.hash] || 0);
   }
 
   async function init() {
