@@ -459,7 +459,8 @@
       extras.appendChild(add(lab, cb, document.createTextNode(' ' + text)));
     });
     box.appendChild(extras);
-    const btn = el('button', 'copy', 'Copiar para el juego');
+    // With prices loaded the copy uses each item's cheapest equivalent version; without, the highest tier.
+    const btn = el('button', 'copy', prices ? 'Copiar la versión más barata (' + priceSettings.city + ')' : 'Copiar para el juego');
     btn.type = 'button';
     const msg = el('span', 'muted');
     const manual = el('textarea', 'manual');
@@ -485,8 +486,10 @@
     });
     box.appendChild(add(el('div', 'xrow'), btn, msg));
     box.appendChild(manual);
-    box.appendChild(el('p', 'muted', 'Copia cada objeto en su versión equivalente más barata (la de «Precio estimado»), con la calidad ' +
-      'elegida arriba, y las habilidades que sabemos (también las sugeridas SUG). Las que faltan las eliges en el juego.'));
+    box.appendChild(el('p', 'muted', (prices
+      ? 'Copia cada objeto en su versión equivalente más barata en ' + priceSettings.city + ' (la de «Precio estimado»), con la calidad elegida arriba'
+      : 'Sin precios cargados: copia cada objeto en su tier más alto equivalente, con la calidad elegida arriba') +
+      ', y las habilidades que sabemos (también las sugeridas SUG). Las que faltan las eliges en el juego.'));
     return box;
   }
 
