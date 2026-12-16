@@ -167,6 +167,9 @@ button { cursor: pointer; }
 }
 /* An ability the sheet doesn't give: the game's empty ring with a "?" on it. */
 .si.unknown { border: none; background: transparent; border-radius: 50%; }
+/* The image service's ring has a white centre; in game it is dark, so a dark disc covers it. */
+.si.unknown::before { content: ""; position: absolute; inset: 22.5%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #2a2f3a, #0e1014 75%); box-shadow: inset 0 0 6px #000; }
 .si.unknown .q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font: 700 2.6rem/1 Georgia, "Times New Roman", serif; color: #e8d9a8; text-shadow: 0 0 6px #000, 0 2px 2px #000; pointer-events: none; }
 .contact { max-width: 1400px; margin: 2rem auto 1.5rem; padding: 1rem; text-align: center; color: var(--muted);
