@@ -204,3 +204,16 @@ button { cursor: pointer; }
 .role .ptag.band0 { color: #7fd17f; border-color: #3f6e3f; }
 .role .ptag.band1 { color: #e8d07a; border-color: #6e6237; }
 .role .ptag.band2 { color: #f08a7a; border-color: #7a3c34; }
+/* Export to the game. */
+.export { margin: 1.5rem 1rem .5rem; }
+.export h2 { margin-left: 0; }
+.xopts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .4rem 0 .8rem; }
+.xopts label { cursor: pointer; }
+.xrow { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.export button.copy { background: var(--accent); color: #14161a; border: 0; border-radius: 8px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.export button.copy:hover { filter: brightness(1.1); }
+.export .manual { display: block; width: 100%; max-width: 60rem; height: 6rem; margin-top: .6rem; background: #111; color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px; font: .8rem monospace; }
+.export > p { margin: .6rem 0 0; font-size: .85rem; max-width: 60rem; }
+.export .manual[hidden] { display: none; }
+.contact a, .sugnote a { color: var(--accent); }

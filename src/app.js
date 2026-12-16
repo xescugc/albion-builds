@@ -330,6 +330,16 @@
     return add(el('div', 'equipment'), add(el('h2', null, 'Equipo'), null), grid, extra.children.length ? extra : null);
   }
 
+  // Link to the site maintainer's Discord profile (opens Discord, with a "Send message" button).
+  const DISCORD = 'https://discord.com/users/381849789274390529';
+  function discordLink() {
+    const a = el('a', null, '@xescugc');
+    a.href = DISCORD;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+
   // Right-hand panel: one line per item with the abilities to pick on it.
   function abilityPanel(r, caption) {
     const ab = Object.assign({}, r.abilities || {});
@@ -390,8 +400,10 @@
       panel.appendChild(line);
     });
     if (anySuggested) {
-      panel.appendChild(el('p', 'sugnote', 'Las marcadas SUG son sugerencias sacadas de builds públicas con los mismos ' +
-        'objetos: la guild aún no las ha confirmado. Si sabes cuáles son, hazme ping en Discord: @xescugc'));
+      const note = el('p', 'sugnote', 'Las marcadas SUG son sugerencias sacadas de builds públicas con los mismos ' +
+        'objetos: la guild aún no las ha confirmado. Si sabes cuáles son, hazme ping en Discord: ');
+      note.appendChild(discordLink());
+      panel.appendChild(note);
     }
     return panel;
   }
@@ -425,8 +437,56 @@
       out.push(add(p, chips));
     }
     if (r.notes) out.push(el('p', 'extra muted', r.notes));
+    out.push(exportPanel(r));
     if (prices) out.push(priceSection(r));
     return out;
+  }
+
+  // "Copy for the game": the loadout JSON the game's Loadouts window (L) accepts when pasted.
+  function exportPanel(r) {
+    const opts = Loadout.defaults(r);
+    const box = add(el('div', 'export'), el('h2', null, 'Exportar al juego'));
+    const extras = el('div', 'xopts');
+    [['bottles', Loadout.BOTTLES + ' × Energía embotellada (para la sobrecarga)'],
+      ['hammer', 'Martillo de asedio T6'],
+      ['swiftclaw', 'Garrapresta (montura)']].forEach(([k, text]) => {
+      const lab = el('label');
+      const cb = el('input');
+      cb.type = 'checkbox';
+      cb.checked = opts[k];
+      cb.addEventListener('change', () => { opts[k] = cb.checked; });
+      extras.appendChild(add(lab, cb, document.createTextNode(' ' + text)));
+    });
+    box.appendChild(extras);
+    const btn = el('button', 'copy', 'Copiar para el juego');
+    btn.type = 'button';
+    const msg = el('span', 'muted');
+    const manual = el('textarea', 'manual');
+    manual.hidden = true;
+    manual.readOnly = true;
+    btn.addEventListener('click', async () => {
+      const chosen = {};
+      if (prices) {
+        Prices.buildCost(r, prices, priceSettings.city, priceSettings.quality).slots
+          .forEach((s) => { if (s.choice) chosen[s.slot] = s.choice.id; });
+      }
+      const text = JSON.stringify(Loadout.build(r, chosen, Object.assign({ quality: priceSettings.quality }, opts)));
+      try {
+        await navigator.clipboard.writeText(text);
+        manual.hidden = true;
+        msg.textContent = 'Copiado. En el juego abre los equipamientos (Loadouts, tecla L) y pégalo.';
+      } catch (e) {
+        manual.value = text;
+        manual.hidden = false;
+        manual.select();
+        msg.textContent = 'No se pudo copiar solo: copia el texto de abajo (Ctrl+C).';
+      }
+    });
+    box.appendChild(add(el('div', 'xrow'), btn, msg));
+    box.appendChild(manual);
+    box.appendChild(el('p', 'muted', 'Copia cada objeto en su versión equivalente más barata (la de «Precio estimado»), con la calidad ' +
+      'elegida arriba, y las habilidades que sabemos (también las sugeridas SUG). Las que faltan las eliges en el juego.'));
+    return box;
   }
 
   // City and quality the prices are estimated for; kept in this browser.
