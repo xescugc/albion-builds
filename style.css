@@ -182,3 +182,21 @@ button { cursor: pointer; }
   letter-spacing: .05em; padding: 0 5px; border-radius: 6px; background: #e0b341; color: #14161a; pointer-events: none; }
 .sugnote { margin: .6rem 0 0; padding: .5rem .75rem; border-left: 3px solid #e0b341; background: rgba(224, 179, 65, .08);
   color: var(--muted); font-size: .85rem; max-width: 46rem; }
+/* Price estimates. */
+.pricebar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .25rem 1rem 1rem; color: var(--muted); }
+.pricebar select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .5rem; font: inherit; }
+.role { position: relative; }
+.role .ptag { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); white-space: nowrap; font-size: .75rem; font-weight: 600;
+  padding: 0 6px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: #e8d9a8; pointer-events: none; }
+.ricons { row-gap: 18px; }
+.prices { margin: 1.5rem 1rem .5rem; }
+.prices h2 { margin-left: 0; }
+.prices > p { margin: .3rem 0 .7rem; max-width: 60rem; font-size: .85rem; }
+.prices .ptotal { color: #e8d9a8; }
+.plist { display: grid; gap: .35rem; max-width: 46rem; }
+.prow { display: flex; align-items: center; gap: .75rem; padding: .35rem .6rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.prow img { width: 48px; height: 48px; flex: none; }
+.pname { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.pname small { font-size: .8rem; }
+.pval { font-weight: 600; color: #e8d9a8; white-space: nowrap; }
+.pval.none { color: var(--muted); font-weight: 400; }

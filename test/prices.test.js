@@ -72,3 +72,54 @@ test('history averages the most recent week of sales within the window, weighted
   assert.deepEqual(Prices.history(rows, now, 30, 7),
     { X: { Martlock: [300, 0, 0, 0, 0, 4, 0, 0, 0, 0], Lymhurst: [0, 0, 0, 50, 0, 0, 0, 0, 26, 0] } });
 });
+
+const TABLE = {
+  items: {
+    'T8_HEAD_CLOTH_HELL': { Martlock: [900, 0, 0, 0, 0] },
+    'T6_HEAD_CLOTH_HELL@2': { Martlock: [0, 0, 0, 700, 0], Lymhurst: [0, 0, 0, 100, 0] },
+    'T5_HEAD_CLOTH_HELL@3': { Lymhurst: [0, 0, 0, 50, 0] },
+  },
+  sold: {
+    'T7_HEAD_CLOTH_HELL@1': { Martlock: [0, 0, 0, 500, 650, 0, 0, 0, 2, 9] },
+    'T8_MOUNT_HORSE': { Bridgewatch: [30, 0, 0, 0, 0, 40, 0, 0, 0, 0] },
+  },
+};
+
+test('estimate prefers recent sales, then current listings, at the minimum quality or above', () => {
+  assert.deepEqual(Prices.estimate(TABLE, 'T7_HEAD_CLOTH_HELL@1', 'Martlock', 4), { price: 500, source: 'sold', age: 2 });
+  assert.deepEqual(Prices.estimate(TABLE, 'T7_HEAD_CLOTH_HELL@1', 'Martlock', 5), { price: 650, source: 'sold', age: 9 });
+  assert.deepEqual(Prices.estimate(TABLE, 'T6_HEAD_CLOTH_HELL@2', 'Martlock', 4), { price: 700, source: 'listed', age: 0 });
+  assert.equal(Prices.estimate(TABLE, 'T8_HEAD_CLOTH_HELL', 'Martlock', 4), null);
+  assert.equal(Prices.estimate(TABLE, 'NOPE', 'Martlock', 1), null);
+});
+
+test('cheapest picks the cheapest version in the city, else the cheapest other city', () => {
+  const ids = Prices.variants('T7 Fiend Cowl', 8);
+  assert.deepEqual(Prices.cheapest(TABLE, ids, 'Martlock', 4),
+    { id: 'T7_HEAD_CLOTH_HELL@1', price: 500, source: 'sold', age: 2, city: 'Martlock' });
+  assert.deepEqual(Prices.cheapest(TABLE, ['T8_MOUNT_HORSE'], 'Martlock', 1),
+    { id: 'T8_MOUNT_HORSE', price: 30, source: 'sold', age: 40, city: 'Bridgewatch' });
+  assert.equal(Prices.cheapest(TABLE, ['NOPE'], 'Martlock', 1), null);
+});
+
+test('buildCost prices every slot at its cheapest version and adds them up; quality is for gear only', () => {
+  const row = { content: 'gank', head: 'T7 Fiend Cowl', cape: 'T8 Caerleon Cape', mount: 'T8 Riding Horse', potion: 'Nope Potion' };
+  const cost = Prices.buildCost(row, TABLE, 'Martlock', 4);
+  assert.deepEqual(cost.slots.map((s) => [s.slot, s.choice && s.choice.id]),
+    [['head', 'T7_HEAD_CLOTH_HELL@1'], ['cape', null], ['mount', 'T8_MOUNT_HORSE']]);
+  assert.equal(cost.total, 530);
+  assert.equal(cost.missing, 1);
+});
+
+test('short silver amounts', () => {
+  assert.equal(Prices.short(950), '950');
+  assert.equal(Prices.short(41234), '41k');
+  assert.equal(Prices.short(1234567), '1,23M');
+  assert.equal(Prices.short(12500000), '12,5M');
+});
+
+test('version labels an id as tier.enchant', () => {
+  assert.equal(Prices.version('T7_HEAD_CLOTH_HELL@1'), '7.1');
+  assert.equal(Prices.version('T8_2H_GLAIVE'), '8.0');
+  assert.equal(Prices.version('UNIQUE_GVGTOKEN_GENERIC'), '');
+});

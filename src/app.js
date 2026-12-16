@@ -21,6 +21,11 @@
   const SPELL_SLOTS = { weapon: 'Arma', head: 'Casco', chest: 'Pecho', shoes: 'Botas' };
 
   let rows = [];
+  // Daily market prices (data/prices.json), once loaded; the page works without them.
+  let prices = null;
+  const PRICE_KEY = 'albion-builds-precios';
+  const priceSettings = { city: 'Martlock', quality: 4 };
+  try { Object.assign(priceSettings, JSON.parse(localStorage.getItem(PRICE_KEY) || '{}')); } catch (e) { /* defaults */ }
   let comps = Object.create(null);
   // Scroll position per screen, so Back returns to where you were in a long list.
   const scrolls = Object.create(null);
@@ -237,6 +242,11 @@
         a.setAttribute('aria-label', a.title);
         if (x === r) a.setAttribute('aria-current', 'true');
         add(a, icon(x.weapon || x.mount, 128));
+        if (prices) {
+          const cost = Prices.buildCost(x, prices, priceSettings.city, priceSettings.quality);
+          a.appendChild(el('span', 'ptag', '≈ ' + Prices.short(cost.total) + (cost.missing ? '+' : '')));
+          a.title += ' · precio estimado ≈ ' + Prices.short(cost.total) + (cost.missing ? ' (faltan precios)' : '');
+        }
         icons.appendChild(a);
       });
       roster.appendChild(add(grp, icons));
@@ -244,6 +254,7 @@
     return [
       crumbs([{ text: 'Inicio', href: '#/' }, { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) }, { text: c.name }]),
       el('h1', null, c.name),
+      prices ? priceBar() : null,
       roster,
       add(el('section', 'detail cat-' + r.category), ...buildDetail(r)),
     ];
@@ -407,7 +418,67 @@
       out.push(add(p, chips));
     }
     if (r.notes) out.push(el('p', 'extra muted', r.notes));
+    if (prices) out.push(priceSection(r));
     return out;
+  }
+
+  // City and quality the prices are estimated for; kept in this browser.
+  function priceBar() {
+    const bar = el('div', 'pricebar');
+    const city = el('select');
+    Prices.CITIES.forEach((c) => { const o = el('option', null, c); o.value = c; city.appendChild(o); });
+    city.value = priceSettings.city;
+    const quality = el('select');
+    Prices.QUALITIES.forEach((q, i) => {
+      const o = el('option', null, q + (i < 4 ? ' o mejor' : '')); o.value = String(i + 1); quality.appendChild(o);
+    });
+    quality.value = String(priceSettings.quality);
+    const change = () => {
+      priceSettings.city = city.value;
+      priceSettings.quality = Number(quality.value);
+      try { localStorage.setItem(PRICE_KEY, JSON.stringify(priceSettings)); } catch (e) { /* not kept */ }
+      render();
+    };
+    city.addEventListener('change', change);
+    quality.addEventListener('change', change);
+    return add(bar, el('span', null, 'Precios estimados en'), city, el('span', null, 'calidad'), quality);
+  }
+
+  // Each item at its cheapest equivalent version, with where the estimate comes from.
+  function priceSection(r) {
+    const cost = Prices.buildCost(r, prices, priceSettings.city, priceSettings.quality);
+    const sec = el('div', 'prices');
+    const h = el('h2', null, 'Precio estimado ');
+    h.appendChild(el('span', 'ptotal', '≈ ' + Prices.short(cost.total) + (cost.missing ? ' + ' + cost.missing + ' sin precio' : '')));
+    sec.appendChild(h);
+    sec.appendChild(el('p', 'muted', 'Es una estimación, no un precio exacto: media de las ventas más recientes en ' +
+      priceSettings.city + ' (calidad ' + Prices.QUALITIES[priceSettings.quality - 1].toLowerCase() +
+      (priceSettings.quality < 5 ? ' o mejor' : '') + ') o, si no hay ventas, lo que hay en venta. Para cada objeto se elige ' +
+      'la versión equivalente más barata (p. ej. 8.0 = 7.1 = 6.2 = 5.3). Datos del Albion Online Data Project, ' +
+      'actualizados ' + (prices.updated || '').slice(0, 10) + '.'));
+    const list = el('div', 'plist');
+    cost.slots.forEach((s) => {
+      const row = el('div', 'prow');
+      const ch = s.choice;
+      const img = el('img'); img.loading = 'lazy'; img.alt = '';
+      img.src = 'https://render.albiononline.com/v1/item/' + (ch ? ch.id : s.ids[0]) + '.png?size=64';
+      img.addEventListener('error', () => { img.hidden = true; });
+      row.appendChild(img);
+      const name = el('div', 'pname');
+      name.appendChild(el('span', null, SLOTS[s.slot] + ': ' + (Items.es(r[s.slot]) || r[s.slot])));
+      const v = ch ? Prices.version(ch.id) : '';
+      const bits = [];
+      if (v && s.ids.length > 1) bits.push('versión ' + v);
+      if (ch && ch.city !== priceSettings.city) bits.push('en ' + ch.city + ' (sin datos en ' + priceSettings.city + ')');
+      if (ch && ch.source === 'listed') bits.push('precio en venta ahora');
+      else if (ch && ch.age > 7) bits.push('última venta hace ' + ch.age + ' días');
+      if (bits.length) name.appendChild(el('small', 'muted', bits.join(' · ')));
+      row.appendChild(name);
+      row.appendChild(el('span', 'pval' + (ch ? '' : ' none'), ch ? '≈ ' + Prices.short(ch.price) : 'sin precio'));
+      list.appendChild(row);
+    });
+    sec.appendChild(list);
+    return sec;
   }
 
   function matrixView() {
@@ -536,6 +607,11 @@
       FILTERS.forEach((k) => { $('#f-' + k).value = ''; });
       renderSearchResults();
     });
+    // Prices are extra: the page shows without them and redraws when they arrive.
+    fetch('data/prices.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((p) => { if (p && p.items) { prices = p; render(); } })
+      .catch(() => { /* no prices */ });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('hashchange', render);
     render();

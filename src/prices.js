@@ -93,7 +93,74 @@
     return out;
   }
 
+  // What one id costs in one city at minQ quality or better: the recent average sale price if there
+  // were sales, else the cheapest current listing. {price, source: 'sold'|'listed', age (days)} or null.
+  function estimate(table, id, city, minQ) {
+    const best = (arr, ages) => {
+      let out = null;
+      for (let q = minQ; q <= 5; q++) {
+        const p = arr ? arr[q - 1] : 0;
+        if (p > 0 && (!out || p < out.price)) out = { price: p, age: ages ? arr[q + 4] : 0 };
+      }
+      return out;
+    };
+    const sold = best(((table.sold || {})[id] || {})[city], true);
+    if (sold) return { price: sold.price, source: 'sold', age: sold.age };
+    const listed = best(((table.items || {})[id] || {})[city], false);
+    return listed ? { price: listed.price, source: 'listed', age: 0 } : null;
+  }
+
+  // The cheapest of several equivalent ids in the city; if none has a price there, the cheapest
+  // in any other city. {id, price, source, age, city} or null.
+  function cheapest(table, ids, city, minQ) {
+    const pick = (cities) => {
+      let out = null;
+      cities.forEach((c) => ids.forEach((id) => {
+        const e = estimate(table, id, c, minQ);
+        if (e && (!out || e.price < out.price)) out = { id: id, price: e.price, source: e.source, age: e.age, city: c };
+      }));
+      return out;
+    };
+    return pick([city]) || pick(CITIES.filter((c) => c !== city));
+  }
+
+  // Every slot of a build at its cheapest version. Food, potions and mounts have no quality.
+  function buildCost(row, table, city, minQ) {
+    const sheetTier = SHEET_TIER_CONTENT.includes(row.content);
+    const slots = [];
+    GEAR.forEach((k) => {
+      const ids = row[k] ? variants(row[k], level(row[k], sheetTier)) : [];
+      if (ids.length) slots.push({ slot: k, ids: ids, choice: cheapest(table, ids, city, minQ) });
+    });
+    AS_STORED.forEach((k) => {
+      const id = row[k] && Items.id(row[k]);
+      if (id) slots.push({ slot: k, ids: [id], choice: cheapest(table, [id], city, 1) });
+    });
+    return {
+      slots: slots,
+      total: slots.reduce((a, s) => a + (s.choice ? s.choice.price : 0), 0),
+      missing: slots.filter((s) => !s.choice).length,
+    };
+  }
+
+  // 950 -> "950", 41234 -> "41k", 1234567 -> "1,23M".
+  function short(n) {
+    if (n >= 1e6) return String(Number((n / 1e6).toPrecision(3))).replace('.', ',') + 'M';
+    if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+    return String(n);
+  }
+
+  // "T7_HEAD_CLOTH_HELL@1" -> "7.1"; "" for ids without a tier.
+  function version(id) {
+    const m = /^T(\d)_[^@]*(?:@(\d))?$/.exec(id || '');
+    return m ? m[1] + '.' + (m[2] || '0') : '';
+  }
+
+  const QUALITIES = ['Normal', 'Bueno', 'Notable', 'Sobresaliente', 'Obra maestra'];
+
   return {
+    version: version, QUALITIES: QUALITIES,
+    estimate: estimate, cheapest: cheapest, buildCost: buildCost, short: short,
     history: history,
     CITIES: CITIES, EXTRAS: EXTRAS, SHEET_TIER_CONTENT: SHEET_TIER_CONTENT,
     level: level, variants: variants, buildIds: buildIds, chunk: chunk, reduce: reduce,
