@@ -256,6 +256,7 @@
   // Key letters as the game shows them; the item's active ability key depends on the slot.
   const ABILITY_KEY = { q: 'Q', w: 'W', e: 'E' };
   const ACTIVE_KEY = { head: 'D', chest: 'R', shoes: 'F' };
+  const EMPTY_SLOT_ICON = 'https://render.albiononline.com/v1/spell/NONE.png?size=128';
   const ABILITY_LABEL = { q: 'Q', w: 'W', e: 'E', a: 'Activa', p: 'Pasiva' };
 
   // A square icon cell; its name shows on hover (title) and, on tap, in the caption line.
@@ -344,7 +345,9 @@
         const shape = base === 'p' ? ' passive' : '';
         let c;
         if (!id) {
-          c = cell('si unknown' + shape, null, ABILITY_LABEL[base] + ': sin datos en la hoja', caption);
+          // The game's empty ability ring with a "?" on it, as an unpicked slot looks in game.
+          c = cell('si unknown' + shape, EMPTY_SLOT_ICON,
+            ABILITY_LABEL[base] + ': sin datos en la hoja. Si la sabes, hazme ping en Discord: @xescugc', caption);
           c.appendChild(el('span', 'q', '?'));
         } else {
           const es = Spells.es(id) || id;

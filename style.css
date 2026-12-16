@@ -165,6 +165,11 @@ button { cursor: pointer; }
   .acts { grid-template-columns: 1fr; } .compcard .wstrip img { width: 46px; height: 46px; }
   .emblem, .emblem img { width: 64px; height: 64px; } .mono { width: 60px; height: 60px; }
 }
-/* An ability the sheet doesn't give: a "?" circle in its slot. */
-.si.unknown { border-style: dashed; display: inline-flex; align-items: center; justify-content: center; }
-.si.unknown .q { font-size: 2.2rem; font-weight: 700; color: var(--muted, #888); line-height: 1; }
+/* An ability the sheet doesn't give: the game's empty ring with a "?" on it. */
+.si.unknown { border: none; background: transparent; border-radius: 50%; }
+.si.unknown .q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font: 700 2.6rem/1 Georgia, "Times New Roman", serif; color: #e8d9a8; text-shadow: 0 0 6px #000, 0 2px 2px #000; pointer-events: none; }
+.contact { max-width: 1400px; margin: 2rem auto 1.5rem; padding: 1rem; text-align: center; color: var(--muted);
+  border-top: 1px solid var(--line); }
+.contact strong { color: var(--accent); }
+@media (max-width: 480px) { .si.unknown .q { font-size: 1.9rem; } }
