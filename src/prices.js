@@ -70,7 +70,28 @@
     return out;
   }
 
+  // History rows -> {id: {city: [q1..q5]}}: average sale price (weighted by items sold) over the
+  // `week` days up to the latest sale within the last `windowDays` days (0 = no sales).
+  function history(rows, now, windowDays, week) {
+    const oldest = now.getTime() - windowDays * 864e5;
+    const out = {};
+    rows.forEach((r) => {
+      if (!CITIES.includes(r.location) || r.quality < 1 || r.quality > 5) return;
+      const pts = (r.data || []).map((p) => ({ t: Date.parse(p.timestamp + 'Z'), n: p.item_count, v: p.avg_price }))
+        .filter((p) => p.t >= oldest && p.n > 0 && p.v > 0);
+      if (!pts.length) return;
+      const last = Math.max.apply(null, pts.map((p) => p.t));
+      const recent = pts.filter((p) => p.t > last - week * 864e5);
+      const n = recent.reduce((a, p) => a + p.n, 0);
+      const avg = Math.round(recent.reduce((a, p) => a + p.n * p.v, 0) / n);
+      const item = out[r.item_id] || (out[r.item_id] = {});
+      (item[r.location] || (item[r.location] = [0, 0, 0, 0, 0]))[r.quality - 1] = avg;
+    });
+    return out;
+  }
+
   return {
+    history: history,
     CITIES: CITIES, EXTRAS: EXTRAS, SHEET_TIER_CONTENT: SHEET_TIER_CONTENT,
     level: level, variants: variants, buildIds: buildIds, chunk: chunk, reduce: reduce,
   };

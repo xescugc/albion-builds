@@ -54,3 +54,19 @@ test('extras and cities', () => {
   assert.equal(Prices.CITIES[0], 'Martlock');
   assert.ok(!Prices.CITIES.includes('Black Market'));
 });
+
+test('history averages the most recent week of sales within the window, weighted by count', () => {
+  const now = new Date('2026-12-16T12:00:00Z');
+  const rows = [
+    { item_id: 'X', location: 'Martlock', quality: 1, data: [
+      { item_count: 1, avg_price: 999, timestamp: '2026-11-01T00:00:00' }, // older than the window
+      { item_count: 1, avg_price: 100, timestamp: '2026-12-01T00:00:00' }, // outside the latest week
+      { item_count: 3, avg_price: 200, timestamp: '2026-12-10T00:00:00' },
+      { item_count: 1, avg_price: 600, timestamp: '2026-12-12T00:00:00' },
+    ] },
+    { item_id: 'X', location: 'Lymhurst', quality: 4, data: [{ item_count: 2, avg_price: 50, timestamp: '2026-11-20T00:00:00' }] },
+    { item_id: 'X', location: 'Black Market', quality: 1, data: [{ item_count: 2, avg_price: 5, timestamp: '2026-12-15T00:00:00' }] },
+    { item_id: 'Y', location: 'Martlock', quality: 1, data: [{ item_count: 2, avg_price: 70, timestamp: '2026-10-01T00:00:00' }] },
+  ];
+  assert.deepEqual(Prices.history(rows, now, 30, 7), { X: { Martlock: [300, 0, 0, 0, 0], Lymhurst: [0, 0, 0, 50, 0] } });
+});
