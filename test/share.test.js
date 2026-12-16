@@ -47,22 +47,46 @@ test('html has the preview tags, escapes text and sends the visitor to the page'
   const p = Share.pages(data).find((x) => x.name === 'b-gank-dps-1');
   const h = Share.html(p, SITE);
   assert.match(h, /<meta property="og:title" content="PATAS &lt;DE&gt; OSO · Tanque · Hacha">/);
-  assert.match(h, /<meta property="og:url" content="https:\/\/xescugc.github.io\/albion-builds\/s\/b-gank-dps-1.html">/);
   assert.match(h, /<meta property="og:image" content="https:\/\/xescugc.github.io\/albion-builds\/s\/img\/b-gank-dps-1.jpg\?v=[0-9a-f]{8}">/);
   assert.match(h, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(h, /<meta name="theme-color" content="#3b82f6">/);
-  assert.match(h, /location\.replace\('\.\.\/' \+ \(location\.hash \|\| '#\/comp\/gank-dps\/1'\)\)/);
+  assert.match(h, /location\.replace\('\.\.\/comp\/gank-dps\/1\/'\)/);
+  assert.match(h, /<meta property="og:url" content="https:\/\/xescugc.github.io\/albion-builds\/comp\/gank-dps\/1\/">/);
   assert.ok(!/<DE>/.test(h));
 });
 
-test('the committed preview pages match data/builds.json (run: node tools/gen-share.js)', () => {
+test('the committed pages match data/builds.json and index.html (run: node tools/gen-share.js)', () => {
   const root = path.join(__dirname, '..');
   const real = JSON.parse(fs.readFileSync(path.join(root, 'data/builds.json'), 'utf8'));
+  const template = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  // Old preview links (s/…html) keep working.
   const want = Share.pages(real).map((p) => [p.name + '.html', Share.html(p, SITE)]);
   const dir = path.join(root, 's');
-  const have = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort() : [];
-  assert.deepEqual(have, want.map((w) => w[0]).sort());
+  assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort(), want.map((w) => w[0]).sort());
   want.forEach(([f, h]) => assert.equal(fs.readFileSync(path.join(dir, f), 'utf8'), h, f));
+  // Every screen's clean address is a copy of index.html with its own preview tags.
+  Share.sitePages(real).forEach((p) => {
+    const file = path.join(root, decodeURIComponent(p.path.split('?')[0]), 'index.html');
+    assert.equal(fs.readFileSync(file, 'utf8'), Share.appHtml(template, p, SITE), file);
+  });
+  assert.equal(fs.readFileSync(path.join(root, '404.html'), 'utf8'), Share.appHtml(template, Share.sitePages(real)[0], SITE, true));
+});
+
+test('appHtml swaps the preview block and points relative files at the site root', () => {
+  const template = '<head>\n  <!-- share -->\n  <title>x</title>\n  <!-- /share -->\n  <link rel="stylesheet" href="style.css">\n</head>';
+  const pages = Share.sitePages(data);
+  const home = pages[0];
+  assert.equal(home.path, '');
+  const b = pages.find((p) => p.path === 'comp/gank-dps/1/');
+  const h = Share.appHtml(template, b, SITE);
+  assert.match(h, /<base href="\.\.\/\.\.\/\.\.\/">/);
+  assert.match(h, /<meta property="og:url" content="https:\/\/xescugc.github.io\/albion-builds\/comp\/gank-dps\/1\/">/);
+  assert.match(h, /<title>PATAS &lt;DE&gt; OSO · Tanque · Hacha<\/title>/);
+  assert.ok(!h.includes('<title>x</title>'));
+  assert.ok(Share.appHtml(template, home, SITE).includes('<base href="./">'));
+  assert.ok(Share.appHtml(template, home, SITE, true).includes('<base href="/albion-builds/">'));
+  assert.equal(Share.appHtml(Share.appHtml(template, b, SITE), b, SITE), h); // idempotent
+  assert.ok(pages.some((p) => p.path === 'matrix/') && pages.some((p) => p.path === 'search/'));
 });
 
 test('a build card is the build page: gear in the game layout, then one line of abilities per item', () => {

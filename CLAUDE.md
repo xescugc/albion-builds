@@ -16,7 +16,7 @@ Spanish-speaking guild (Europe server). Player: xescugc.
 
 - **Public site.** GitHub Pages is public. Build sheets go in `data/builds.json`. Discord
   exports (member names) are NEVER committed — Plan 2 loads them in-browser only.
-- After editing `data/builds.json` run `node tools/gen-share.js && node tools/gen-cards.js` (Discord link-preview pages in `s/`, pictures in `s/img/`, drawn with local headless Chrome); `npm test` fails until you do.
+- After editing `data/builds.json` or `index.html` run `node tools/gen-share.js && node tools/gen-cards.js`: one copy of index.html per screen at its clean address (`comp/<id>/<n>/`, `activity/`, `tree/`, `matrix/`, `search/`, plus `404.html`) with its link-preview tags, and the preview pictures in `s/img/` (drawn with local headless Chrome). Edit index.html only outside its `<!-- share -->` block. `npm test` fails until you regenerate.
 - Logic lives in UMD modules under `src/` and is tested with `npm test` (`node --test`).
   `src/app.js` is DOM only and sets text with `textContent`.
 - Build data comes from images of the guild's build sheets the user sends. Items identified

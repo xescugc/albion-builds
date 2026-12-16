@@ -22,28 +22,34 @@
   let comps = Object.create(null);
   // Scroll position per screen, so Back returns to where you were in a long list.
   const scrolls = Object.create(null);
-  let shownHash = null;
+  let shownKey = null; // address of the screen on show (scroll memory, skips repeated renders)
+  let shownRoute = null;
 
   const label = (map, v) => map[v] || v;
-  // The site root; the app always starts there (the preview pages in s/ send visitors back to it).
-  const ROOT = new URL('.', location.href).href;
-  // A screen's full address, with its preview page when it has one: copying or long-pressing a link
-  // then gives the shareable address. A plain click stays in the page (see the click handler in init).
-  const go = (route) => address(route, Router.format(route));
-  function address(route, hash) {
-    if (route.view === 'home') return ROOT;
-    const name = Share.name(route);
-    return ROOT + (previews.has(name) ? Share.DIR + name + '.html' : '') + hash;
-  }
+  // The site root. Pages at deeper addresses (comp/…/index.html, 404.html) carry a <base> that
+  // points at it, so their relative files (data/…, src/…) load from the root too.
+  const ROOT = new URL('.', document.baseURI).href;
+  const ROOT_PATH = new URL(ROOT).pathname;
+  // Every screen has a clean address with its own page (tools/gen-share.js): "comp/gank-dps/3/".
+  // In-site links carry it, so a copied or long-pressed link is the shareable address; a plain
+  // click stays in the page (see the click handler in init).
+  const go = (route) => ROOT + Router.path(route);
 
-  // Keep the address bar on the screen's preview page (s/<name>.html, see share.js) so a copied
-  // link shows that screen's preview in Discord. Same document: only the URL changes, and "#/…"
-  // links keep working as in-page hash changes. Data files are fetched before the first change.
-  let previews = new Set(); // preview page names that exist (one per real screen)
+  // The screen the address names. Old "#/…" links (and hand-typed hashes) still work.
+  function currentRoute() {
+    if (location.hash.length > 1) return Router.parse(location.hash);
+    const p = location.pathname.startsWith(ROOT_PATH) ? location.pathname.slice(ROOT_PATH.length) : '';
+    return Router.fromPath(p, location.search);
+  }
+  const addressKey = () => location.pathname + location.search + location.hash;
+
+  // Old "#/…" addresses become the clean one, without reloading.
   function syncAddress(route) {
-    const url = address(route, location.hash); // home is the bare site address, without "#/"
+    const url = go(route);
     if (url !== location.href) history.replaceState(history.state, '', url);
   }
+
+  let previews = new Set(); // screens that exist (one preview picture each): they get "Copiar enlace"
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -607,8 +613,8 @@
 
   function renderSearchResults() {
     const s = searchState();
-    history.replaceState(null, '', ROOT + Router.format(s));
-    shownHash = location.hash; // typing changed the address, not the screen
+    history.replaceState(null, '', go(s));
+    shownKey = addressKey(); // typing changed the address, not the screen
     const found = Builds.search(rows, s.q, s.filters);
     $('#status').textContent = found.length + ' de ' + rows.length + ' builds';
     $('#results').replaceChildren(...found.map((r) => buildRow(r, true)));
@@ -658,12 +664,12 @@
   // ---- routing -----------------------------------------------------------
 
   function render() {
-    if (shownHash !== null) scrolls[shownHash] = window.scrollY;
-    const before = shownHash === null ? null : Router.parse(shownHash);
-    shownHash = location.hash;
-    const route = Router.parse(location.hash);
+    if (shownKey !== null) scrolls[shownKey] = window.scrollY;
+    const before = shownRoute;
+    const route = currentRoute();
     syncAddress(route);
-    shownHash = location.hash;
+    shownKey = addressKey();
+    shownRoute = route;
     const sameComp = before && route.compId && before.compId === route.compId &&
       ['comp', 'build'].includes(before.view) && ['comp', 'build'].includes(route.view);
     const isSearch = route.view === 'search';
@@ -696,7 +702,7 @@
       if (h) h.parentNode.insertBefore(shareButton(route), h.nextSibling);
     }
     // Picking another role of the same comp keeps the page where it is.
-    if (!sameComp) window.scrollTo(0, scrolls[location.hash] || 0);
+    if (!sameComp) window.scrollTo(0, scrolls[shownKey] || 0);
   }
 
   async function init() {
@@ -716,7 +722,7 @@
     data.comps.forEach((c) => { comps[c.id] = c; });
     previews = new Set(Share.pages(data).map((p) => p.name));
     // Header links as full addresses too, so a copied "Inicio" is the clean site address.
-    [['.brand', ROOT], ['#nav-home', ROOT], ['#nav-search', ROOT + '#/search'], ['#nav-matrix', ROOT + '#/matrix']]
+    [['.brand', ROOT], ['#nav-home', ROOT], ['#nav-search', go({ view: 'search', q: '', filters: {} })], ['#nav-matrix', go({ view: 'matrix' })]]
       .forEach(([sel, href]) => { const a = $(sel); if (a) a.href = href; });
     const compNames = {};
     data.comps.forEach((c) => { compNames[c.id] = c.name; });
@@ -739,21 +745,21 @@
       .then((p) => { if (p && p.items) { prices = p; render(); } })
       .catch(() => { /* no prices */ });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    // Back/Forward between preview addresses (s/a.html#… → s/b.html#…) fires popstate but not
-    // hashchange, and a click on a "#/…" link fires both: render once per actual change.
-    const onNav = () => { if (location.hash !== shownHash) render(); };
+    // Back/Forward fire popstate; an old "#/…" link typed or clicked fires hashchange.
+    const onNav = () => { if (addressKey() !== shownKey) render(); };
     window.addEventListener('hashchange', onNav);
     window.addEventListener('popstate', onNav);
-    // In-site links carry full addresses (see go): a plain click only changes the hash, no reload.
+    // In-site links carry clean addresses (see go): a plain click shows the screen without reloading.
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
       if (!a.href.startsWith(ROOT)) return;
       const u = new URL(a.href);
-      if (u.href !== ROOT && !u.hash) return;
+      if (/\.[a-z0-9]+$/i.test(u.pathname) && !/index\.html$/.test(u.pathname)) return; // a file, not a screen
       e.preventDefault();
       if (u.href === location.href) return;
-      location.hash = u.hash || '#/';
+      history.pushState(null, '', u.href);
+      render();
     });
     render();
   }

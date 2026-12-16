@@ -230,27 +230,58 @@
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-  // The static preview page. site: absolute URL of the site root, ending in "/".
-  function html(p, site) {
-    const meta = (prop, value, attr) => '<meta ' + (attr || 'property') + '="' + prop + '" content="' + esc(value) + '">\n';
-    return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n' +
-      '<title>' + esc(p.title) + '</title>\n' +
-      meta('og:site_name', 'Albion Builds · Muspelmheim') +
+  const HOME_TITLE = 'Albion Builds · Muspelmheim';
+  const HOME_DESC = 'Builds y compos de la guild Muspelmheim (Albion Online, servidor Europa): ZvZ, Ava, gank, ' +
+    'mazmorras, arenas… con habilidades, precios estimados y copia directa al juego.';
+
+  // The preview tags of a page (Discord, WhatsApp… read these). url: its address.
+  function metaTags(p, site, url, indent) {
+    const meta = (prop, value, attr) => indent + '<meta ' + (attr || 'property') + '="' + prop + '" content="' + esc(value) + '">\n';
+    const img = p.card ? site + DIR + 'img/' + (p.img || p.name) + '.jpg?v=' + cardHash(p.card) : null;
+    return indent + '<title>' + esc(p.title) + '</title>\n' +
+      meta('description', p.description, 'name') +
+      meta('og:site_name', HOME_TITLE) +
       meta('og:type', 'website') +
       meta('og:title', p.title) +
       meta('og:description', p.description) +
-      meta('description', p.description, 'name') +
-      meta('og:url', site + DIR + p.name + '.html') +
-      (p.card ? meta('og:image', site + DIR + 'img/' + p.name + '.jpg?v=' + cardHash(p.card)) +
-        meta('og:image:width', p.card.w) + meta('og:image:height', p.card.h) : '') +
-      (p.image ? meta('og:image', p.image) : '') +
-      meta('twitter:card', p.card ? 'summary_large_image' : 'summary', 'name') +
-      meta('theme-color', p.color, 'name') +
-      // A visitor goes on to the screen; a hash already on the link (copied from the page) wins.
-      '<script>location.replace(\'../\' + (location.hash || \'' + p.hash.replace(/[\\']/g, '\\$&') + '\'));</script>\n' +
-      '<noscript><meta http-equiv="refresh" content="0; url=../' + esc(p.hash) + '"></noscript>\n' +
-      '</head>\n<body>\n<p><a href="../' + esc(p.hash) + '">' + esc(p.title) + '</a></p>\n</body>\n</html>\n';
+      meta('og:url', url) +
+      (img ? meta('og:image', img) + meta('og:image:width', p.card.w) + meta('og:image:height', p.card.h) : '') +
+      meta('twitter:card', img ? 'summary_large_image' : 'summary', 'name') +
+      meta('theme-color', p.color, 'name');
   }
 
-  return { name: name, pages: pages, html: html, homeCard: homeCard, cardHash: cardHash, DIR: DIR };
+  // Old preview page s/<name>.html (links shared before the clean addresses): same tags, and it
+  // sends the visitor on to the screen's clean address. site: absolute site root, ending in "/".
+  function html(p, site) {
+    const target = '../' + Router.path(Router.parse(p.hash));
+    return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n' +
+      metaTags(p, site, site + Router.path(Router.parse(p.hash)), '') +
+      '<script>location.replace(\'' + target.replace(/[\\']/g, '\\$&') + '\');</script>\n' +
+      '<noscript><meta http-equiv="refresh" content="0; url=' + esc(target) + '"></noscript>\n' +
+      '</head>\n<body>\n<p><a href="' + esc(target) + '">' + esc(p.title) + '</a></p>\n</body>\n</html>\n';
+  }
+
+  // Every clean address the site serves as a real file (home first): path relative to the root.
+  function sitePages(data) {
+    const home = { name: 'home', img: 'home', title: HOME_TITLE, description: HOME_DESC, color: ACCENT, card: homeCard(data) };
+    const extra = [{ view: 'matrix' }, { view: 'search', q: '', filters: {} }]
+      .map((route) => Object.assign({}, home, { path: Router.path(route) }));
+    return [Object.assign({ path: '' }, home)].concat(
+      pages(data).map((p) => Object.assign({ path: Router.path(Router.parse(p.hash)) }, p)), extra);
+  }
+
+  // index.html as the page at p.path: the block between <!-- share --> and <!-- /share --> gets
+  // p's preview tags and a <base> pointing at the site root, so the page's relative files
+  // (style.css, src/…, data/…) load from any depth. notFound: for 404.html (any depth).
+  function appHtml(template, p, site, notFound) {
+    const depth = p.path.split('?')[0].split('/').filter(Boolean).length;
+    const base = notFound ? new URL(site).pathname : depth ? '../'.repeat(depth) : './';
+    const block = '  <!-- share -->\n  <base href="' + base + '">\n' +
+      metaTags(p, site, site + p.path, '  ') + '  <!-- /share -->';
+    const out = template.replace(/  <!-- share -->[\s\S]*?<!-- \/share -->/, block);
+    if (out === template && !template.includes(block)) throw new Error('index.html has no <!-- share --> block');
+    return out;
+  }
+
+  return { name: name, pages: pages, html: html, sitePages: sitePages, appHtml: appHtml, homeCard: homeCard, cardHash: cardHash, DIR: DIR };
 });

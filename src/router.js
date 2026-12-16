@@ -60,5 +60,23 @@
     }
   }
 
-  return { parse: parse, format: format };
+  // Clean addresses (no "#"), relative to the site root: "comp/gank-dps/3/", "search/?q=…".
+  // Each screen is a real folder with its own index.html (tools/gen-share.js), so GitHub Pages
+  // serves it and link previews can read its tags.
+  function path(route) {
+    const h = format(route).slice(1); // "/comp/gank-dps/3", "/search?q=x" or "/"
+    const q = h.indexOf('?');
+    const p = (q === -1 ? h : h.slice(0, q)).replace(/^\//, '');
+    return (p ? p + '/' : '') + (q === -1 ? '' : h.slice(q));
+  }
+
+  // The route of a clean address: pathname after the site root, and location.search.
+  function fromPath(p, search) {
+    const clean = String(p || '').replace(/(^|\/)index\.html$/, '');
+    const route = parse('#/' + clean + (search || ''));
+    // An address that names no screen (served by 404.html) is "not found", not home.
+    return route.view === 'home' && clean.replace(/\//g, '') ? { view: 'notfound' } : route;
+  }
+
+  return { parse: parse, format: format, path: path, fromPath: fromPath };
 });
