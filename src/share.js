@@ -25,7 +25,6 @@
     }
   }
 
-  const icon = (id) => 'https://render.albiononline.com/v1/item/' + id + '.png?size=256';
   const label = (map, k) => map[k] || k;
   const count = (list) => {
     const out = new Map();
@@ -59,18 +58,19 @@
     [...new Set(data.comps.map((c) => c.content))].forEach((content) => {
       const cs = data.comps.filter((c) => c.content === content);
       const n = rows.filter((r) => r.content === content).length;
-      const first = rows.find((r) => r.content === content && r.weapon);
+      const arows = rows.filter((r) => r.content === content);
       page({ view: 'activity', content: content }, label(Builds.CONTENT_ES, content) + ' · Albion Builds',
         cs.length + (cs.length === 1 ? ' compo, ' : ' compos, ') + n + ' builds: ' + cs.map((c) => c.name).join(', ') + '.',
-        Builds.ACTIVITY_ICON[content] ? icon(Builds.ACTIVITY_ICON[content]) : (first ? Items.icon(first.weapon, 256) : null));
+        null, null, gridCard(label(Builds.CONTENT_ES, content), cs.length + (cs.length === 1 ? ' compo · ' : ' compos · ') + n + ' builds',
+          roleLegend(arows), weaponCells(arows)));
     });
     [...new Set(rows.map((r) => r.tree).filter((t) => t && t !== '?'))].forEach((tree) => {
       const trows = rows.filter((r) => r.tree === tree);
       const weapons = count(trows.map((r) => r.es || r.en)).map(([w]) => w);
-      const first = trows.find((r) => r.weapon);
       page({ view: 'tree', tree: tree }, label(Builds.TREE_ES, tree) + ' · Albion Builds',
         trows.length + ' builds de ' + label(Builds.TREE_ES, tree) + ': ' + weapons.slice(0, 8).join(', ') + '.',
-        first ? Items.icon(first.weapon, 256) : null);
+        null, null, gridCard(label(Builds.TREE_ES, tree), trows.length + ' builds en ' +
+          new Set(trows.map((r) => r.compId)).size + ' compos', roleLegend(trows), weaponCells(trows)));
     });
     return out;
   }
@@ -104,36 +104,69 @@
     return { w: W, h: 420, items: items };
   }
 
-  // One grid of weapons in role order (sheet legend), framed in the role's colour, under a colour
-  // legend; the picture grows with the comp but stays wide enough for Discord to show it large.
-  function compCard(c, crows) {
+  // A title, a colour legend and a grid of icons with captions; the picture grows with the grid
+  // (up to MAX_CELLS) but stays wide enough for Discord to show it large.
+  // cells: [{name (item) | src, cap, color}]
+  const MAX_CELLS = 36;
+  function gridCard(title, sub, legend, cells) {
     const items = [
       { bar: true, x: 0, y: 0, w: W, h: 8, color: ACCENT },
-      { text: cut(c.name, 34), x: M, y: 26, size: 34, bold: true, color: TEXT, w: W - 2 * M },
-      { text: label(Builds.CONTENT_ES, c.content) + ' · ' + crows.length + ' builds', x: M, y: 74, size: 20, color: MUTED, w: W - 2 * M },
+      { text: cut(title, 34), x: M, y: 26, size: 34, bold: true, color: TEXT, w: W - 2 * M },
+      { text: sub, x: M, y: 74, size: 20, color: MUTED, w: W - 2 * M },
     ];
-    const sorted = [];
     let lx = M, ly = 110;
-    Builds.CATEGORY_ORDER.forEach((cat) => {
-      const g = crows.filter((r) => r.category === cat);
-      if (!g.length) return;
-      const text = label(Builds.CATEGORY_ES, cat) + ' · ' + g.length;
-      const w = Math.ceil(text.length * 11.5) + 8; // DejaVu Sans Bold at 18px ≈ 11.5px a character
+    legend.forEach((l) => {
+      const w = Math.ceil(l.text.length * 11.5) + 8; // DejaVu Sans Bold at 18px ≈ 11.5px a character
       if (lx + w > W - M) { lx = M; ly += 28; }
-      items.push({ text: text, x: lx, y: ly, size: 18, bold: true, color: Builds.CATEGORY_COLOR[cat] || ACCENT, w: w });
+      items.push({ text: l.text, x: lx, y: ly, size: 18, bold: true, color: l.color, w: w });
       lx += w + 18;
-      sorted.push(...g);
     });
     const S = 72, STEP = 82, PER = Math.floor((W - 2 * M - S) / STEP) + 1, ROW = S + 26;
-    const top = ly + 40;
-    sorted.forEach((r, i) => {
+    const top = legend.length ? ly + 40 : 116;
+    const shown = cells.length > MAX_CELLS ? cells.slice(0, MAX_CELLS - 1) : cells;
+    shown.forEach((cell, i) => {
       const x = M + (i % PER) * STEP, y = top + Math.floor(i / PER) * ROW;
-      items.push({ box: true, x: x, y: y, s: S, color: Builds.CATEGORY_COLOR[r.category] || ACCENT });
-      const src = Items.icon(r.weapon || r.mount, 128);
+      items.push({ box: true, x: x, y: y, s: S, color: cell.color || ACCENT });
+      const src = cell.src || (cell.name && Items.icon(cell.name, 128));
       if (src) items.push({ src: src, x: x, y: y, s: S });
-      items.push({ text: cut(r.role, 10), x: x - 4, y: y + S + 3, size: 11, color: MUTED, w: S + 8, center: true });
+      items.push({ text: cut(cell.cap, 10), x: x - 4, y: y + S + 3, size: 11, color: MUTED, w: S + 8, center: true });
     });
-    return { w: W, h: top + Math.ceil(sorted.length / PER) * ROW + 10, items: items };
+    const n = shown.length + (shown.length < cells.length ? 1 : 0);
+    if (shown.length < cells.length) {
+      const i = shown.length, x = M + (i % PER) * STEP, y = top + Math.floor(i / PER) * ROW;
+      items.push({ text: '+' + (cells.length - shown.length), x: x, y: y + 22, size: 24, bold: true, color: MUTED, w: S, center: true });
+    }
+    return { w: W, h: top + Math.ceil(n / PER) * ROW + 10, items: items };
+  }
+
+  const catColor = (cat) => Builds.CATEGORY_COLOR[cat] || ACCENT;
+  const byRole = (rs) => Builds.CATEGORY_ORDER.flatMap((cat) => rs.filter((r) => r.category === cat));
+  const roleLegend = (rs) => Builds.CATEGORY_ORDER.map((cat) => [cat, rs.filter((r) => r.category === cat).length])
+    .filter(([, n]) => n).map(([cat, n]) => ({ text: label(Builds.CATEGORY_ES, cat) + ' · ' + n, color: catColor(cat) }));
+  // One cell per distinct weapon, in role order, captioned with its Spanish name.
+  const weaponCells = (rs) => {
+    const seen = new Set();
+    return byRole(rs).filter((r) => r.weapon && !seen.has(r.es || r.en) && seen.add(r.es || r.en))
+      .map((r) => ({ name: r.weapon, cap: r.es || r.en || '', color: catColor(r.category) }));
+  };
+
+  // Every build's weapon (or mount) in role order, framed in the role's colour.
+  function compCard(c, crows) {
+    return gridCard(c.name, label(Builds.CONTENT_ES, c.content) + ' · ' + crows.length + ' builds', roleLegend(crows),
+      byRole(crows).map((r) => ({ name: r.weapon || r.mount, cap: r.role, color: catColor(r.category) })));
+  }
+
+  // The site's own preview (index.html): one icon per activity.
+  function homeCard(data) {
+    const rows = Builds.flatten(data);
+    const present = Object.keys(Builds.CONTENT_ES).filter((k) => data.comps.some((c) => c.content === k));
+    data.comps.forEach((c) => { if (!present.includes(c.content)) present.push(c.content); });
+    return gridCard('Albion Builds · Muspelmheim', data.comps.length + ' compos · ' + rows.length + ' builds · servidor Europa', [],
+      present.map((k) => {
+        const first = rows.find((r) => r.content === k && r.weapon);
+        return { src: Builds.ACTIVITY_ICON[k] ? 'https://render.albiononline.com/v1/item/' + Builds.ACTIVITY_ICON[k] + '.png?size=128' : null,
+          name: first && first.weapon, cap: label(Builds.CONTENT_ES, k) };
+      }));
   }
 
   // Short content hash: names the picture version (s/img/cards.json) and busts Discord's cache.
@@ -169,5 +202,5 @@
       '</head>\n<body>\n<p><a href="../' + esc(p.hash) + '">' + esc(p.title) + '</a></p>\n</body>\n</html>\n';
   }
 
-  return { name: name, pages: pages, html: html, cardHash: cardHash, DIR: DIR };
+  return { name: name, pages: pages, html: html, homeCard: homeCard, cardHash: cardHash, DIR: DIR };
 });

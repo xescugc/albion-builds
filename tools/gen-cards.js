@@ -35,7 +35,8 @@ function draw(bin, p) {
 }
 
 async function main() {
-  const pages = Share.pages(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/builds.json'), 'utf8'))).filter((p) => p.card);
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/builds.json'), 'utf8'));
+  const pages = Share.pages(data).filter((p) => p.card).concat([{ name: 'home', card: Share.homeCard(data) }]);
   fs.mkdirSync(DIR, { recursive: true });
   const done = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
   const keep = new Set(pages.map((p) => p.name));

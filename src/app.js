@@ -614,6 +614,26 @@
     values.forEach((v) => { const o = el('option', null, label(map || {}, v)); o.value = v; s.appendChild(o); });
   }
 
+  // "Copiar enlace": copies the address with its preview page (see syncAddress), so the link
+  // shows this screen in Discord whatever the person's address bar shows.
+  function shareButton(route) {
+    const what = { build: ' de la build', comp: ' de la compo' }[route.view] || '';
+    const btn = el('button', 'sharelink', 'Copiar enlace' + what);
+    btn.type = 'button';
+    btn.title = 'Pégalo en Discord: se verá con su imagen';
+    btn.addEventListener('click', async () => {
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = 'Enlace copiado';
+        setTimeout(() => { btn.textContent = 'Copiar enlace' + what; }, 2000);
+      } catch (e) {
+        window.prompt('Copia el enlace:', url);
+      }
+    });
+    return btn;
+  }
+
   // ---- routing -----------------------------------------------------------
 
   function render() {
@@ -649,6 +669,10 @@
       default: view = home();
     }
     $('#app').replaceChildren(...view);
+    if (previews.has(Share.name(route))) {
+      const h = route.view === 'build' ? $('#app .buildname') : $('#app h1');
+      if (h) h.parentNode.insertBefore(shareButton(route), h.nextSibling);
+    }
     // Picking another role of the same comp keeps the page where it is.
     if (!sameComp) window.scrollTo(0, scrolls[location.hash] || 0);
   }

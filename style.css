@@ -246,3 +246,10 @@ button { cursor: pointer; }
 .badge.tree-sword { color: #d0d6e0; border-color: #d0d6e0; }
 .badge.tree-war-gloves { color: #e8a86a; border-color: #e8a86a; }
 .badge.tree-mount { color: #b0a0d0; border-color: #b0a0d0; }
+button.sharelink {
+  font: inherit; font-size: 0.85rem; cursor: pointer; margin: 0 0 0.6rem;
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem;
+}
+button.sharelink:hover { border-color: var(--accent); color: var(--accent); }
+h1 + button.sharelink { margin-left: 1rem; }
+h2.buildname + button.sharelink { margin: 0 0 0 0.6rem; vertical-align: middle; }

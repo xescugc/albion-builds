@@ -101,8 +101,33 @@ test('the committed card pictures are drawn from the current cards (run: node to
   const root = path.join(__dirname, '..');
   const real = JSON.parse(fs.readFileSync(path.join(root, 'data/builds.json'), 'utf8'));
   const done = JSON.parse(fs.readFileSync(path.join(root, 's/img/cards.json'), 'utf8'));
-  const stale = Share.pages(real).filter((p) => p.card)
+  const stale = Share.pages(real).filter((p) => p.card).concat([{ name: 'home', card: Share.homeCard(real) }])
     .filter((p) => done[p.name] !== Share.cardHash(p.card) || !fs.existsSync(path.join(root, 's/img', p.name + '.jpg')))
     .map((p) => p.name);
   assert.deepEqual(stale, []);
+});
+
+test('every preview has its own drawn picture; none points at the render service (it fails at size 256)', () => {
+  const pages = Share.pages(data);
+  pages.forEach((p) => {
+    assert.ok(p.card, p.name);
+    assert.equal(p.image, null, p.name);
+    assert.ok(!/render\.albiononline/.test(Share.html(p, SITE)), p.name);
+  });
+  const tree = pages.find((p) => p.name === 't-fire').card;
+  assert.ok(tree.items.some((i) => i.text === 'Bastón de Caminallamas'.slice(0, 9) + '…' || i.text === 'Bastón de Caminallamas'));
+  const act = pages.find((p) => p.name === 'a-gank').card;
+  assert.equal(act.items.filter((i) => i.src).length, 2); // one icon per distinct weapon
+});
+
+test('home card has one icon per activity, and index.html carries it (run: node tools/gen-share.js)', () => {
+  const home = Share.homeCard(data);
+  const texts = home.items.filter((i) => i.text).map((i) => i.text);
+  assert.ok(texts.includes('Albion Builds · Muspelmheim'));
+  assert.ok(texts.includes('Gank'));
+  const root = path.join(__dirname, '..');
+  const real = JSON.parse(fs.readFileSync(path.join(root, 'data/builds.json'), 'utf8'));
+  const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(index.includes('<meta property="og:image" content="' + SITE + 's/img/home.jpg?v=' + Share.cardHash(Share.homeCard(real)) + '">'));
+  assert.ok(index.includes('<meta name="twitter:card" content="summary_large_image">'));
 });
