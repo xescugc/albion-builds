@@ -13,6 +13,6 @@ const pages = Share.pages(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/build
 const names = new Set(pages.map((p) => p.name));
 if (names.size !== pages.length) throw new Error('two screens share a preview page name');
 fs.mkdirSync(dir, { recursive: true });
-fs.readdirSync(dir).forEach((f) => { if (!names.has(f.replace(/\.html$/, ''))) fs.unlinkSync(path.join(dir, f)); });
+fs.readdirSync(dir).forEach((f) => { if (f.endsWith('.html') && !names.has(f.slice(0, -5))) fs.unlinkSync(path.join(dir, f)); });
 pages.forEach((p) => fs.writeFileSync(path.join(dir, p.name + '.html'), Share.html(p, SITE)));
 console.log(pages.length + ' preview pages in ' + Share.DIR);

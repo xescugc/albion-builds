@@ -35,7 +35,7 @@ test('pages describe every activity, tree, comp and build in Spanish', () => {
   assert.match(b.description, /Bastón de Caminallamas/);
   assert.match(b.description, /Hábito de diablo/);
   assert.match(b.description, /BUILDS GANK - DPS/);
-  assert.equal(b.image, 'https://render.albiononline.com/v1/item/T8_MAIN_FIRESTAFF_CRYSTAL.png?size=256');
+  assert.equal(b.image, null); // builds and comps get a drawn picture (card) instead of one icon
   assert.equal(b.color, '#ef4444');
   assert.equal(by['c-gank-dps'].title, 'BUILDS GANK - DPS · Gank');
   assert.match(by['c-gank-dps'].description, /2 builds/);
@@ -48,7 +48,8 @@ test('html has the preview tags, escapes text and sends the visitor to the page'
   const h = Share.html(p, SITE);
   assert.match(h, /<meta property="og:title" content="PATAS &lt;DE&gt; OSO · Tanque · Hacha">/);
   assert.match(h, /<meta property="og:url" content="https:\/\/xescugc.github.io\/albion-builds\/s\/b-gank-dps-1.html">/);
-  assert.match(h, /<meta property="og:image" content="https:\/\/render.albiononline.com\/v1\/item\/T8_2H_DUALAXE_KEEPER.png\?size=256">/);
+  assert.match(h, /<meta property="og:image" content="https:\/\/xescugc.github.io\/albion-builds\/s\/img\/b-gank-dps-1.jpg\?v=[0-9a-f]{8}">/);
+  assert.match(h, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(h, /<meta name="theme-color" content="#3b82f6">/);
   assert.match(h, /location\.replace\('\.\.\/' \+ \(location\.hash \|\| '#\/comp\/gank-dps\/1'\)\)/);
   assert.ok(!/<DE>/.test(h));
@@ -59,7 +60,49 @@ test('the committed preview pages match data/builds.json (run: node tools/gen-sh
   const real = JSON.parse(fs.readFileSync(path.join(root, 'data/builds.json'), 'utf8'));
   const want = Share.pages(real).map((p) => [p.name + '.html', Share.html(p, SITE)]);
   const dir = path.join(root, 's');
-  const have = fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [];
+  const have = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort() : [];
   assert.deepEqual(have, want.map((w) => w[0]).sort());
   want.forEach(([f, h]) => assert.equal(fs.readFileSync(path.join(dir, f), 'utf8'), h, f));
+});
+
+test('a build card shows the role, its gear in fixed slots and the comp', () => {
+  const p = Share.pages(data).find((x) => x.name === 'b-gank-dps-0');
+  const c = p.card;
+  assert.equal(c.w, 800);
+  assert.equal(c.h, 420);
+  const texts = c.items.filter((i) => i.text).map((i) => i.text);
+  assert.ok(texts.includes('CAMINALLAMAS'));
+  assert.ok(texts.includes('DPS · Fuego · Gank'));
+  assert.ok(texts.includes('BUILDS GANK - DPS'));
+  const imgs = c.items.filter((i) => i.src);
+  assert.equal(imgs.length, 3); // weapon, head, chest; the other slots are empty boxes
+  assert.equal(imgs[0].src, 'https://render.albiononline.com/v1/item/T8_MAIN_FIRESTAFF_CRYSTAL.png?size=128');
+  assert.equal(c.items.filter((i) => i.box).length, 9);
+  c.items.forEach((i) => assert.ok(i.x >= 0 && i.y >= 0 && i.x + (i.s || i.w || 0) <= c.w && i.y + (i.s || 0) <= c.h, JSON.stringify(i)));
+});
+
+test('a comp card groups the weapons by role and grows with the comp', () => {
+  const small = Share.pages(data).find((x) => x.name === 'c-gank-dps').card;
+  const labels = small.items.filter((i) => i.text).map((i) => i.text);
+  assert.ok(labels.includes('Tanque · 1'));
+  assert.ok(labels.includes('DPS · 1'));
+  assert.ok(labels.indexOf('Tanque · 1') < labels.indexOf('DPS · 1')); // sheet legend order
+  const big = {
+    comps: [{ id: 'z', name: 'ZVZ', content: 'zvz', builds: Array.from({ length: 24 }, (_, i) =>
+      ({ role: 'R' + i, category: ['tank', 'healer', 'dps'][i % 3], weapon: 'T8 Bear Paws' })) }],
+  };
+  const zc = Share.pages(big).find((x) => x.name === 'c-z').card;
+  assert.ok(zc.h > small.h);
+  assert.equal(zc.items.filter((i) => i.src).length, 24);
+  zc.items.forEach((i) => assert.ok(i.x + (i.s || i.w || 0) <= zc.w && i.y + (i.s || 0) <= zc.h, JSON.stringify(i)));
+});
+
+test('the committed card pictures are drawn from the current cards (run: node tools/gen-cards.js)', () => {
+  const root = path.join(__dirname, '..');
+  const real = JSON.parse(fs.readFileSync(path.join(root, 'data/builds.json'), 'utf8'));
+  const done = JSON.parse(fs.readFileSync(path.join(root, 's/img/cards.json'), 'utf8'));
+  const stale = Share.pages(real).filter((p) => p.card)
+    .filter((p) => done[p.name] !== Share.cardHash(p.card) || !fs.existsSync(path.join(root, 's/img', p.name + '.jpg')))
+    .map((p) => p.name);
+  assert.deepEqual(stale, []);
 });

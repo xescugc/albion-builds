@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Draws one link-preview card (see src/share.js): tools/gen-cards.js opens it with the card as
+     JSON in the hash and screenshots it. Local tool only; not part of the site. -->
+<style>
+  html, body { margin: 0; background: #14161a; overflow: hidden; font-family: 'DejaVu Sans', sans-serif; }
+  #c { position: relative; }
+  #c > * { position: absolute; box-sizing: border-box; }
+  .box { border-radius: 10px; background: #1e2127; border: 2px solid #2c3038; }
+  .t { white-space: nowrap; overflow: hidden; line-height: 1.2; }
+</style></head>
+<body><div id="c"></div>
+<script>
+  const card = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  const c = document.getElementById('c');
+  c.style.width = card.w + 'px'; c.style.height = card.h + 'px';
+  const px = (e, k, v) => { e.style[k] = v + 'px'; };
+  card.items.forEach((i) => {
+    let e;
+    if (i.src) { e = document.createElement('img'); e.src = i.src; px(e, 'width', i.s); px(e, 'height', i.s); }
+    else if (i.box) { e = document.createElement('div'); e.className = 'box'; px(e, 'width', i.s); px(e, 'height', i.s); if (i.color) e.style.borderColor = i.color; }
+    else if (i.bar) { e = document.createElement('div'); px(e, 'width', i.w); px(e, 'height', i.h); e.style.background = i.color; }
+    else {
+      e = document.createElement('div'); e.className = 't'; e.textContent = i.text; px(e, 'width', i.w); px(e, 'fontSize', i.size);
+      e.style.color = i.color; if (i.bold) e.style.fontWeight = 'bold'; if (i.center) e.style.textAlign = 'center';
+    }
+    px(e, 'left', i.x); px(e, 'top', i.y);
+    c.appendChild(e);
+  });
+</script></body></html>
