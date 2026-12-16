@@ -123,3 +123,10 @@ test('version labels an id as tier.enchant', () => {
   assert.equal(Prices.version('T8_2H_GLAIVE'), '8.0');
   assert.equal(Prices.version('UNIQUE_GVGTOKEN_GENERIC'), '');
 });
+
+test('bands splits totals by rank into cheap (0), middle (1) and expensive (2) thirds', () => {
+  assert.deepEqual(Prices.bands([10, 400000000, 30, 20, 50, 40]), [0, 2, 1, 0, 2, 1]);
+  assert.deepEqual(Prices.bands([5, 5, 5]), [0, 0, 0]);
+  assert.deepEqual(Prices.bands([7]), [0]);
+  assert.deepEqual(Prices.bands([]), []);
+});

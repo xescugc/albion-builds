@@ -233,6 +233,13 @@
     const r = index === undefined ? order[0] : order.find((x) => x.index === index);
     if (!r) return notFound();
     const roster = el('div', 'roster');
+    // Price colour of each build within this comp: green cheapest third, red most expensive.
+    const costs = new Map();
+    if (prices) {
+      order.forEach((x) => costs.set(x, Prices.buildCost(x, prices, priceSettings.city, priceSettings.quality)));
+      const b = Prices.bands(order.map((x) => costs.get(x).total));
+      order.forEach((x, i) => { costs.get(x).band = b[i]; });
+    }
     groups.forEach((g) => {
       const grp = add(el('div', 'rgroup cat-' + g.category), el('small', null, label(CATEGORY, g.category) + ' · ' + g.rows.length));
       const icons = el('div', 'ricons');
@@ -243,8 +250,8 @@
         if (x === r) a.setAttribute('aria-current', 'true');
         add(a, icon(x.weapon || x.mount, 128));
         if (prices) {
-          const cost = Prices.buildCost(x, prices, priceSettings.city, priceSettings.quality);
-          a.appendChild(el('span', 'ptag', '≈ ' + Prices.short(cost.total) + (cost.missing ? '+' : '')));
+          const cost = costs.get(x);
+          a.appendChild(el('span', 'ptag band' + cost.band, '≈ ' + Prices.short(cost.total) + (cost.missing ? '+' : '')));
           a.title += ' · precio estimado ≈ ' + Prices.short(cost.total) + (cost.missing ? ' (faltan precios)' : '');
         }
         icons.appendChild(a);

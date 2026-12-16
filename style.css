@@ -200,3 +200,7 @@ button { cursor: pointer; }
 .pname small { font-size: .8rem; }
 .pval { font-weight: 600; color: #e8d9a8; white-space: nowrap; }
 .pval.none { color: var(--muted); font-weight: 400; }
+/* Roster price colour: cheapest third green, middle yellow, most expensive third red. */
+.role .ptag.band0 { color: #7fd17f; border-color: #3f6e3f; }
+.role .ptag.band1 { color: #e8d07a; border-color: #6e6237; }
+.role .ptag.band2 { color: #f08a7a; border-color: #7a3c34; }

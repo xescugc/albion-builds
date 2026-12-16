@@ -158,7 +158,15 @@
 
   const QUALITIES = ['Normal', 'Bueno', 'Notable', 'Sobresaliente', 'Obra maestra'];
 
+  // Totals -> 0 (cheapest third), 1 (middle) or 2 (most expensive third), by rank so one huge price
+  // (a mammoth) does not make everything else look cheap. Equal totals share a band.
+  function bands(totals) {
+    const sorted = totals.slice().sort((a, b) => a - b);
+    return totals.map((t) => Math.floor(sorted.indexOf(t) * 3 / totals.length));
+  }
+
   return {
+    bands: bands,
     version: version, QUALITIES: QUALITIES,
     estimate: estimate, cheapest: cheapest, buildCost: buildCost, short: short,
     history: history,
