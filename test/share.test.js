@@ -130,6 +130,11 @@ test('a comp card groups the weapons by role and grows with the comp', () => {
   const zc = Share.pages(big).find((x) => x.name === 'c-z').card;
   assert.ok(zc.h > small.h);
   assert.equal(zc.items.filter((i) => i.src).length, 24);
+  const huge = { comps: [{ id: 'h', name: 'H', content: 'zvz', builds: Array.from({ length: 41 }, (_, i) =>
+    ({ role: 'R' + i, category: 'dps', weapon: 'T8 Bear Paws' })) }] };
+  const hc = Share.pages(huge).find((x) => x.name === 'c-h').card;
+  assert.equal(hc.items.filter((i) => i.src).length, 41); // a comp shows every build, never "+N"
+  assert.ok(!hc.items.some((i) => /^\+/.test(i.text || '')));
   zc.items.forEach((i) => assert.ok(i.x + (i.s || i.w || 0) <= zc.w && i.y + (i.s || 0) <= zc.h, JSON.stringify(i)));
 });
 

@@ -155,10 +155,10 @@
   }
 
   // A title, a colour legend and a grid of icons with captions; the picture grows with the grid
-  // (up to MAX_CELLS) but stays wide enough for Discord to show it large.
+  // (up to MAX_CELLS, except a comp: every build) but stays wide enough for Discord to show it large.
   // cells: [{name (item) | src, cap, color}]
   const MAX_CELLS = 36;
-  function gridCard(title, sub, legend, cells) {
+  function gridCard(title, sub, legend, cells, max) {
     const items = [
       { bar: true, x: 0, y: 0, w: W, h: 8, color: ACCENT },
       { text: cut(title, 34), x: M, y: 26, size: 34, bold: true, color: TEXT, w: W - 2 * M },
@@ -173,7 +173,8 @@
     });
     const S = 72, STEP = 82, PER = Math.floor((W - 2 * M - S) / STEP) + 1, ROW = S + 26;
     const top = legend.length ? ly + 40 : 116;
-    const shown = cells.length > MAX_CELLS ? cells.slice(0, MAX_CELLS - 1) : cells;
+    const limit = max || MAX_CELLS;
+    const shown = cells.length > limit ? cells.slice(0, limit - 1) : cells;
     shown.forEach((cell, i) => {
       const x = M + (i % PER) * STEP, y = top + Math.floor(i / PER) * ROW;
       items.push({ box: true, x: x, y: y, s: S, color: cell.color || ACCENT });
@@ -203,7 +204,7 @@
   // Every build's weapon (or mount) in role order, framed in the role's colour.
   function compCard(c, crows) {
     return gridCard(c.name, label(Builds.CONTENT_ES, c.content) + ' · ' + crows.length + ' builds', roleLegend(crows),
-      byRole(crows).map((r) => ({ name: r.weapon || r.mount, cap: r.role, color: catColor(r.category) })));
+      byRole(crows).map((r) => ({ name: r.weapon || r.mount, cap: r.role, color: catColor(r.category) })), Infinity);
   }
 
   // The site's own preview (index.html): one icon per activity.

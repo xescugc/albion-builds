@@ -222,6 +222,10 @@
       "Libérate",
       "Break Free"
     ],
+    "CLEAVE": [
+      "Hendidura heroica",
+      "Heroic Cleave"
+    ],
     "COMBATSTAFF_SLASH": [
       "Hoja fatal",
       "Fatal Blade"
@@ -414,6 +418,14 @@
       "Cuchillas debilitantes",
       "Enfeeble Blades"
     ],
+    "ENIGMA_BLADE": [
+      "Hoja enigma",
+      "Enigma Blade"
+    ],
+    "ENRAGE": [
+      "Furia",
+      "Fury"
+    ],
     "EXECUTEDAGGER": [
       "Rebanacuellos",
       "Slit Throat"
@@ -578,6 +590,10 @@
       "Rompe tierra",
       "Earth Shatter"
     ],
+    "HAMMER_SHOVE": [
+      "Giro potente",
+      "Powerful Swing"
+    ],
     "HAMMER_TREMOR": [
       "Temblor sísmico",
       "Seismic Tremor"
@@ -641,6 +657,10 @@
     "HYPER_FOCUS": [
       "Hiperfoco",
       "Hyper Focus"
+    ],
+    "ICEBLOCK2": [
+      "Bloque de hielo",
+      "Ice Block"
     ],
     "ICEROCK_EXPLODE": [
       "Avalancha",
@@ -713,6 +733,10 @@
     "LIFESAVIOR": [
       "Espíritu infinito",
       "Everlasting Spirit"
+    ],
+    "LIFESTEALAURA": [
+      "Aura de robo vital",
+      "Life Steal Aura"
     ],
     "LIGHTNING_ARROW": [
       "Tormenta furiosa",
@@ -798,6 +822,10 @@
       "Velocidad de auto ataques",
       "Auto-Attack Speed"
     ],
+    "PASSIVE_ARMORCHANCE_SWORD": [
+      "Defensa aumentada",
+      "Increased Defense"
+    ],
     "PASSIVE_ARMOR_BALANCE": [
       "Mente equilibrada",
       "Balanced Mind"
@@ -866,7 +894,15 @@
       "Autoridad",
       "Authority"
     ],
+    "PASSIVE_CCDURATION_CHANCE_HAMMER": [
+      "Combate aterrador",
+      "Dreadladen Fighting"
+    ],
     "PASSIVE_CCDURATION_CHANCE_MACE": [
+      "Combate aterrador",
+      "Dreadladen Fighting"
+    ],
+    "PASSIVE_CCDURATION_CHANCE_QUARTERSTAFF": [
       "Combate aterrador",
       "Dreadladen Fighting"
     ],
@@ -1014,6 +1050,10 @@
       "Furioso",
       "Furious"
     ],
+    "PASSIVE_SPELLPOWER_CHANCE_DAGGER": [
+      "Asalto agresivo",
+      "Aggressive Rush"
+    ],
     "PASSIVE_STUNCHANCE": [
       "Golpe aturdidor",
       "Stunning Strike"
@@ -1077,6 +1117,10 @@
     "QS_SLOWROPE": [
       "Rocas místicas",
       "Mystic Rocks"
+    ],
+    "QS_WHIRLWIND2": [
+      "Oscilación contundente",
+      "Forceful Swing"
     ],
     "RAM_CHARGE": [
       "Salto bomba",
