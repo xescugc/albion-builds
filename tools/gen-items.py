@@ -97,7 +97,15 @@ JS_TAIL = r"""
     return p.tier === null ? null : 'T' + p.tier + (p.enchant ? '.' + p.enchant : '');
   }
 
-  return { parse: parse, id: id, icon: icon, es: es, tierLabel: tierLabel };
+  // Base id and the tiers it exists in: "T9 Armor of Valor" -> {suffix: "ARMOR_PLATE_AVALON", tiers: [4..8]}.
+  function ref(name) {
+    const e = entry(name);
+    if (!e) return null;
+    const at = e.suffix.indexOf('@');
+    return { suffix: at === -1 ? e.suffix : e.suffix.slice(0, at), tiers: TIERS[e.suffix].slice() };
+  }
+
+  return { parse: parse, id: id, icon: icon, es: es, tierLabel: tierLabel, ref: ref };
 });
 """
 

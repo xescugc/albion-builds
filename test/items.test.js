@@ -46,3 +46,10 @@ test('tierLabel gives the tier the sheet asks for, with enchant', () => {
   assert.equal(Items.tierLabel('Royal Robe'), null);
   assert.equal(Items.tierLabel(null), null);
 });
+
+test('ref gives the base id and the tiers an item exists in', () => {
+  assert.deepEqual(Items.ref('T9 Armor of Valor'), { suffix: 'ARMOR_PLATE_AVALON', tiers: [4, 5, 6, 7, 8] });
+  assert.deepEqual(Items.ref('T7 Avalonian Pork Omelette .1'), { suffix: 'MEAL_OMELETTE_AVALON', tiers: [3, 5, 7] });
+  assert.equal(Items.ref('Nope Sword'), null);
+  assert.equal(Items.ref(''), null);
+});
