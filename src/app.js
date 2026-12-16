@@ -25,18 +25,23 @@
   let shownHash = null;
 
   const label = (map, v) => map[v] || v;
-  const go = (route) => Router.format(route);
   // The site root; the app always starts there (the preview pages in s/ send visitors back to it).
   const ROOT = new URL('.', location.href).href;
+  // A screen's full address, with its preview page when it has one: copying or long-pressing a link
+  // then gives the shareable address. A plain click stays in the page (see the click handler in init).
+  const go = (route) => address(route, Router.format(route));
+  function address(route, hash) {
+    if (route.view === 'home') return ROOT;
+    const name = Share.name(route);
+    return ROOT + (previews.has(name) ? Share.DIR + name + '.html' : '') + hash;
+  }
 
   // Keep the address bar on the screen's preview page (s/<name>.html, see share.js) so a copied
   // link shows that screen's preview in Discord. Same document: only the URL changes, and "#/…"
   // links keep working as in-page hash changes. Data files are fetched before the first change.
   let previews = new Set(); // preview page names that exist (one per real screen)
   function syncAddress(route) {
-    let name = Share.name(route);
-    if (!previews.has(name)) name = null; // unknown comp/build: the plain link, not a missing page
-    const url = ROOT + (name ? Share.DIR + name + '.html' : '') + location.hash;
+    const url = address(route, location.hash); // home is the bare site address, without "#/"
     if (url !== location.href) history.replaceState(history.state, '', url);
   }
 
@@ -98,7 +103,7 @@
   }
 
   function notFound() {
-    return [el('h1', null, 'No encontrado'), add(el('p', 'pad'), link('#/', null, 'Volver al inicio'))];
+    return [el('h1', null, 'No encontrado'), add(el('p', 'pad'), link(ROOT, null, 'Volver al inicio'))];
   }
 
   function contentsInOrder() {
@@ -181,7 +186,7 @@
     const acts = Builds.byTree(rows, t);
     if (!acts.length) return notFound();
     const out = [
-      crumbs([{ text: 'Inicio', href: '#/' }, { text: 'Tengo: ' + label(TREE, t) }]),
+      crumbs([{ text: 'Inicio', href: ROOT }, { text: 'Tengo: ' + label(TREE, t) }]),
       el('h1', null, 'Con ' + label(TREE, t) + ' puedes ir a…'),
     ];
     acts.forEach((a) => {
@@ -221,7 +226,7 @@
       box.appendChild(a);
     });
     return [
-      crumbs([{ text: 'Inicio', href: '#/' }, { text: 'Voy a: ' + label(CONTENT, c) }]),
+      crumbs([{ text: 'Inicio', href: ROOT }, { text: 'Voy a: ' + label(CONTENT, c) }]),
       add(el('h1', 'withemblem'), add(el('span', 'emblem small'), activityEmblem(c)), document.createTextNode(label(CONTENT, c) + ': compos')),
       box,
     ];
@@ -262,7 +267,7 @@
       roster.appendChild(add(grp, icons));
     });
     return [
-      crumbs([{ text: 'Inicio', href: '#/' }, { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) }, { text: c.name }]),
+      crumbs([{ text: 'Inicio', href: ROOT }, { text: label(CONTENT, c.content), href: go({ view: 'activity', content: c.content }) }, { text: c.name }]),
       el('h1', null, c.name),
       prices ? priceBar() : null,
       roster,
@@ -642,6 +647,7 @@
     shownHash = location.hash;
     const route = Router.parse(location.hash);
     syncAddress(route);
+    shownHash = location.hash;
     const sameComp = before && route.compId && before.compId === route.compId &&
       ['comp', 'build'].includes(before.view) && ['comp', 'build'].includes(route.view);
     const isSearch = route.view === 'search';
@@ -693,6 +699,9 @@
     }
     data.comps.forEach((c) => { comps[c.id] = c; });
     previews = new Set(Share.pages(data).map((p) => p.name));
+    // Header links as full addresses too, so a copied "Inicio" is the clean site address.
+    [['.brand', ROOT], ['#nav-home', ROOT], ['#nav-search', ROOT + '#/search'], ['#nav-matrix', ROOT + '#/matrix']]
+      .forEach(([sel, href]) => { const a = $(sel); if (a) a.href = href; });
     const compNames = {};
     data.comps.forEach((c) => { compNames[c.id] = c.name; });
     const f = Builds.facets(rows);
@@ -719,6 +728,17 @@
     const onNav = () => { if (location.hash !== shownHash) render(); };
     window.addEventListener('hashchange', onNav);
     window.addEventListener('popstate', onNav);
+    // In-site links carry full addresses (see go): a plain click only changes the hash, no reload.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+      if (!a.href.startsWith(ROOT)) return;
+      const u = new URL(a.href);
+      if (u.href !== ROOT && !u.hash) return;
+      e.preventDefault();
+      if (u.href === location.href) return;
+      location.hash = u.hash || '#/';
+    });
     render();
   }
 
