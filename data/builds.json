@@ -1900,7 +1900,27 @@
             "T8 Black Monk Staff",
             "T8 Knight Helmet"
           ],
-          "notes": "Sheet: Martillo Relámpago 6.4"
+          "notes": "Sheet: Martillo Relámpago 6.4",
+          "suggest": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_STUNCHANCE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "OFF TANK",
@@ -1918,7 +1938,26 @@
             "T8 Guardian Armor",
             "T8 Knight Helmet"
           ],
-          "notes": "Head on sheet: Capucha de vándalo 8.1"
+          "notes": "Head on sheet: Capucha de vándalo 8.1",
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "HEALER",
@@ -1936,7 +1975,26 @@
             "T8 Fallen Staff",
             "T8 Ironroot Staff"
           ],
-          "notes": "Weapon on sheet: Forja Corteza (no tier written; icon shows IV)"
+          "notes": "Weapon on sheet: Forja Corteza (no tier written; icon shows IV)",
+          "suggest": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "CLEANSEHEAL",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "COBRA",
@@ -1956,7 +2014,27 @@
             "T8 Mistcaller",
             "T8 Fallen Staff"
           ],
-          "notes": "Weapon on sheet: Bastón de Mirada Firme del iniciado (English name not confirmed)"
+          "notes": "Weapon on sheet: Bastón de Mirada Firme del iniciado (English name not confirmed)",
+          "suggest": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_AREA_PULL",
+              "p": "PASSIVE_SHAPESHIFT_ATTACK_BUFF"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "SHADOW CALLER",
@@ -1974,7 +2052,27 @@
             "T8 Royal Jacket",
             "T8 Specter Hood",
             "T8 Enigmatic Staff"
-          ]
+          ],
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "DPS",
@@ -1992,7 +2090,26 @@
             "T8.1 Twin Slayers",
             "T8 Druid Cowl"
           ],
-          "notes": "Weapon on sheet: Falce de Cristal 6.4"
+          "notes": "Weapon on sheet: Falce de Cristal 6.4",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGSPIN",
+              "w": "BLADE_AURA",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "SCOUT",
@@ -2009,7 +2126,27 @@
           "swaps": [
             "T4 Occult Staff",
             "T3 Nature Staff"
-          ]
+          ],
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_SILENCECHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         }
       ]
     },
@@ -2038,7 +2175,27 @@
             "T4.4 Incubus Mace",
             "T8 Mistcaller"
           ],
-          "notes": "Off-hand on sheet: Bastón malicioso del anciano"
+          "notes": "Off-hand on sheet: Bastón malicioso del anciano",
+          "suggest": {
+            "weapon": {
+              "q": "DEFENSIVESLAM",
+              "w": "PBAOE_PULL",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "OFF TANK",
@@ -2056,7 +2213,26 @@
             "T8 Guardian Armor",
             "T8 Knight Helmet"
           ],
-          "notes": "Head on sheet: Capucha de vándalo 8.1"
+          "notes": "Head on sheet: Capucha de vándalo 8.1",
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "REDENCIÓN",
@@ -2072,7 +2248,26 @@
           "mount": null,
           "swaps": [
             "T8 Fallen Staff"
-          ]
+          ],
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "SAGRADO",
@@ -2090,7 +2285,26 @@
             "T8 Druid Cowl",
             "T8 Fallen Staff"
           ],
-          "notes": "Sheet lists the same weapon as REDENCIÓN (Bastón de redención del anciano)"
+          "notes": "Sheet lists the same weapon as REDENCIÓN (Bastón de redención del anciano)",
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "NATURE",
@@ -2107,7 +2321,26 @@
           "swaps": [
             "T8 Enigmatic Staff"
           ],
-          "notes": "Weapon on sheet: Forja Corteza (no tier written; icon shows IV)"
+          "notes": "Weapon on sheet: Forja Corteza (no tier written; icon shows IV)",
+          "suggest": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "CLEANSEHEAL",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "SHADOW CALLER",
@@ -2121,7 +2354,26 @@
           "food": "T7 Pork Omelette",
           "potion": "T3.2 Calming Potion",
           "mount": null,
-          "swaps": []
+          "swaps": [],
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "ENIGMÁTICO",
@@ -2135,7 +2387,27 @@
           "food": "T7 Pork Omelette",
           "potion": "T3.2 Calming Potion",
           "mount": null,
-          "swaps": []
+          "swaps": [],
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ATTACKBUFF_ARCANESTAFF"
+            },
+            "head": {
+              "a": "DISRUPTIONIMMUNITY",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "ENRAIZADO",
@@ -2149,7 +2421,27 @@
           "food": "T7 Pork Omelette",
           "potion": "T3.2 Calming Potion",
           "mount": null,
-          "swaps": []
+          "swaps": [],
+          "suggest": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_POLYMORPH",
+              "p": "PASSIVE_SHAPESHIFT_ATTACK_BUFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "FLAMI",
@@ -2163,7 +2455,26 @@
           "food": "T7 Pork Omelette",
           "potion": "T3.2 Calming Potion",
           "mount": null,
-          "swaps": []
+          "swaps": [],
+          "suggest": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT_AOE",
+              "w": "FIREARTILLERY",
+              "p": "PASSIVE_BURN"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "REPETIDORA",
@@ -2178,7 +2489,26 @@
           "potion": "T3.2 Calming Potion",
           "mount": null,
           "swaps": [],
-          "notes": "Weapon on sheet: Repetidora de desconsuelo del anciano"
+          "notes": "Weapon on sheet: Repetidora de desconsuelo del anciano",
+          "suggest": {
+            "weapon": {
+              "q": "BOLTSHOT",
+              "w": "ACID_BOMB",
+              "p": "PASSIVE_CD_RESET_Q"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },
@@ -2200,7 +2530,27 @@
           "cape": "Lymhurst Cape",
           "food": "Avalonian Beef Sandwich",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "PUTRE",
@@ -2213,7 +2563,26 @@
           "cape": "Lymhurst Cape",
           "food": "Pork Omelette",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "ENIGMÁTICO",
@@ -2226,7 +2595,26 @@
           "cape": "Fort Sterling Cape",
           "food": "Pork Omelette",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ATTACKBUFF_ARCANESTAFF"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "SET SKIP",
@@ -2240,7 +2628,26 @@
           "food": "T5 Cabbage Soup",
           "potion": "T5 Calming Potion",
           "mount": null,
-          "notes": "From a close-up image; no cape shown, weapon is two-handed"
+          "notes": "From a close-up image; no cape shown, weapon is two-handed",
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_SILENCECHANCE"
+            },
+            "head": {
+              "a": "PERPETUALENERGY",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEATHMARK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "DPS",
@@ -2254,7 +2661,22 @@
           "food": "Beef Stew",
           "potion": "Calming Potion",
           "mount": null,
-          "notes": "First of two DPS builds; icons too small to read"
+          "notes": "First of two DPS builds; icons too small to read",
+          "suggest": {
+            "weapon": {
+              "q": "POISONARROW",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "chest": {
+              "a": "HASTE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "DPS",
@@ -2268,7 +2690,17 @@
           "food": "Beef Stew",
           "potion": "Calming Potion",
           "mount": null,
-          "notes": "Second of two DPS builds; icons too small to read"
+          "notes": "Second of two DPS builds; icons too small to read",
+          "suggest": {
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "MAIN HEALER",
@@ -2281,7 +2713,26 @@
           "cape": "Lymhurst Cape",
           "food": "Pork Omelette",
           "potion": "Energy Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "PARTY HEALER",
@@ -2294,7 +2745,26 @@
           "cape": "Lymhurst Cape",
           "food": "Pork Omelette",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         }
       ]
     },
@@ -2317,7 +2787,27 @@
           "food": "T8 Beef Sandwich",
           "potion": "T5 Resistance Potion",
           "mount": null,
-          "notes": "Small swap icon on the head slot (dark hood) not identified"
+          "notes": "Small swap icon on the head slot (dark hood) not identified",
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "MAXHEALTHBUFF",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "HEAL",
@@ -2331,7 +2821,26 @@
           "food": "T7 Pork Omelette",
           "potion": "T5 Calming Potion",
           "mount": null,
-          "notes": "Small swap icon on the weapon slot (another staff) not identified"
+          "notes": "Small swap icon on the weapon slot (another staff) not identified",
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SACRIFICE_HEAL",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "SC",
@@ -2344,7 +2853,26 @@
           "cape": "T8 Caerleon Cape",
           "food": "T7 Pork Omelette",
           "potion": "T5 Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "LOOTER",
@@ -2364,7 +2892,26 @@
             "Guardian Armor",
             "Mistcaller"
           ],
-          "notes": "Swaps read from small overlay icons"
+          "notes": "Swaps read from small overlay icons",
+          "suggest": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "CLEANSEHEAL",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FLAMI",
@@ -2377,7 +2924,26 @@
           "cape": "T8 Caerleon Cape",
           "food": "T8 Beef Stew",
           "potion": "T5 Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT_AOE",
+              "w": "FIREARTILLERY",
+              "p": "PASSIVE_BURN"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "BADON",
@@ -2390,7 +2956,26 @@
           "cape": "T8 Morgana Cape",
           "food": "T8 Beef Stew",
           "potion": "T5 Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "GROUNDARROW",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "DPS",
@@ -2404,7 +2989,26 @@
           "food": "T8 Beef Stew",
           "potion": "T5 Calming Potion",
           "mount": null,
-          "notes": "Small swap icon on the weapon slot not identified"
+          "notes": "Small swap icon on the weapon slot not identified",
+          "suggest": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "GROUNDARROW",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "PRISMA",
@@ -2417,7 +3021,26 @@
           "cape": "T8 Morgana Cape",
           "food": "T8 Beef Stew",
           "potion": "T5 Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "ICESHARD",
+              "w": "FROST_LANCE",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF"
+            },
+            "head": {
+              "a": "PERPETUALENERGY",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "PURGINGSHIELD2",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },
@@ -2457,6 +3080,11 @@
             "shoes": {
               "a": "MAXHEALTHBUFF",
               "p": "PASSIVE_MR_AR"
+            }
+          },
+          "suggest": {
+            "chest": {
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             }
           }
         },
@@ -2524,6 +3152,11 @@
               "a": "DODGE",
               "p": "PASSIVE_CASTSPEED"
             }
+          },
+          "suggest": {
+            "chest": {
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            }
           }
         }
       ]
@@ -2546,7 +3179,27 @@
           "cape": "Avalonian Cape",
           "food": "Avalonian Beef Sandwich",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "HEALER AVALON PVE",
@@ -2559,7 +3212,26 @@
           "cape": "Caerleon Cape",
           "food": "Pork Omelette",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "SC AVALON PVE",
@@ -2572,7 +3244,26 @@
           "cape": "Caerleon Cape",
           "food": "Pork Omelette",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "ARCO PALOMA AVALON PVE",
@@ -2585,7 +3276,26 @@
           "cape": "Morgana Cape",
           "food": "Beef Stew",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "GROUNDARROW",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },
@@ -2608,7 +3318,26 @@
           "food": "T7 Pork Omelette",
           "potion": "T7 Major Resistance Potion",
           "mount": null,
-          "notes": "No role label on the image; role named from the weapon icon (row 1)."
+          "notes": "No role label on the image; role named from the weapon icon (row 1).",
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "LIFESAVIOR",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "TANQUE (maza)",
@@ -2625,7 +3354,27 @@
           "swaps": [
             "T5 Calming Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 2)."
+          "notes": "No role label on the image; role named from the weapon icon (row 2).",
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECT_CHANNEL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "GUJA CRISTAL",
@@ -2642,7 +3391,26 @@
           "swaps": [
             "T5 Cleansing Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 3)."
+          "notes": "No role label on the image; role named from the weapon icon (row 3).",
+          "suggest": {
+            "weapon": {
+              "q": "SPIRITSPEAR",
+              "w": "DEFLECTINGSTANCE",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "ARMA AZUL",
@@ -2659,7 +3427,26 @@
           "swaps": [
             "T5 Cleansing Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 4)."
+          "notes": "No role label on the image; role named from the weapon icon (row 4).",
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "EMERGENCY_SHIELD",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "GOLEM",
@@ -2678,7 +3465,27 @@
             "T4 Royal Jacket",
             "T5 Calming Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 5; image text says the golem carries an Incubus swap and the putrefacto carries a SC 4.2 + Royal Jacket; image text: EL putrefacto debe llevar SC 4.2)."
+          "notes": "No role label on the image; role named from the weapon icon (row 5; image text says the golem carries an Incubus swap and the putrefacto carries a SC 4.2 + Royal Jacket; image text: EL putrefacto debe llevar SC 4.2).",
+          "suggest": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_AREA_PULL",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "MAXHEALTHBUFF",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "LOCUS",
@@ -2695,7 +3502,26 @@
           "swaps": [
             "T5 Cleansing Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 6)."
+          "notes": "No role label on the image; role named from the weapon icon (row 6).",
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_SILENCECHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "TANQUE (martillo)",
@@ -2713,7 +3539,27 @@
             "T4.1 Ironroot Staff",
             "T5 Calming Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 7)."
+          "notes": "No role label on the image; role named from the weapon icon (row 7).",
+          "suggest": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_STUNCHANCE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         }
       ]
     },
@@ -2739,7 +3585,26 @@
           "swaps": [
             "T5 Cleansing Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 1)."
+          "notes": "No role label on the image; role named from the weapon icon (row 1).",
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "LIFESAVIOR",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "MARTILLO LARGO",
@@ -2758,7 +3623,27 @@
             "T4 Incubus Mace",
             "T4 Astral Aegis"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 2). Image text: martillo largo lleva swap de incubo."
+          "notes": "No role label on the image; role named from the weapon icon (row 2). Image text: martillo largo lleva swap de incubo.",
+          "suggest": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_STUNCHANCE"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECT_CHANNEL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "SHOULDERTACKLE",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "PALOMA",
@@ -2772,7 +3657,26 @@
           "food": "T8 Avalonian Beef Stew",
           "potion": "T7 Major Gigantify Potion",
           "mount": null,
-          "notes": "No role label on the image; role named from the weapon icon (row 3)."
+          "notes": "No role label on the image; role named from the weapon icon (row 3).",
+          "suggest": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "GROUNDARROW",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "LECHO",
@@ -2791,7 +3695,27 @@
             "T8 Shadowcaller",
             "Royal Jacket"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 4). Image text: la lecho lleva el sc, chaq real."
+          "notes": "No role label on the image; role named from the weapon icon (row 4). Image text: la lecho lleva el sc, chaq real.",
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_STUNCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "ENERGY SHAPER",
@@ -2808,7 +3732,26 @@
           "swaps": [
             "T5 Cleansing Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 5)."
+          "notes": "No role label on the image; role named from the weapon icon (row 5).",
+          "suggest": {
+            "weapon": {
+              "q": "AUTOFIRE2",
+              "w": "ACID_BOMB",
+              "p": "PASSIVE_KNOCKBACKCHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "PALOMA",
@@ -2825,7 +3768,26 @@
           "swaps": [
             "T5 Cleansing Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 6)."
+          "notes": "No role label on the image; role named from the weapon icon (row 6).",
+          "suggest": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "GROUNDARROW",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "ENIGMÁTICO",
@@ -2842,7 +3804,27 @@
           "swaps": [
             "T5 Calming Potion"
           ],
-          "notes": "No role label on the image; role named from the weapon icon (row 7)."
+          "notes": "No role label on the image; role named from the weapon icon (row 7).",
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ATTACKBUFF_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         }
       ]
     },
@@ -3124,7 +4106,27 @@
           "swaps": [
             "T5 Calming Potion"
           ],
-          "notes": "No role label on the sheet; row 1 (row colour: blue)."
+          "notes": "No role label on the sheet; row 1 (row colour: blue).",
+          "suggest": {
+            "weapon": {
+              "q": "CARTWHEEL",
+              "w": "LAUNCHER",
+              "p": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ARMORCHAIN",
+              "p": "PASSIVE_ARMOR_CCDURATION",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "FILA 2",
@@ -3143,7 +4145,27 @@
             "T5 Calming Potion",
             "T4 Fort Sterling Cape"
           ],
-          "notes": "No role label on the sheet; row 2 (row colour: blue)."
+          "notes": "No role label on the sheet; row 2 (row colour: blue).",
+          "suggest": {
+            "weapon": {
+              "q": "CONCUSSIVEBLOW_MULTI_1",
+              "w": "STUNRUN",
+              "p": "PASSIVE_STUNCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ARMORCHAIN",
+              "p": "PASSIVE_ARMOR_CCDURATION",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "FILA 3",
@@ -3162,7 +4184,27 @@
             "T5 Calming Potion",
             "T4 Fort Sterling Cape"
           ],
-          "notes": "No role label on the sheet; row 3 (row colour: blue)."
+          "notes": "No role label on the sheet; row 3 (row colour: blue).",
+          "suggest": {
+            "weapon": {
+              "q": "SPIRITSPEAR",
+              "w": "DEFLECTINGSTANCE",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ARMORCHAIN",
+              "p": "PASSIVE_ARMOR_CCDURATION",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "FILA 4",
@@ -3181,7 +4223,22 @@
             "T4 Fort Sterling Cape",
             "T4 Fiend Robe"
           ],
-          "notes": "No role label on the sheet; row 4 (row colour: red)."
+          "notes": "No role label on the sheet; row 4 (row colour: red).",
+          "suggest": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "SKILLSHOT_TELEPORT",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
         },
         {
           "role": "FILA 5",
@@ -3201,7 +4258,22 @@
             "T4 Fort Sterling Cape",
             "T4 Fiend Robe"
           ],
-          "notes": "No role label on the sheet; row 5 (row colour: red)."
+          "notes": "No role label on the sheet; row 5 (row colour: red).",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXESMASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FILA 6",
@@ -3221,7 +4293,22 @@
             "T4 Fort Sterling Cape",
             "T4 Fiend Robe"
           ],
-          "notes": "No role label on the sheet; row 6 (row colour: red)."
+          "notes": "No role label on the sheet; row 6 (row colour: red).",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXESMASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FILA 7",
@@ -3241,7 +4328,22 @@
             "T4 Fort Sterling Cape",
             "T4 Fiend Robe"
           ],
-          "notes": "No role label on the sheet; row 7 (row colour: red)."
+          "notes": "No role label on the sheet; row 7 (row colour: red).",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXESMASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FILA 8",
@@ -3261,7 +4363,26 @@
             "T4 Fort Sterling Cape",
             "T4 Fiend Robe"
           ],
-          "notes": "No role label on the sheet; row 8 (row colour: red)."
+          "notes": "No role label on the sheet; row 8 (row colour: red).",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXESMASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FILA 9",
@@ -3281,7 +4402,26 @@
             "T4 Fort Sterling Cape",
             "T4 Fiend Robe"
           ],
-          "notes": "No role label on the sheet; row 9 (row colour: red)."
+          "notes": "No role label on the sheet; row 9 (row colour: red).",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXESMASH",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FILA 10",
@@ -3299,7 +4439,26 @@
             "T8 Eye of Secrets",
             "T5 Calming Potion"
           ],
-          "notes": "No role label on the sheet; row 10 (row colour: white)."
+          "notes": "No role label on the sheet; row 10 (row colour: white).",
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "LIFESAVIOR",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         }
       ]
     },
@@ -4027,7 +5186,27 @@
           "cape": "Avalonian Cape",
           "food": "Avalonian Beef Sandwich",
           "potion": "Poison Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "MAXHEALTHBUFF",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "HEALER GRUPALES",
@@ -4040,7 +5219,26 @@
           "cape": "Caerleon Cape",
           "food": "Pork Omelette",
           "potion": "Major Energy Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SACRIFICE_HEAL",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MAGICCIRCLE",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "SC GRUPALES",
@@ -4057,7 +5255,26 @@
           "swaps": [
             "Druid Cowl"
           ],
-          "notes": "If there is no Badon, the SC wears the Druid Cowl for mana."
+          "notes": "If there is no Badon, the SC wears the Druid Cowl for mana.",
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "ARMOR_CD_RESET",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_CD_REDUCTION"
+            },
+            "shoes": {
+              "a": "DEMONWALK",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "PRISMA GRUPALES",
@@ -4070,7 +5287,26 @@
           "cape": "Caerleon Cape",
           "food": "Beef Stew",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "ICESHARD",
+              "w": "FROST_LANCE",
+              "p": "PASSIVE_CASTINGSPEED_CHANCE_FROSTSTAFF"
+            },
+            "head": {
+              "a": "PERPETUALENERGY",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "FLAMI GRUPAL",
@@ -4087,7 +5323,26 @@
           "swaps": [
             "Lightcaller"
           ],
-          "notes": "Can swap the weapon for the Lightcaller (Invocador de Luz)."
+          "notes": "Can swap the weapon for the Lightcaller (Invocador de Luz).",
+          "suggest": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT_AOE",
+              "w": "FIREARTILLERY",
+              "p": "PASSIVE_BURN"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "SPELLRUSH",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         },
         {
           "role": "BADON GRUPALES",
@@ -4100,7 +5355,26 @@
           "cape": "Morgana Cape",
           "food": "Pork Omelette",
           "potion": "Calming Potion",
-          "mount": null
+          "mount": null,
+          "suggest": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "GROUNDARROW",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ROYAL_BANNER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "GLASS_MOVESPEED",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
         }
       ]
     },
@@ -6212,6 +7486,14 @@
             "shoes": {
               "a": "DMG_BLINK"
             }
+          },
+          "suggest": {
+            "chest": {
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "p": "PASSIVE_BALANCE"
+            }
           }
         },
         {
@@ -6247,6 +7529,11 @@
             "shoes": {
               "a": "CHARGE_IN",
               "p": "PASSIVE_MR_AR"
+            }
+          },
+          "suggest": {
+            "chest": {
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             }
           }
         },
@@ -6316,6 +7603,11 @@
               "a": "CLEANSE_DASH",
               "p": "PASSIVE_CD_REDUCTION"
             }
+          },
+          "suggest": {
+            "chest": {
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            }
           }
         },
         {
@@ -6378,7 +7670,19 @@
             "Stalker Hood",
             "Bridgewatch Cape"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_THREATGENERATION"
+            }
+          }
         },
         {
           "role": "TANK 2",
@@ -6393,7 +7697,27 @@
           "potion": "Hellfire Potion",
           "mount": null,
           "swaps": [],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "DEFENSIVESLAM",
+              "w": "PBAOE_PULL",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "CHARGE_IN",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
         },
         {
           "role": "MDPS 1",
@@ -6412,7 +7736,18 @@
             "Sandals of Purity",
             "Caerleon Cape"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "BLINDSPOT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "MDPS 2",
@@ -6431,7 +7766,27 @@
             "Helmet of Valor",
             "Stalker Shoes"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "RENDINGSPIN",
+              "w": "INNERBLEEDING",
+              "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "AFTER_IMAGE",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "MDPS 3",
@@ -6448,7 +7803,22 @@
           "swaps": [
             "Helmet of Valor"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "AFTER_IMAGE",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "RDPS 1",
@@ -6466,7 +7836,26 @@
             "Helmet of Valor",
             "Mercenary Hood"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_DAMAGE_AOE",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "HYPER_FOCUS",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "SPEEDCASTER",
+              "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "RDPS 2",
@@ -6484,7 +7873,26 @@
             "Druid Robe",
             "Mercenary Shoes"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "CLEANSEHEAL",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SACRIFICE_HEAL",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "IMMUNEAREA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "RDPS 3",
@@ -6505,7 +7913,26 @@
             "Dragonslayer Shoes",
             "Mercenary Shoes"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_CURSE"
+            },
+            "head": {
+              "a": "PURIFYING_SMOKE",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "IMMUNEAREA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "RDPS 4",
@@ -6524,7 +7951,26 @@
             "Mercenary Hood",
             "Scholar Robe"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "SHAPE_Q_CONE_MELEE",
+              "w": "SHAPE_W_AREA_PULL",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "PURIFYING_SMOKE",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "HASTE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "RDPS 5",
@@ -6541,7 +7987,26 @@
           "swaps": [
             "Mercenary Shoes"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "MULTISHOT2",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_SLOWPOISON"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "IMMUNEAREA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "RDPS 6",
@@ -6559,7 +8024,26 @@
             "Mercenary Shoes",
             "Thetford Cape"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_SILENCECHANCE"
+            },
+            "head": {
+              "a": "ENERGYFIELD",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "IMMUNEAREA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "HEALER 1",
@@ -6576,7 +8060,26 @@
           "swaps": [
             "Fort Sterling Cape"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "REJUVENATION",
+              "w": "CLEANSEHEAL",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SACRIFICE_HEAL",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "IMMUNEAREA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "CLEANSE_DASH",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         },
         {
           "role": "HEALER 2",
@@ -6599,7 +8102,26 @@
             "Fort Sterling Cape",
             "Cleansing Potion"
           ],
-          "notes": "Alternatives shown side by side on the tier list are in swaps."
+          "notes": "Alternatives shown side by side on the tier list are in swaps.",
+          "suggest": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "IMMUNEAREA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
         }
       ]
     }

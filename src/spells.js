@@ -70,9 +70,17 @@
       "Corte veloz",
       "Swift Cut"
     ],
+    "AUTOFIRE2": [
+      "Disparo automático",
+      "Auto Fire"
+    ],
     "AVALON_BEAM": [
       "Rayo avaloniano",
       "Avalonian Beam"
+    ],
+    "AXESMASH": [
+      "Corte mortal",
+      "Deadly Chop"
     ],
     "AXETHROW": [
       "Bandido de sangre",
@@ -105,6 +113,10 @@
     "BLADE_AREA": [
       "Corriente desalmada",
       "Soulless Stream"
+    ],
+    "BLADE_AURA": [
+      "Cuchillas enfurecidas",
+      "Raging Blades"
     ],
     "BLAZING_GEYSER": [
       "Géiser ardiente",
@@ -214,6 +226,10 @@
       "Hoja fatal",
       "Fatal Blade"
     ],
+    "CONCUSSIVEBLOW_MULTI_1": [
+      "Combo contundente",
+      "Concussive Combo"
+    ],
     "CONEPUNCH2": [
       "Carrera Imparable",
       "Unstoppable Rush"
@@ -310,6 +326,10 @@
       "Maldición letal",
       "Death Curse"
     ],
+    "DEATHMARK": [
+      "Marca de sacrificio",
+      "Mark of Sacrifice"
+    ],
     "DEEPCUTS": [
       "Corte prohibido",
       "Forbidden Stab"
@@ -401,6 +421,10 @@
     "EXPLODING_SHOT": [
       "Disparo explosivo",
       "Exploding Shot"
+    ],
+    "FIREARTILLERY": [
+      "Artillería de fuego",
+      "Fire Artillery"
     ],
     "FIRECONE": [
       "Onda ígnea",
@@ -505,6 +529,10 @@
     "GLASS_MOVESPEED": [
       "Ráfaga indefensa",
       "Defenseless Rush"
+    ],
+    "GROUNDARROW": [
+      "Rayo de luz",
+      "Ray of Light"
     ],
     "GROUNDBREAKER2": [
       "Rompetierra",
@@ -634,9 +662,17 @@
       "Inmortal",
       "Immortal"
     ],
+    "IMMUNEAREA": [
+      "Alas de Fuego",
+      "Wings of Fire"
+    ],
     "IMPULSE_PUNCH": [
       "Colapso gravitacional",
       "Gravitational Collapse"
+    ],
+    "INNERBLEEDING": [
+      "Sangrado interno",
+      "Internal Bleeding"
     ],
     "INTERRUPT2": [
       "Interrumpir",
@@ -661,6 +697,10 @@
     "LANCE_CHARGE": [
       "Ruptura",
       "Breakthrough"
+    ],
+    "LAUNCHER": [
+      "Golpe creciente",
+      "Rising Blow"
     ],
     "LEGBREAKER": [
       "Lisiar",
@@ -794,6 +834,10 @@
       "Flechas penetrantes",
       "Piercing Arrows"
     ],
+    "PASSIVE_ATTACKBUFF_ARCANESTAFF": [
+      "Poder persistente",
+      "Lingering Power"
+    ],
     "PASSIVE_BALANCE": [
       "Mente equilibrada",
       "Balanced Mind"
@@ -829,6 +873,10 @@
     "PASSIVE_CD_REDUCTION": [
       "Decisiones rápidas",
       "Quick Thinker"
+    ],
+    "PASSIVE_CD_RESET_Q": [
+      "Bien preparado",
+      "Well-Prepared"
     ],
     "PASSIVE_CURSE": [
       "Perdición",
@@ -926,6 +974,10 @@
       "Eficiencia",
       "Efficiency"
     ],
+    "PASSIVE_SHAPESHIFT_ATTACK_BUFF": [
+      "Bestia alterada",
+      "Altered Beast"
+    ],
     "PASSIVE_SHAPESHIFT_GATHER_CHARGES": [
       "Poder innato",
       "Innate Power"
@@ -941,6 +993,10 @@
     "PASSIVE_SHOES_YIELD_ORE_T8": [
       "Habilidades de minería",
       "Mining Skills"
+    ],
+    "PASSIVE_SILENCECHANCE": [
+      "Chitón",
+      "Hush"
     ],
     "PASSIVE_SLOWPOISON": [
       "Veneno lento",
@@ -966,9 +1022,17 @@
       "Golpe aturdidor",
       "Stunning Strike"
     ],
+    "PBAOE_PULL": [
+      "Compresor de aire",
+      "Air Compressor"
+    ],
     "PERPETUALENERGY": [
       "Energía perpetua",
       "Perpetual Energy"
+    ],
+    "POISONARROW": [
+      "Flecha envenenada",
+      "Poisoned Arrow"
     ],
     "PRIMALSLAM": [
       "Fuerza de la naturaleza",
@@ -989,6 +1053,10 @@
     "PURGINGSHIELD2": [
       "Escudo purgador",
       "Purging Shield"
+    ],
+    "PURIFYING_SMOKE": [
+      "Humo purificante",
+      "Purifying Smoke"
     ],
     "PYROBLAST_SKILLSHOT": [
       "Pirorráfaga",
@@ -1041,6 +1109,10 @@
     "RENDINGCOMBO": [
       "Furia desgarradora",
       "Rending Rage"
+    ],
+    "RENDINGSPIN": [
+      "Vuelta desgarradora",
+      "Rending Spin"
     ],
     "RENDINGSWING": [
       "Desgarrar",
@@ -1150,6 +1222,10 @@
       "Onda de Choque",
       "Shockwave"
     ],
+    "SHOULDERTACKLE": [
+      "Codazo aplastante",
+      "Elbow Smash"
+    ],
     "SHOVEL": [
       "Arrojar",
       "Fling"
@@ -1185,6 +1261,10 @@
     "SMELLOFBLOOD": [
       "Agonía mortal",
       "Mortal Agony"
+    ],
+    "SMOKEBOMB": [
+      "Bomba de humo",
+      "Smokebomb"
     ],
     "SNIPESHOT_CROSSBOW": [
       "Tiro al blanco",
