@@ -416,8 +416,9 @@
 
   function buildDetail(r) {
     const head = el('h2', 'buildname', r.role);
-    head.appendChild(el('span', 'badge', label(CATEGORY, r.category)));
-    head.appendChild(el('span', 'badge', label(TREE, r.tree)));
+    // Coloured like the roster group (role) and like the weapon tree's element.
+    head.appendChild(el('span', 'badge role-' + r.category, label(CATEGORY, r.category)));
+    head.appendChild(el('span', 'badge tree-' + String(r.tree || '').toLowerCase().replace(/[^a-z]+/g, '-'), label(TREE, r.tree)));
     const out = [
       head,
       el('p', 'pad muted', weaponNames(r)),

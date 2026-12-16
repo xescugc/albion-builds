@@ -217,3 +217,32 @@ button { cursor: pointer; }
 .export > p { margin: .6rem 0 0; font-size: .85rem; max-width: 60rem; }
 .export .manual[hidden] { display: none; }
 .contact a, .sugnote a { color: var(--accent); }
+
+/* Build header badges: role in its roster colour, tree in its element's colour. */
+.badge.role-caller { color: var(--caller); border-color: var(--caller); }
+.badge.role-tank { color: var(--tank); border-color: var(--tank); }
+.badge.role-support { color: var(--support); border-color: var(--support); }
+.badge.role-debuff { color: var(--debuff); border-color: var(--debuff); }
+.badge.role-dps { color: var(--dps); border-color: var(--dps); }
+.badge.role-healer { color: var(--healer); border-color: var(--healer); }
+.badge.role-mount { color: var(--mount); border-color: var(--mount); }
+.badge.role-scout { color: var(--scout); border-color: var(--scout); }
+.badge.role-looter { color: var(--looter); border-color: var(--looter); }
+.badge.tree-arcane { color: #b48cff; border-color: #b48cff; }
+.badge.tree-cursed { color: #d06ad8; border-color: #d06ad8; }
+.badge.tree-fire { color: #ff8a4c; border-color: #ff8a4c; }
+.badge.tree-frost { color: #7cc8ff; border-color: #7cc8ff; }
+.badge.tree-holy { color: #f2d36b; border-color: #f2d36b; }
+.badge.tree-nature { color: #7fd17f; border-color: #7fd17f; }
+.badge.tree-shapeshifter { color: #c79a6a; border-color: #c79a6a; }
+.badge.tree-axe { color: #e07a6a; border-color: #e07a6a; }
+.badge.tree-bow { color: #a8d46a; border-color: #a8d46a; }
+.badge.tree-crossbow { color: #8fb0a0; border-color: #8fb0a0; }
+.badge.tree-dagger { color: #e06a9a; border-color: #e06a9a; }
+.badge.tree-hammer { color: #d9b38c; border-color: #d9b38c; }
+.badge.tree-mace { color: #c0c8d8; border-color: #c0c8d8; }
+.badge.tree-quarterstaff { color: #d8c08c; border-color: #d8c08c; }
+.badge.tree-spear { color: #9ac0e8; border-color: #9ac0e8; }
+.badge.tree-sword { color: #d0d6e0; border-color: #d0d6e0; }
+.badge.tree-war-gloves { color: #e8a86a; border-color: #e8a86a; }
+.badge.tree-mount { color: #b0a0d0; border-color: #b0a0d0; }
