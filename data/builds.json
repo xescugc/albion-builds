@@ -4230,6 +4230,10 @@
               "w": "SKILLSHOT_TELEPORT",
               "p": "PASSIVE_BLEEDCHANCE"
             },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
             "chest": {
               "a": "AMBUSH",
               "p": "PASSIVE_ARMOR_BALANCE"
@@ -4264,6 +4268,10 @@
               "q": "RENDINGCOMBO",
               "w": "AXESMASH",
               "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
             },
             "chest": {
               "a": "AMBUSH",
@@ -4300,6 +4308,10 @@
               "w": "AXESMASH",
               "p": "PASSIVE_BLEEDCHANCE"
             },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
             "chest": {
               "a": "AMBUSH",
               "p": "PASSIVE_ARMOR_BALANCE"
@@ -4334,6 +4346,10 @@
               "q": "RENDINGCOMBO",
               "w": "AXESMASH",
               "p": "PASSIVE_BLEEDCHANCE"
+            },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
             },
             "chest": {
               "a": "AMBUSH",
@@ -7677,6 +7693,10 @@
               "w": "CHARGE_ROOT",
               "p": "PASSIVE_ENERGYCHANCE_MACE"
             },
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
             "chest": {
               "a": "FORCESHIELD",
               "p": "PASSIVE_ARMOR_MR_AR",
@@ -7738,6 +7758,10 @@
           ],
           "notes": "Alternatives shown side by side on the tier list are in swaps.",
           "suggest": {
+            "head": {
+              "a": "AVALON_BEAM",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
             "chest": {
               "a": "MANADRAIN",
               "p": "PASSIVE_ARMOR_MR_AR",
@@ -7805,6 +7829,11 @@
           ],
           "notes": "Alternatives shown side by side on the tier list are in swaps.",
           "suggest": {
+            "weapon": {
+              "q": "SPEAR_LUNGE",
+              "w": "GROUNDSPEAR",
+              "p": "PASSIVE_AASPEEDCHANCE_SPEAR"
+            },
             "head": {
               "a": "SMELLOFBLOOD",
               "p": "PASSIVE_BALANCE"
