@@ -7,16 +7,9 @@
     cape: 'Capa', food: 'Comida', potion: 'Poción', mount: 'Montura',
   };
   // Also the order activities appear on the home screen.
-  const CONTENT = {
-    zvz: 'ZvZ', ava: 'Ava', 'ava-roads': 'Caminos de Avalon', gank: 'Gank', hce: 'HCE (Expediciones)',
-    'group-dungeon': 'Mazmorras grupales', tracking: 'Rastreos', 'world-boss': 'World Boss',
-    drag: 'Drag', arena: 'Arenas',
-  };
+  const CONTENT = Builds.CONTENT_ES;
   const TREE = Builds.TREE_ES;
-  const CATEGORY = {
-    caller: 'Caller', tank: 'Tanque', support: 'Soporte', debuff: 'Debuff', dps: 'DPS',
-    healer: 'Healer', mount: 'Montura', scout: 'Scout', looter: 'Looter',
-  };
+  const CATEGORY = Builds.CATEGORY_ES;
   const STYLE = { kite: 'Kite', 'front-to-back': 'Front to back', oneshot: 'Oneshot' };
   const SPELL_SLOTS = { weapon: 'Arma', head: 'Casco', chest: 'Pecho', shoes: 'Botas' };
 
@@ -33,6 +26,19 @@
 
   const label = (map, v) => map[v] || v;
   const go = (route) => Router.format(route);
+  // The site root; the app always starts there (the preview pages in s/ send visitors back to it).
+  const ROOT = new URL('.', location.href).href;
+
+  // Keep the address bar on the screen's preview page (s/<name>.html, see share.js) so a copied
+  // link shows that screen's preview in Discord. Same document: only the URL changes, and "#/…"
+  // links keep working as in-page hash changes. Data files are fetched before the first change.
+  let previews = new Set(); // preview page names that exist (one per real screen)
+  function syncAddress(route) {
+    let name = Share.name(route);
+    if (!previews.has(name)) name = null; // unknown comp/build: the plain link, not a missing page
+    const url = ROOT + (name ? Share.DIR + name + '.html' : '') + location.hash;
+    if (url !== location.href) history.replaceState(history.state, '', url);
+  }
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -104,10 +110,7 @@
   // ---- screens ---------------------------------------------------------
 
   // Game items that stand for an activity; activities without one get a monogram.
-  const ACTIVITY_ICON = {
-    zvz: 'T8_MOUNT_MAMMOTH_BATTLE', ava: 'QUESTITEM_TOKEN_AVALON', 'ava-roads': 'QUESTITEM_TOKEN_AVALON',
-    'group-dungeon': 'T4_RANDOM_DUNGEON_TOKEN_1', tracking: 'T8_2H_TOOL_TRACKING', arena: 'QUESTITEM_TOKEN_ARENA_UNRANKED',
-  };
+  const ACTIVITY_ICON = Builds.ACTIVITY_ICON;
 
   function img(url, title) {
     const i = el('img');
@@ -599,7 +602,8 @@
 
   function renderSearchResults() {
     const s = searchState();
-    history.replaceState(null, '', Router.format(s));
+    history.replaceState(null, '', ROOT + Router.format(s));
+    shownHash = location.hash; // typing changed the address, not the screen
     const found = Builds.search(rows, s.q, s.filters);
     $('#status').textContent = found.length + ' de ' + rows.length + ' builds';
     $('#results').replaceChildren(...found.map((r) => buildRow(r, true)));
@@ -617,6 +621,7 @@
     const before = shownHash === null ? null : Router.parse(shownHash);
     shownHash = location.hash;
     const route = Router.parse(location.hash);
+    syncAddress(route);
     const sameComp = before && route.compId && before.compId === route.compId &&
       ['comp', 'build'].includes(before.view) && ['comp', 'build'].includes(route.view);
     const isSearch = route.view === 'search';
@@ -663,6 +668,7 @@
       return;
     }
     data.comps.forEach((c) => { comps[c.id] = c; });
+    previews = new Set(Share.pages(data).map((p) => p.name));
     const compNames = {};
     data.comps.forEach((c) => { compNames[c.id] = c.name; });
     const f = Builds.facets(rows);
@@ -684,7 +690,11 @@
       .then((p) => { if (p && p.items) { prices = p; render(); } })
       .catch(() => { /* no prices */ });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('hashchange', render);
+    // Back/Forward between preview addresses (s/a.html#… → s/b.html#…) fires popstate but not
+    // hashchange, and a click on a "#/…" link fires both: render once per actual change.
+    const onNav = () => { if (location.hash !== shownHash) render(); };
+    window.addEventListener('hashchange', onNav);
+    window.addEventListener('popstate', onNav);
     render();
   }
 

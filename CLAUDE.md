@@ -16,6 +16,7 @@ Spanish-speaking guild (Europe server). Player: xescugc.
 
 - **Public site.** GitHub Pages is public. Build sheets go in `data/builds.json`. Discord
   exports (member names) are NEVER committed — Plan 2 loads them in-browser only.
+- After editing `data/builds.json` run `node tools/gen-share.js` (Discord link-preview pages in `s/`); `npm test` fails until you do.
 - Logic lives in UMD modules under `src/` and is tested with `npm test` (`node --test`).
   `src/app.js` is DOM only and sets text with `textContent`.
 - Build data comes from images of the guild's build sheets the user sends. Items identified

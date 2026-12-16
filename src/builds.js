@@ -216,7 +216,29 @@
       .map(function (x) { return x[0]; });
   }
 
+  // Spanish labels, shared by the page and the link previews. CONTENT_ES order = activity order on the home screen.
+  const CONTENT_ES = {
+    zvz: 'ZvZ', ava: 'Ava', 'ava-roads': 'Caminos de Avalon', gank: 'Gank', hce: 'HCE (Expediciones)',
+    'group-dungeon': 'Mazmorras grupales', tracking: 'Rastreos', 'world-boss': 'World Boss',
+    drag: 'Drag', arena: 'Arenas',
+  };
+  const CATEGORY_ES = {
+    caller: 'Caller', tank: 'Tanque', support: 'Soporte', debuff: 'Debuff', dps: 'DPS',
+    healer: 'Healer', mount: 'Montura', scout: 'Scout', looter: 'Looter',
+  };
+  // Same colours as style.css --caller, --tank…
+  const CATEGORY_COLOR = {
+    caller: '#22c7d6', tank: '#3b82f6', support: '#eab308', debuff: '#f97316', dps: '#ef4444',
+    healer: '#22c55e', mount: '#d946ef', scout: '#94a3b8', looter: '#a16207',
+  };
+  // Game icons standing for an activity (only where the game has a fitting one).
+  const ACTIVITY_ICON = {
+    zvz: 'T8_MOUNT_MAMMOTH_BATTLE', ava: 'QUESTITEM_TOKEN_AVALON', 'ava-roads': 'QUESTITEM_TOKEN_AVALON',
+    'group-dungeon': 'T4_RANDOM_DUNGEON_TOKEN_1', tracking: 'T8_2H_TOOL_TRACKING', arena: 'QUESTITEM_TOKEN_ARENA_UNRANKED',
+  };
+
   return {
+    CONTENT_ES: CONTENT_ES, CATEGORY_ES: CATEGORY_ES, CATEGORY_COLOR: CATEGORY_COLOR, ACTIVITY_ICON: ACTIVITY_ICON,
     compWeapons: compWeapons,
     byTree: byTree,
     byActivity: byActivity,
