@@ -55,7 +55,7 @@ test('extras and cities', () => {
   assert.ok(!Prices.CITIES.includes('Black Market'));
 });
 
-test('history averages the most recent week of sales within the window, weighted by count', () => {
+test('history averages the most recent week of sales within the window, weighted by count, with its age in days', () => {
   const now = new Date('2026-12-16T12:00:00Z');
   const rows = [
     { item_id: 'X', location: 'Martlock', quality: 1, data: [
@@ -68,5 +68,7 @@ test('history averages the most recent week of sales within the window, weighted
     { item_id: 'X', location: 'Black Market', quality: 1, data: [{ item_count: 2, avg_price: 5, timestamp: '2026-12-15T00:00:00' }] },
     { item_id: 'Y', location: 'Martlock', quality: 1, data: [{ item_count: 2, avg_price: 70, timestamp: '2026-10-01T00:00:00' }] },
   ];
-  assert.deepEqual(Prices.history(rows, now, 30, 7), { X: { Martlock: [300, 0, 0, 0, 0], Lymhurst: [0, 0, 0, 50, 0] } });
+  // [price q1..q5, days since that quality's latest sale q1..q5]
+  assert.deepEqual(Prices.history(rows, now, 30, 7),
+    { X: { Martlock: [300, 0, 0, 0, 0, 4, 0, 0, 0, 0], Lymhurst: [0, 0, 0, 50, 0, 0, 0, 0, 26, 0] } });
 });

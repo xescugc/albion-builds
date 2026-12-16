@@ -70,8 +70,9 @@
     return out;
   }
 
-  // History rows -> {id: {city: [q1..q5]}}: average sale price (weighted by items sold) over the
-  // `week` days up to the latest sale within the last `windowDays` days (0 = no sales).
+  // History rows -> {id: {city: [price q1..q5, age q1..q5]}}: average sale price (weighted by items
+  // sold) over the `week` days up to the latest sale within the last `windowDays` days (0 = no sales),
+  // and how many days ago that latest sale was.
   function history(rows, now, windowDays, week) {
     const oldest = now.getTime() - windowDays * 864e5;
     const out = {};
@@ -85,7 +86,9 @@
       const n = recent.reduce((a, p) => a + p.n, 0);
       const avg = Math.round(recent.reduce((a, p) => a + p.n * p.v, 0) / n);
       const item = out[r.item_id] || (out[r.item_id] = {});
-      (item[r.location] || (item[r.location] = [0, 0, 0, 0, 0]))[r.quality - 1] = avg;
+      const city = item[r.location] || (item[r.location] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+      city[r.quality - 1] = avg;
+      city[r.quality + 4] = Math.floor((now.getTime() - last) / 864e5);
     });
     return out;
   }
