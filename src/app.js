@@ -623,15 +623,31 @@
   // shows this screen in Discord whatever the person's address bar shows.
   function shareButton(route) {
     const what = { build: ' de la build', comp: ' de la compo' }[route.view] || '';
-    const btn = el('button', 'sharelink', 'Copiar enlace' + what);
+    const btn = el('button', 'sharelink');
     btn.type = 'button';
+    // Share icon (three joined dots), built as SVG nodes.
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    [['line', { x1: 8.6, y1: 10.7, x2: 15.4, y2: 6.3 }], ['line', { x1: 8.6, y1: 13.3, x2: 15.4, y2: 17.7 }],
+      ['circle', { cx: 18, cy: 5, r: 3 }], ['circle', { cx: 6, cy: 12, r: 3 }], ['circle', { cx: 18, cy: 19, r: 3 }]]
+      .forEach(([tag, attrs]) => {
+        const n = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+        svg.appendChild(n);
+      });
+    const txt = el('span', null, 'Copiar enlace' + what);
+    btn.appendChild(svg);
+    btn.appendChild(txt);
     btn.title = 'Pégalo en Discord: se verá con su imagen';
     btn.addEventListener('click', async () => {
       const url = location.href;
       try {
         await navigator.clipboard.writeText(url);
-        btn.textContent = 'Enlace copiado';
-        setTimeout(() => { btn.textContent = 'Copiar enlace' + what; }, 2000);
+        txt.textContent = '¡Enlace copiado! Pégalo en Discord';
+        btn.classList.add('done');
+        setTimeout(() => { txt.textContent = 'Copiar enlace' + what; btn.classList.remove('done'); }, 2500);
       } catch (e) {
         window.prompt('Copia el enlace:', url);
       }
