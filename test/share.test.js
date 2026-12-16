@@ -65,20 +65,32 @@ test('the committed preview pages match data/builds.json (run: node tools/gen-sh
   want.forEach(([f, h]) => assert.equal(fs.readFileSync(path.join(dir, f), 'utf8'), h, f));
 });
 
-test('a build card shows the role, its gear in fixed slots and the comp', () => {
-  const p = Share.pages(data).find((x) => x.name === 'b-gank-dps-0');
-  const c = p.card;
+test('a build card is the build page: gear in the game layout, then one line of abilities per item', () => {
+  const pages = Share.pages(data);
+  const c = pages.find((x) => x.name === 'b-gank-dps-0').card;
   assert.equal(c.w, 800);
-  assert.equal(c.h, 420);
   const texts = c.items.filter((i) => i.text).map((i) => i.text);
   assert.ok(texts.includes('CAMINALLAMAS'));
   assert.ok(texts.includes('DPS · Fuego · Gank'));
   assert.ok(texts.includes('BUILDS GANK - DPS'));
-  const imgs = c.items.filter((i) => i.src);
-  assert.equal(imgs.length, 3); // weapon, head, chest; the other slots are empty boxes
-  assert.equal(imgs[0].src, 'https://render.albiononline.com/v1/item/T8_MAIN_FIRESTAFF_CRYSTAL.png?size=128');
-  assert.equal(c.items.filter((i) => i.box).length, 9);
+  assert.equal(c.items.filter((i) => i.box).length, 7 + 3); // game grid (bag head cape / weapon chest offhand / shoes) + weapon, head, chest lines
+  const at = (src) => c.items.find((i) => i.src && i.src.includes(src));
+  const weapon = at('FIRESTAFF_CRYSTAL'), head = at('HEAD_CLOTH_HELL'), chest = at('ARMOR_LEATHER_SET3');
+  assert.ok(head.y < chest.y && head.x === chest.x, 'head above chest');
+  assert.ok(weapon.y === chest.y && weapon.x < chest.x, 'weapon left of chest');
+  const text = c.items.find((i) => i.text === 'CAMINALLAMAS');
+  assert.ok(text.y < head.y, 'title above the gear');
+  // Abilities: the weapon's E is known (fixed by the game), the rest unknown "?" in this sample.
+  const spells = c.items.filter((i) => i.src && i.src.includes('/spell/'));
+  assert.equal(spells.length, 1);
+  assert.ok(spells[0].x > chest.x + 2 * chest.s, 'abilities right of the gear');
+  assert.ok(c.items.filter((i) => i.text === '?').length >= 3);
+  assert.ok(['Q', 'W', 'E', 'D', 'R'].every((k) => c.items.some((i) => i.text === k)));
   c.items.forEach((i) => assert.ok(i.x >= 0 && i.y >= 0 && i.x + (i.s || i.w || 0) <= c.w && i.y + (i.s || 0) <= c.h, JSON.stringify(i)));
+  // A two-handed weapon shows greyed out in the off-hand slot, as on the build page.
+  const paws = pages.find((x) => x.name === 'b-gank-dps-1').card.items.filter((i) => i.src && i.src.includes('DUALAXE_KEEPER'));
+  assert.equal(paws.length, 3); // weapon slot, greyed off-hand, ability line
+  assert.ok(paws[1].dim && paws[1].x > paws[0].x && paws[1].y === paws[0].y);
 });
 
 test('a comp card groups the weapons by role and grows with the comp', () => {
@@ -130,4 +142,13 @@ test('home card has one icon per activity, and index.html carries it (run: node 
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(index.includes('<meta property="og:image" content="' + SITE + 's/img/home.jpg?v=' + Share.cardHash(Share.homeCard(real)) + '">'));
   assert.ok(index.includes('<meta name="twitter:card" content="summary_large_image">'));
+});
+
+test('suggested abilities are drawn with the SUG mark', () => {
+  const d = JSON.parse(JSON.stringify(data));
+  d.comps[0].builds[1].suggest = { weapon: { q: 'SPEAR_LUNGE' } };
+  const c = Share.pages(d).find((x) => x.name === 'b-gank-dps-1').card;
+  assert.ok(c.items.some((i) => i.src && i.src.includes('SPEAR_LUNGE')));
+  assert.ok(c.items.some((i) => i.ring && i.dashed));
+  assert.ok(c.items.some((i) => i.text === 'SUG'));
 });

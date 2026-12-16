@@ -1,7 +1,8 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./builds'), require('./items'), require('./router'));
-  else root.Share = factory(root.Builds, root.Items, root.Router);
-})(typeof self !== 'undefined' ? self : this, function (Builds, Items, Router) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./builds'), require('./items'), require('./router'), require('./spells'), require('./weapons'));
+  } else root.Share = factory(root.Builds, root.Items, root.Router, root.Spells, root.Weapons);
+})(typeof self !== 'undefined' ? self : this, function (Builds, Items, Router, Spells, Weapons) {
   'use strict';
 
   // Link previews (Discord, WhatsApp…). Crawlers never see the "#/…" part of a link and run no
@@ -85,23 +86,72 @@
   const EXTRA = ['food', 'potion', 'mount'];
   const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
+  // The build page's view: the gear in the game's equipment layout, consumables under it, and
+  // one line of abilities per item on the right (confirmed, suggested "SUG" or unknown "?").
+  const AREAS = { bag: [0, 0], head: [1, 0], cape: [2, 0], weapon: [0, 1], chest: [1, 1], offhand: [2, 1], shoes: [1, 2] };
+  const CONSUMABLES = ['potion', 'food', 'mount'];
+  const ABILITY_ITEMS = ['weapon', 'head', 'chest', 'shoes'];
+  const ACTIVE_KEY = { head: 'D', chest: 'R', shoes: 'F' };
+  const KEY = { q: 'Q', w: 'W', e: 'E' };
+  const RANK = ['q', 'w', 'e', 'a', 'p', 'p2'];
+  const SUG = '#eab308';
+
+  // Per item: its ability slots in game order with what we know (alternatives "_or" left out).
+  function abilityLines(r) {
+    const ab = Object.assign({}, r.abilities || {});
+    const e = r.weapon && Spells.weaponE(Items.id(r.weapon));
+    if (e) ab.weapon = Object.assign({}, ab.weapon || {}, { e: e });
+    return ABILITY_ITEMS.filter((k) => r[k] && Spells.slots(k, Items.id(r[k])).length).map((k) => {
+      const have = ab[k] || {}, sug = (r.suggest || {})[k] || {};
+      const keys = Spells.slots(k, Items.id(r[k])).slice().sort((x, y) => RANK.indexOf(x) - RANK.indexOf(y));
+      return { item: r[k], cells: keys.map((key) => ({
+        id: have[key] || sug[key] || null, sug: !have[key] && !!sug[key],
+        letter: key === 'a' ? ACTIVE_KEY[k] : KEY[key] || null,
+      })) };
+    });
+  }
+
   function buildCard(r, c) {
     const color = Builds.CATEGORY_COLOR[r.category] || ACCENT;
     const items = [
       { bar: true, x: 0, y: 0, w: W, h: 8, color: color },
-      { text: cut(r.role, 30), x: M, y: 28, size: 40, bold: true, color: TEXT, w: W - 2 * M },
+      { text: cut(r.role, 30), x: M, y: 24, size: 38, bold: true, color: TEXT, w: W - 2 * M },
       { text: [label(Builds.CATEGORY_ES, r.category), label(Builds.TREE_ES, r.tree), label(Builds.CONTENT_ES, c.content)].join(' · '),
-        x: M, y: 82, size: 22, color: color, w: W - 2 * M },
+        x: M, y: 74, size: 20, color: color, w: W - 2 * M },
+      { text: cut(c.name, 60), x: M, y: 104, size: 16, color: MUTED, w: W - 2 * M },
     ];
-    const slot = (name, x, y, s) => {
-      items.push({ box: true, x: x, y: y, s: s });
-      const src = name && Items.icon(name, 128);
-      if (src) items.push({ src: src, x: x, y: y, s: s });
-    };
-    GEAR.forEach((k, i) => slot(r[k], M + i * 124, 132, 112));
-    EXTRA.forEach((k, i) => slot(r[k], M + i * 112, 262, 100));
-    items.push({ text: cut(c.name, 40), x: M + 3 * 112 + 16, y: 300, size: 20, color: MUTED, w: W - 2 * M - 3 * 112 - 16 });
-    return { w: W, h: 420, items: items };
+    const GY = 146, CS = 88, STEP = 96;
+    const twoHanded = r.weapon && !r.offhand && (Weapons.find(r.weapon) || {}).hands === 2;
+    Object.keys(AREAS).forEach((k) => {
+      const x = M + AREAS[k][0] * STEP, y = GY + AREAS[k][1] * STEP;
+      items.push({ box: true, x: x, y: y, s: CS });
+      const src = r[k] && Items.icon(r[k], 128);
+      if (src) items.push({ src: src, x: x, y: y, s: CS });
+      else if (k === 'offhand' && twoHanded) items.push({ src: Items.icon(r.weapon, 128), x: x, y: y, s: CS, dim: true });
+    });
+    let bottom = GY + 3 * STEP;
+    CONSUMABLES.map((k) => r[k] && Items.icon(r[k], 128)).filter(Boolean).forEach((src, i) => {
+      const x = M + i * 80, y = GY + 3 * STEP + 8;
+      items.push({ box: true, x: x, y: y, s: 72 }, { src: src, x: x, y: y, s: 72 });
+      bottom = y + 72;
+    });
+    const AX = M + 3 * STEP + 48, IS = 64, AS = 60, ASTEP = 70, LSTEP = 78;
+    abilityLines(r).forEach((line, li) => {
+      const y = GY + li * LSTEP;
+      items.push({ box: true, x: AX, y: y, s: IS }, { src: Items.icon(line.item, 128), x: AX, y: y, s: IS });
+      items.push({ text: '›', x: AX + IS + 4, y: y + 14, size: 26, color: MUTED, w: 20 });
+      line.cells.forEach((cell, i) => {
+        const x = AX + IS + 30 + i * ASTEP, top = y + (IS - AS) / 2;
+        const src = cell.id && Spells.icon(cell.id, 128);
+        if (src) items.push({ src: src, x: x, y: top, s: AS });
+        else items.push({ ring: true, x: x, y: top, s: AS, color: '#3a3f48' }, { text: '?', x: x, y: top + 12, size: 28, bold: true, color: MUTED, w: AS, center: true });
+        if (cell.sug) items.push({ ring: true, dashed: true, x: x - 3, y: top - 3, s: AS + 6, color: SUG },
+          { text: 'SUG', x: x + AS / 2 - 16, y: top - 9, size: 10, bold: true, color: '#1a1205', bg: SUG, w: 32, center: true });
+        if (cell.letter) items.push({ text: cell.letter, x: x + AS - 12, y: top + AS - 14, size: 12, bold: true, color: ACCENT, w: 14 });
+      });
+      bottom = Math.max(bottom, y + IS);
+    });
+    return { w: W, h: bottom + 24, items: items };
   }
 
   // A title, a colour legend and a grid of icons with captions; the picture grows with the grid
