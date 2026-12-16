@@ -180,6 +180,20 @@ test('validate checks the abilities field', () => {
   assert.deepEqual(Builds.validate(d), []);
 });
 
+test('validate checks the suggest field like abilities, and that it adds only unconfirmed slots', () => {
+  const d = clone(sample);
+  d.comps[0].builds[0].suggest = { hat: { a: 'X' }, weapon: { w: '' } };
+  d.comps[0].builds[1].abilities = { weapon: { q: 'SPEAR_LUNGE' } };
+  d.comps[0].builds[1].suggest = { weapon: { q: 'OTHER', w: 'SPEAR_THROW' } };
+  const errors = Builds.validate(d);
+  assert.ok(errors.includes('comps[0].builds[0]: suggest slot "hat" is not an item field'));
+  assert.ok(errors.includes('comps[0].builds[0]: suggest.weapon.w must be an ability id'));
+  assert.ok(errors.includes('comps[0].builds[1]: suggest.weapon.q is already confirmed in abilities'));
+  d.comps[0].builds[0].suggest = { weapon: { w: 'SPEAR_THROW' } };
+  d.comps[0].builds[1].suggest = { weapon: { w: 'SPEAR_THROW' } };
+  assert.deepEqual(Builds.validate(d), []);
+});
+
 test('compWeapons lists a comp\'s distinct weapons, most used first', () => {
   const rows = Builds.flatten(sample);
   const id = sample.comps[0].id;

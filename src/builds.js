@@ -32,20 +32,25 @@
         (b.verify || []).forEach(function (f) {
           if (ITEM_FIELDS.indexOf(f) === -1) errors.push(w + ': verify field "' + f + '" is not an item field');
         });
-        if (b.abilities !== undefined) {
-          Object.keys(b.abilities || {}).forEach(function (slot) {
+        // "abilities" are confirmed picks; "suggest" holds unconfirmed ones taken from similar
+        // public builds, for slots the sheet does not give. Both map item field -> slot -> ability id.
+        ['abilities', 'suggest'].forEach(function (field) {
+          if (b[field] === undefined) return;
+          Object.keys(b[field] || {}).forEach(function (slot) {
             if (ITEM_FIELDS.indexOf(slot) === -1) {
-              errors.push(w + ': abilities slot "' + slot + '" is not an item field');
+              errors.push(w + ': ' + field + ' slot "' + slot + '" is not an item field');
               return;
             }
-            const picks = b.abilities[slot] || {};
+            const picks = b[field][slot] || {};
             Object.keys(picks).forEach(function (k) {
               if (typeof picks[k] !== 'string' || !picks[k]) {
-                errors.push(w + ': abilities.' + slot + '.' + k + ' must be an ability id');
+                errors.push(w + ': ' + field + '.' + slot + '.' + k + ' must be an ability id');
+              } else if (field === 'suggest' && ((b.abilities || {})[slot] || {})[k] !== undefined) {
+                errors.push(w + ': suggest.' + slot + '.' + k + ' is already confirmed in abilities');
               }
             });
           });
-        }
+        });
         if (b.party !== undefined && !(Array.isArray(b.party) && b.party.every(Number.isInteger))) {
           errors.push(w + ': party must be an array of integers');
         }

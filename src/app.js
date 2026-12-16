@@ -329,6 +329,7 @@
     const lines = ABILITY_ITEMS.filter((k) => r[k] && Spells.slots(k, Items.id(r[k])).length);
     if (!lines.length) return null;
     const panel = add(el('div', 'spells'), el('h2', null, 'Habilidades'));
+    let anySuggested = false;
     lines.forEach((k) => {
       const have = ab[k] || {};
       const bases = Object.keys(have).map((x) => x.replace(/_or\d*$/, ''));
@@ -344,7 +345,16 @@
         const letter = base === 'a' ? ACTIVE_KEY[k] : ABILITY_KEY[base];
         const shape = base === 'p' ? ' passive' : '';
         let c;
-        if (!id) {
+        const sug = !id && ((r.suggest || {})[k] || {})[key];
+        if (sug) {
+          // A pick taken from similar public builds, not confirmed by the guild: shown apart.
+          anySuggested = true;
+          const es = Spells.es(sug) || sug;
+          const en = Spells.en(sug);
+          c = cell('si sug' + shape, Spells.icon(sug, 128),
+            ABILITY_LABEL[base] + ' (sugerida, sin confirmar): ' + (en && en !== es ? es + ' · ' + en : es), caption);
+          c.appendChild(el('span', 'sugtag', 'SUG'));
+        } else if (!id) {
           // The game's empty ability ring with a "?" on it, as an unpicked slot looks in game.
           c = cell('si unknown' + shape, EMPTY_SLOT_ICON,
             ABILITY_LABEL[base] + ': sin datos en la hoja. Si la sabes, hazme ping en Discord: @xescugc', caption);
@@ -361,6 +371,10 @@
       });
       panel.appendChild(line);
     });
+    if (anySuggested) {
+      panel.appendChild(el('p', 'sugnote', 'Las marcadas SUG son sugerencias sacadas de builds públicas con los mismos ' +
+        'objetos: la guild aún no las ha confirmado. Si sabes cuáles son, hazme ping en Discord: @xescugc'));
+    }
     return panel;
   }
 

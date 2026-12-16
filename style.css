@@ -176,3 +176,9 @@ button { cursor: pointer; }
   border-top: 1px solid var(--line); }
 .contact strong { color: var(--accent); }
 @media (max-width: 480px) { .si.unknown .q { font-size: 1.9rem; } }
+/* A suggested ability (from similar public builds, not confirmed by the guild). */
+.si.sug { border: 2px dashed #e0b341; opacity: .9; }
+.si.sug .sugtag { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); font-size: .65rem; font-weight: 700;
+  letter-spacing: .05em; padding: 0 5px; border-radius: 6px; background: #e0b341; color: #14161a; pointer-events: none; }
+.sugnote { margin: .6rem 0 0; padding: .5rem .75rem; border-left: 3px solid #e0b341; background: rgba(224, 179, 65, .08);
+  color: var(--muted); font-size: .85rem; max-width: 46rem; }

@@ -52,8 +52,9 @@ def main(items_path, spells_path, loc_path, data_path):
     used = set()
     for c in data['comps']:
         for b in c['builds']:
-            for slot in (b.get('abilities') or {}).values():
-                used.update(slot.values())
+            for field in ('abilities', 'suggest'):
+                for slot in (b.get(field) or {}).values():
+                    used.update(slot.values())
     used.update(weapon.values())
     with open(spells_path, encoding='utf-8') as f:
         sp = json.load(f)['spells']
