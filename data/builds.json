@@ -1874,8 +1874,7 @@
             },
             "chest": {
               "a": "MIST_WALKER",
-              "p": "PASSIVE_ARMOR_BALANCE",
-              "p2": "PASSIVE_ARMOR_BALANCE"
+              "p": "PASSIVE_ARMOR_BALANCE"
             },
             "shoes": {
               "a": "TRANSLUCENT",
