@@ -7,14 +7,14 @@
       "name": "BUILDS ZVZ COMPO KITE S35",
       "content": "zvz",
       "style": "kite",
-      "notes": "Source: #builds-zvz, posted 2026-11-28. spells = ability column picked on the sheet (weapon Q/W/P, head D/P, chest R/P1/P2, shoes F/P); null = X.",
+      "notes": "Source: #builds-zvz, posted 2026-12-17. spells = ability column picked on the sheet (weapon Q/W/P, head D/P, chest R/P1/P2, shoes F/P); null = X. \"A / B\" on the sheet = A, with B as a swap. Sheet legend: orange and red = DPS (orange shown here as Debuff, as in earlier comps).",
       "builds": [
         {
           "role": "GOLEM T7",
           "category": "caller",
           "weapon": "T7 Earthrune Staff",
           "offhand": null,
-          "head": "T8 Soldier Helmet",
+          "head": "T8 Judicator Helmet",
           "chest": "T9 Armor of Valor",
           "shoes": "T8 Mage Sandals",
           "cape": "T7 Morgana Cape",
@@ -41,7 +41,6 @@
               "p": 3
             }
           },
-          "notes": "GOLEM = Earthrune Staff (shapeshifter that turns into a golem).",
           "abilities": {
             "weapon": {
               "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
@@ -49,7 +48,7 @@
               "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
             },
             "head": {
-              "a": "BLOCK",
+              "a": "ELECTRICSHOCK",
               "p": "PASSIVE_MR_AR"
             },
             "chest": {
@@ -229,7 +228,7 @@
           "offhand": null,
           "head": "T7 Judicator Helmet",
           "chest": "T8 Knight Armor",
-          "shoes": "T7 Stalker Shoes",
+          "shoes": "T7 Royal Shoes",
           "cape": "T7 Smuggler Cape",
           "food": "T7 Avalonian Pork Omelette .1",
           "potion": "T7 Gigantify Potion",
@@ -255,7 +254,7 @@
             }
           },
           "swaps": [
-            "T7 Royal Shoes"
+            "T8 Duskweaver Armor"
           ],
           "abilities": {
             "weapon": {
@@ -273,7 +272,7 @@
               "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             },
             "shoes": {
-              "a": "DMG_BLINK",
+              "a": "JUMP",
               "p": "PASSIVE_CD_REDUCTION"
             }
           }
@@ -438,12 +437,12 @@
           }
         },
         {
-          "role": "GUADAÑA DE ALMAS T7",
+          "role": "MARTILLO 1H T7",
           "category": "tank",
-          "weapon": "T7 Soulscythe",
-          "offhand": null,
-          "head": "T7 Assassin Hood",
-          "chest": "T8 Knight Armor",
+          "weapon": "T7 Hammer",
+          "offhand": "T8 Leering Cane",
+          "head": "T7 Judicator Helmet",
+          "chest": "T8 Duskweaver Armor",
           "shoes": "T7 Royal Shoes",
           "cape": "T7 Smuggler Cape",
           "food": "T7 Avalonian Pork Omelette .1",
@@ -452,7 +451,7 @@
           "spells": {
             "weapon": {
               "q": 3,
-              "w": 2,
+              "w": 5,
               "p": 2
             },
             "head": {
@@ -471,16 +470,16 @@
           },
           "abilities": {
             "weapon": {
-              "q": "CARTWHEEL",
-              "w": "STUNRUN",
-              "p": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF"
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
             },
             "head": {
-              "a": "SUMMONER_CD_REDUCTION",
-              "p": "PASSIVE_CD_REDUCTION"
+              "a": "ELECTRICSHOCK",
+              "p": "PASSIVE_INCREASED_CCR"
             },
             "chest": {
-              "a": "WINDWALL",
+              "a": "ARMOR_WEB",
               "p": "PASSIVE_ARMOR_MR_AR",
               "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             },
@@ -495,7 +494,7 @@
           "category": "tank",
           "weapon": "T7 Arcane Staff",
           "offhand": "T8 Astral Aegis",
-          "head": "T7 Demon Helmet",
+          "head": "T7 Judicator Helmet",
           "chest": "T8 Guardian Armor",
           "shoes": "T7 Royal Shoes",
           "cape": "T7 Smuggler Cape",
@@ -529,7 +528,7 @@
               "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
             },
             "head": {
-              "a": "WEAPON_SILENCE",
+              "a": "ELECTRICSHOCK",
               "p": "PASSIVE_MR_AR"
             },
             "chest": {
@@ -1028,7 +1027,7 @@
           "offhand": null,
           "head": "T8 Knight Helmet",
           "chest": "T8 Royal Jacket",
-          "shoes": "T8 Graveguard Boots",
+          "shoes": "T8 Stalker Shoes",
           "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
@@ -1068,8 +1067,8 @@
               "p": "PASSIVE_ARMOR_BALANCE"
             },
             "shoes": {
-              "a": "BATTLEFRENZY",
-              "p": "PASSIVE_MR_AR"
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -1080,7 +1079,7 @@
           "offhand": null,
           "head": "T8 Knight Helmet",
           "chest": "T8 Royal Jacket",
-          "shoes": "T8 Graveguard Boots",
+          "shoes": "T8 Mistwalker Shoes",
           "cape": "T7 Smuggler Cape",
           "food": "T7 Pork Omelette .1",
           "potion": "T7 Gigantify Potion",
@@ -1105,6 +1104,9 @@
               "p": 2
             }
           },
+          "swaps": [
+            "T8 Stalker Shoes"
+          ],
           "abilities": {
             "weapon": {
               "q": "SPIRITSPEAR",
@@ -1120,8 +1122,8 @@
               "p": "PASSIVE_ARMOR_BALANCE"
             },
             "shoes": {
-              "a": "BATTLEFRENZY",
-              "p": "PASSIVE_MR_AR"
+              "a": "AFTER_IMAGE",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -1192,7 +1194,7 @@
           "spells": {
             "weapon": {
               "q": 2,
-              "w": 4,
+              "w": 3,
               "p": 4
             },
             "head": {
@@ -1212,7 +1214,7 @@
           "abilities": {
             "weapon": {
               "q": "FIRESTAFFBOLT_AOE",
-              "w": "FIRECONE",
+              "w": "SKILLSHOT_FIREBALL",
               "p": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF"
             },
             "head": {
@@ -1313,6 +1315,9 @@
               "p": 2
             }
           },
+          "swaps": [
+            "T8 Knight Helmet"
+          ],
           "abilities": {
             "weapon": {
               "q": "MAGICSHOCK",
@@ -1442,7 +1447,7 @@
           "category": "dps",
           "weapon": "T9 Wailing Bow",
           "offhand": null,
-          "head": "T8 Knight Helmet",
+          "head": "T8 Assassin Hood",
           "chest": "T8 Robe of Purity",
           "shoes": "T8 Stalker Shoes",
           "cape": "T7 Smuggler Cape",
@@ -1469,10 +1474,6 @@
               "p": 2
             }
           },
-          "swaps": [
-            "T8 Assassin Hood"
-          ],
-          "notes": "Head on sheet: CABALLERO / \"CAPUCHA\" T8",
           "abilities": {
             "weapon": {
               "q": "DEADLYSHOT",
@@ -1480,8 +1481,8 @@
               "p": "PASSIVE_ARMOR_PIERCE_STACK"
             },
             "head": {
-              "a": "DISRUPTIONIMMUNITY",
-              "p": "PASSIVE_MR_AR"
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
             },
             "chest": {
               "a": "CASTBUBBLE",
@@ -1612,11 +1613,14 @@
           "spells": {
             "weapon": {
               "q": 3,
-              "w": "2 / 4",
+              "w": [
+                2,
+                4
+              ],
               "p": 4
             },
             "head": {
-              "d": 2,
+              "d": 3,
               "p": 1
             },
             "chest": {
@@ -1632,9 +1636,12 @@
           "swaps": [
             "T8 Druid Cowl",
             "T8 Knight Helmet",
-            "T7 Martlock Cape"
+            "T7 Smuggler Cape"
           ],
-          "notes": "Head on sheet: *CAPUCHA* / DRUIDA / CABALLERO T8; W is 2 or 4",
+          "notes": "Head on sheet: *CAPUCHA* / DRUIDA / CABALLERO T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
+          "verify": [
+            "head"
+          ],
           "abilities": {
             "weapon": {
               "q": "HOLYFLASH",
@@ -1643,7 +1650,7 @@
               "w_or": "HOLYORB"
             },
             "head": {
-              "a": "SELF_CLEANSE",
+              "a": "SUMMONER_CD_REDUCTION",
               "p": "PASSIVE_BALANCE"
             },
             "chest": {
@@ -1689,7 +1696,7 @@
             }
           },
           "swaps": [
-            "T7 Martlock Cape"
+            "T7 Smuggler Cape"
           ],
           "abilities": {
             "weapon": {
@@ -1718,7 +1725,7 @@
           "offhand": null,
           "head": "T8 Assassin Hood",
           "chest": "T8 Robe of Purity",
-          "shoes": "T8 Boots of Valor",
+          "shoes": "T8 Stalker Shoes",
           "cape": "T7 Lymhurst Cape",
           "food": "T7 Avalonian Pork Omelette .1",
           "potion": "T7 Gigantify Potion",
@@ -1744,7 +1751,8 @@
             }
           },
           "swaps": [
-            "T7 Martlock Cape"
+            "T8 Boots of Valor",
+            "T7 Smuggler Cape"
           ],
           "abilities": {
             "weapon": {
@@ -1761,8 +1769,8 @@
               "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
             },
             "shoes": {
-              "a": "CC_BLOCK",
-              "p": "PASSIVE_MR_AR"
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -1773,7 +1781,7 @@
           "offhand": null,
           "head": "T8 Assassin Hood",
           "chest": "T8 Robe of Purity",
-          "shoes": "T8 Boots of Valor",
+          "shoes": "T8 Stalker Shoes",
           "cape": "T7 Lymhurst Cape",
           "food": "T7 Avalonian Pork Omelette .1",
           "potion": "T7 Gigantify Potion",
@@ -1799,7 +1807,8 @@
             }
           },
           "swaps": [
-            "T7 Martlock Cape"
+            "T8 Boots of Valor",
+            "T7 Smuggler Cape"
           ],
           "abilities": {
             "weapon": {
@@ -1816,8 +1825,8 @@
               "p": "PASSIVE_ARMOR_INCREASED_DAMAGE"
             },
             "shoes": {
-              "a": "CC_BLOCK",
-              "p": "PASSIVE_MR_AR"
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
             }
           }
         },
@@ -1853,7 +1862,6 @@
               "p": 2
             }
           },
-          "notes": "Battle-mount player; the sheet doesn't name the mount or the weapon tier",
           "abilities": {
             "weapon": {
               "q": "QDASH",
@@ -1879,10 +1887,10 @@
     },
     {
       "id": "zvz-brawl",
-      "name": "BUILDS ZVZ CTA BRAWL",
+      "name": "BUILDS ZVZ COMPO BRAWL S35",
       "content": "zvz",
       "style": "brawl",
-      "notes": "Source: CTA brawl sheet image sent 2026-12-17. spells = ability column picked on the sheet (weapon Q/W/P, head D/P, chest R/P1/P2, shoes F/P); null = X. \"ACECHADOR / VALOR\" = Stalker Shoes or Boots of Valor.",
+      "notes": "Source: #builds-zvz, posted 2026-12-17. spells = ability column picked on the sheet (weapon Q/W/P, head D/P, chest R/P1/P2, shoes F/P); null = X. \"A / B\" on the sheet = A, with B as a swap. Sheet legend: orange and red = DPS (orange shown here as Debuff, as in earlier comps).",
       "builds": [
         {
           "role": "MAZA 1H T7",
@@ -1995,7 +2003,7 @@
           "category": "caller",
           "weapon": "T8 Dreadstorm Monarch",
           "offhand": "T8 Mistcaller",
-          "head": "T7 Hellion Hood",
+          "head": "T7 Judicator Helmet",
           "chest": "T8 Guardian Armor",
           "shoes": "T7 Royal Shoes",
           "cape": "T7 Smuggler Cape",
@@ -2029,64 +2037,11 @@
               "p": "PASSIVE_ENERGYCHANCE_MACE"
             },
             "head": {
-              "a": "SMOKEBOMB",
-              "p": "PASSIVE_CD_REDUCTION"
+              "a": "ELECTRICSHOCK",
+              "p": "PASSIVE_INCREASED_CCR"
             },
             "chest": {
               "a": "ENFEEBLEAURA",
-              "p": "PASSIVE_ARMOR_MR_AR",
-              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
-            },
-            "shoes": {
-              "a": "JUMP",
-              "p": "PASSIVE_CD_REDUCTION"
-            }
-          }
-        },
-        {
-          "role": "GUARDABOSQUES T7",
-          "category": "caller",
-          "weapon": "T7 Grovekeeper",
-          "offhand": null,
-          "head": "T7 Judicator Helmet",
-          "chest": "T8 Duskweaver Armor",
-          "shoes": "T7 Royal Shoes",
-          "cape": "T7 Smuggler Cape",
-          "food": "T8 Avalonian Beef Sandwich .1",
-          "potion": "T7 Gigantify Potion",
-          "mount": null,
-          "spells": {
-            "weapon": {
-              "q": 3,
-              "w": 5,
-              "p": 4
-            },
-            "head": {
-              "d": 3,
-              "p": 1
-            },
-            "chest": {
-              "r": 3,
-              "p1": 1,
-              "p2": 1
-            },
-            "shoes": {
-              "f": 3,
-              "p": 4
-            }
-          },
-          "abilities": {
-            "weapon": {
-              "q": "IRONBREAKER",
-              "w": "TAR_RING",
-              "p": "PASSIVE_CCDURATION_CHANCE_HAMMER"
-            },
-            "head": {
-              "a": "ELECTRICSHOCK",
-              "p": "PASSIVE_MR_AR"
-            },
-            "chest": {
-              "a": "ARMOR_WEB",
               "p": "PASSIVE_ARMOR_MR_AR",
               "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             },
@@ -2210,7 +2165,7 @@
           "head": "T7 Hellion Hood",
           "chest": "T8 Duskweaver Armor",
           "shoes": "T7 Royal Shoes",
-          "cape": "T7 Bridgewatch Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Avalonian Beef Sandwich .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -2263,7 +2218,7 @@
           "head": "T7 Hellion Hood",
           "chest": "T8 Duskweaver Armor",
           "shoes": "T7 Royal Shoes",
-          "cape": "T7 Bridgewatch Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Avalonian Beef Sandwich .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -2446,10 +2401,6 @@
               "p": 4
             }
           },
-          "notes": "COBRA = Stillgaze Staff (as in the Ava comp).",
-          "verify": [
-            "weapon"
-          ],
           "abilities": {
             "weapon": {
               "q": "SHAPE_Q_CONE_MELEE",
@@ -2559,7 +2510,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "DEFENSIVESLAM",
@@ -2616,7 +2566,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
@@ -2673,7 +2622,7 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Head on sheet: \"CAPUCHA\" (hood not named; assumed Assassin Hood, as in the kite comp). Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
+          "notes": "Head on sheet: CAPUCHA T7 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
           "verify": [
             "head"
           ],
@@ -2733,7 +2682,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "HOLYFLASH",
@@ -2760,7 +2708,7 @@
           "category": "support",
           "weapon": "T8 Enigmatic Staff",
           "offhand": null,
-          "head": "T7 Assassin Hood",
+          "head": "T7 Feyscale Hat",
           "chest": "T8 Judicator Armor",
           "shoes": "T7 Stalker Shoes",
           "cape": "T7 Smuggler Cape",
@@ -2790,7 +2738,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "SHIELDFRIENDLY",
@@ -2798,8 +2745,8 @@
               "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
             },
             "head": {
-              "a": "SUMMONER_CD_REDUCTION",
-              "p": "PASSIVE_CD_REDUCTION"
+              "a": "HYPER_FOCUS",
+              "p": "PASSIVE_REDUCED_ENERGYCOST"
             },
             "chest": {
               "a": "FORCESHIELD",
@@ -2847,7 +2794,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "SHIELDFRIENDLY",
@@ -2904,7 +2850,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "SHIELDFRIENDLY",
@@ -2961,7 +2906,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "CURSED_SPLAT",
@@ -3018,7 +2962,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "CURSED_SPLAT",
@@ -3075,7 +3018,6 @@
           "swaps": [
             "T7 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "CURSED_SPLAT",
@@ -3132,7 +3074,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "HAMMER_SHOVE",
@@ -3162,7 +3103,7 @@
           "head": "T8 Soldier Helmet",
           "chest": "T8 Soldier Armor",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3189,7 +3130,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "CLEAVE",
@@ -3219,7 +3159,7 @@
           "head": "T8 Assassin Hood",
           "chest": "T8 Soldier Armor",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3246,7 +3186,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "CLEAVE",
@@ -3276,7 +3215,7 @@
           "head": "T8 Soldier Helmet",
           "chest": "T8 Hellion Jacket",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3303,7 +3242,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "CLEAVE",
@@ -3332,7 +3270,7 @@
           "head": "T8 Soldier Helmet",
           "chest": "T8 Hellion Jacket",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3359,7 +3297,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "RENDINGCOMBO",
@@ -3388,7 +3325,7 @@
           "head": "T8 Soldier Helmet",
           "chest": "T8 Hellion Jacket",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3415,7 +3352,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "RENDINGCOMBO",
@@ -3437,14 +3373,14 @@
           }
         },
         {
-          "role": "LLAMACARROÑA T8",
+          "role": "ALABARDA T8",
           "category": "dps",
-          "weapon": "T8 Carrioncaller",
+          "weapon": "T8 Halberd",
           "offhand": null,
           "head": "T8 Soldier Helmet",
           "chest": "T8 Hellion Jacket",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3471,7 +3407,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "RENDINGCOMBO",
@@ -3500,7 +3435,7 @@
           "head": "T8 Assassin Hood",
           "chest": "T8 Soldier Armor",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3527,7 +3462,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "DASHKICK",
@@ -3557,7 +3491,7 @@
           "head": "T8 Soldier Helmet",
           "chest": "T8 Hellion Jacket",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3584,7 +3518,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "QDASH",
@@ -3613,7 +3546,7 @@
           "head": "T8 Soldier Helmet",
           "chest": "T8 Hellion Jacket",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3640,7 +3573,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "QDASH",
@@ -3669,7 +3601,7 @@
           "head": "T8 Assassin Hood",
           "chest": "T8 Soldier Armor",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3696,7 +3628,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "SHAPE_Q_CONE_MELEE",
@@ -3726,7 +3657,7 @@
           "head": "T8 Assassin Hood",
           "chest": "T8 Soldier Armor",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3753,7 +3684,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "FIRESTAFFBOLT_AOE",
@@ -3783,7 +3713,7 @@
           "head": "T8 Assassin Hood",
           "chest": "T8 Soldier Armor",
           "shoes": "T8 Stalker Shoes",
-          "cape": "T7 Lymhurst Cape",
+          "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
@@ -3810,7 +3740,6 @@
           "swaps": [
             "T8 Boots of Valor"
           ],
-          "notes": "Shoes on sheet: ACECHADOR / VALOR (Stalker Shoes, or Boots of Valor).",
           "abilities": {
             "weapon": {
               "q": "SHIELDFRIENDLY",
@@ -3841,7 +3770,7 @@
           "chest": "T8 Judicator Armor",
           "shoes": "T8 Stalker Shoes",
           "cape": "T7 Lymhurst Cape",
-          "food": "T7 Pork Omelette .1",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
           "spells": {
@@ -3864,7 +3793,7 @@
               "p": 2
             }
           },
-          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: \"CAPUCHA\" (hood not named; assumed Assassin Hood, as in the kite comp).",
+          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
           "verify": [
             "head"
           ],
@@ -3898,7 +3827,7 @@
           "chest": "T8 Royal Armor",
           "shoes": "T8 Boots of Valor",
           "cape": "T7 Lymhurst Cape",
-          "food": "T7 Pork Omelette .1",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
           "spells": {
@@ -3921,7 +3850,7 @@
               "p": 2
             }
           },
-          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: \"CAPUCHA\" (hood not named; assumed Assassin Hood, as in the kite comp).",
+          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
           "verify": [
             "head"
           ],
@@ -3954,7 +3883,7 @@
           "chest": "T8 Judicator Armor",
           "shoes": "T8 Stalker Shoes",
           "cape": "T7 Lymhurst Cape",
-          "food": "T7 Pork Omelette .1",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
           "spells": {
@@ -3977,7 +3906,10 @@
               "p": 2
             }
           },
-          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: \"CAPUCHA\" (hood not named; assumed Assassin Hood, as in the kite comp).",
+          "swaps": [
+            "T8 Royal Armor"
+          ],
+          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
           "verify": [
             "head"
           ],
@@ -4011,7 +3943,7 @@
           "chest": "T8 Mistwalker Jacket",
           "shoes": "T8 Stalker Shoes",
           "cape": "T7 Lymhurst Cape",
-          "food": "T7 Pork Omelette .1",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
           "potion": "T7 Gigantify Potion",
           "mount": null,
           "spells": {
@@ -4034,7 +3966,7 @@
               "p": 2
             }
           },
-          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: \"CAPUCHA\" (hood not named; assumed Assassin Hood, as in the kite comp).",
+          "notes": "Weapon tier not on the sheet (T8 like the rest of the row). Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
           "verify": [
             "head"
           ],
@@ -4102,6 +4034,2206 @@
             },
             "chest": {
               "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "TRANSLUCENT",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zvz-mele-clap-s35",
+      "name": "BUILDS ZVZ COMPO MELE-CLAP S35",
+      "content": "zvz",
+      "style": "mele-clap",
+      "notes": "Source: #builds-zvz, posted 2026-12-17. spells = ability column picked on the sheet (weapon Q/W/P, head D/P, chest R/P1/P2, shoes F/P); null = X. \"A / B\" on the sheet = A, with B as a swap. Sheet legend: orange and red = DPS (orange shown here as Debuff, as in earlier comps).",
+      "builds": [
+        {
+          "role": "MAZA 1H (caller) T8",
+          "category": "caller",
+          "weapon": "T8 Mace",
+          "offhand": "T8 Mistcaller",
+          "head": "T8 Judicator Helmet",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Hunter Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 4,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DEFENSIVESLAM",
+              "w": "PBAOE_PULL",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "ELECTRICSHOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "OVERSPRINT",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "GOLEM (caller) T7",
+          "category": "caller",
+          "weapon": "T7 Earthrune Staff",
+          "offhand": null,
+          "head": "T8 Judicator Helmet",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T8 Mage Sandals",
+          "cape": "T7 Morgana Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 3
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_AREA_PULL",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "ELECTRICSHOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DELAYED_TELEPORT",
+              "p": "PASSIVE_CASTSPEED"
+            }
+          }
+        },
+        {
+          "role": "CAMLANN T7",
+          "category": "caller",
+          "weapon": "T7 Camlann Mace",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Sandwich .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 1,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DEFENSIVESLAM",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "MARTILLO CRISTAL T7",
+          "category": "caller",
+          "weapon": "T7 Truebolt Hammer",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "GUARDABOSQUES T7",
+          "category": "caller",
+          "weapon": "T7 Grovekeeper",
+          "offhand": null,
+          "head": "T7 Judicator Helmet",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Avalonian Beef Sandwich .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "ELECTRICSHOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "ARCANO 1H T7",
+          "category": "tank",
+          "weapon": "T7 Arcane Staff",
+          "offhand": "T8 Astral Aegis",
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "MAZA 1H T7",
+          "category": "tank",
+          "weapon": "T7 Mace",
+          "offhand": "T8 Leering Cane",
+          "head": "T7 Hellion Hood",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Avalonian Beef Sandwich .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "MAZA PESADA T7",
+          "category": "tank",
+          "weapon": "T7 Heavy Mace",
+          "offhand": null,
+          "head": "T7 Hellion Hood",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Avalonian Beef Sandwich .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "CHARGE_ROOT",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "MARTILLO 1H T7",
+          "category": "tank",
+          "weapon": "T7 Hammer",
+          "offhand": "T8 Leering Cane",
+          "head": "T7 Hellion Hood",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Avalonian Beef Sandwich .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "GRAN MARTILLO T7",
+          "category": "tank",
+          "weapon": "T7 Great Hammer",
+          "offhand": null,
+          "head": "T7 Hellion Hood",
+          "chest": "T8 Guardian Armor",
+          "shoes": "T7 Royal Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Avalonian Beef Sandwich .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "IRONBREAKER",
+              "w": "TAR_RING",
+              "p": "PASSIVE_ENERGYCHANCE_HAMMER"
+            },
+            "head": {
+              "a": "SMOKEBOMB",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "ENFEEBLEAURA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "JUMP",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "MONJE NEGRO T7",
+          "category": "tank",
+          "weapon": "T7 Black Monk Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Knight Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "WHIRLING_STAFF",
+              "w": "QS_WHIRLWIND2",
+              "p": "PASSIVE_ENERGYCHANCE_QUARTERSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "WINDWALL",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "JURADORES T8",
+          "category": "support",
+          "weapon": "T8 Oathkeepers",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "ENRAIZADO T7",
+          "category": "support",
+          "weapon": "T7 Rootbound Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 4,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHAPE_Q_DAMAGE_AND_SHIELD",
+              "w": "SHAPE_W_POLYMORPH",
+              "p": "PASSIVE_SHAPESHIFT_W_CAST_SPEED_BUFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "EXALTADO T8",
+          "category": "support",
+          "weapon": "T8 Exalted Staff",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Dusthole Crab Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HOLY_ASCENDED"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "LOCUS T8",
+          "category": "support",
+          "weapon": "T8 Malevolent Locus",
+          "offhand": null,
+          "head": "T7 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 5,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "MIMIC",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "ENIGMÁTICO T8",
+          "category": "support",
+          "weapon": "T8 Enigmatic Staff",
+          "offhand": null,
+          "head": "T7 Feyscale Hat",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T7 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "CLEANSESPEED2",
+              "p": "PASSIVE_ARMOR_CASTER_ARCANESTAFF"
+            },
+            "head": {
+              "a": "HYPER_FOCUS",
+              "p": "PASSIVE_REDUCED_ENERGYCOST"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "ROMPEREINOS T9",
+          "category": "debuff",
+          "weapon": "T9 Realmbreaker",
+          "offhand": null,
+          "head": "T8 Knight Helmet",
+          "chest": "T8 Jacket of Tenacity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Deadwater Eel Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "AXE_CHARGE",
+              "p": "PASSIVE_ARMORCHANCE_AXE"
+            },
+            "head": {
+              "a": "DISRUPTIONIMMUNITY",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "DYNAMIC_DEFENSE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "TALLADA T8",
+          "category": "debuff",
+          "weapon": "T8 Carving Sword",
+          "offhand": null,
+          "head": "T8 Knight Helmet",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Deadwater Eel Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 5,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CLEAVE",
+              "w": "PARRY",
+              "p": "PASSIVE_ARMORCHANCE_SWORD"
+            },
+            "head": {
+              "a": "DISRUPTIONIMMUNITY",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "MALDICIONES T7",
+          "category": "debuff",
+          "weapon": "T7 Damnation Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Morgana Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "INCUBO T7",
+          "category": "debuff",
+          "weapon": "T7 Incubus Mace",
+          "offhand": "T8 Astral Aegis",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 3,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 2
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SACRED_GROUND",
+              "w": "GUARDRUNE",
+              "p": "PASSIVE_ENERGYCHANCE_MACE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_INCREASED_AASPEED"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "INVOCADOR OSCURO T7",
+          "category": "debuff",
+          "weapon": "T7 Shadowcaller",
+          "offhand": "T8 Astral Aegis",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_CD_REDUCTION"
+            }
+          }
+        },
+        {
+          "role": "PUTREFACTO T7",
+          "category": "debuff",
+          "weapon": "T7 Rotcaller Staff",
+          "offhand": "T8 Astral Aegis",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Demon Armor",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 3
+            },
+            "head": {
+              "d": 3,
+              "p": 3
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CURSED_SPLAT",
+              "w": "ARMORPIERCER",
+              "p": "PASSIVE_SPELLPOWER_CASTER_CURSEDSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_CD_REDUCTION"
+            },
+            "chest": {
+              "a": "REFLECTAREA",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "PUAS T9",
+          "category": "dps",
+          "weapon": "T9 Spiked Gauntlets",
+          "offhand": null,
+          "head": "T8 Mistwalker Hood",
+          "chest": "T8 Jacket of Tenacity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DASHKICK",
+              "w": "TRIPLE_KICK",
+              "p": "PASSIVE_KNUCKLE_COMBOBREAKER"
+            },
+            "head": {
+              "a": "IMMORTAL",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "DYNAMIC_DEFENSE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "BRAZALES T9",
+          "category": "dps",
+          "weapon": "T9 Battle Bracers",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Jacket of Tenacity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DASHKICK",
+              "w": "TRIPLE_KICK",
+              "p": "PASSIVE_KNUCKLE_BRAWLER_SPEED"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "DYNAMIC_DEFENSE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "ARCO LARGO T9",
+          "category": "dps",
+          "weapon": "T9 Longbow",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Jacket of Tenacity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 3
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
+          "verify": [
+            "head"
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "DEADLYSHOT",
+              "w": "BURNINGARROWS",
+              "p": "PASSIVE_ARMOR_PIERCE_STACK"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "DYNAMIC_DEFENSE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "GRAN BASTÓN HIELO T8",
+          "category": "dps",
+          "weapon": "T8 Great Frost Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Jacket of Tenacity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHATTER_Q",
+              "w": "FROSTBOMB_CASTSLOW",
+              "p": "PASSIVE_SPELLPOWER_CASTER_FROSTSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "DYNAMIC_DEFENSE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "CANCIÓN T9",
+          "category": "dps",
+          "weapon": "T9 Evensong",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Mistwalker Jacket",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 3,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "SHIELDFRIENDLY",
+              "w": "FRAZZLE2",
+              "p": "PASSIVE_SILENCECHANCE"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "PRISMA T9",
+          "category": "dps",
+          "weapon": "T9 Permafrost Prism",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Mistwalker Jacket",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Morgana Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 4,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "ICESHARD",
+              "w": "FROST_LANCE",
+              "p": "PASSIVE_SPELLPOWER_CASTER_FROSTSTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "GALATINAS T9",
+          "category": "dps",
+          "weapon": "T9 Galatine Pair",
+          "offhand": null,
+          "head": "T8 Cleric Cowl",
+          "chest": "T8 Soldier Armor",
+          "shoes": "T8 Mage Sandals",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 5,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "CLEAVE",
+              "w": "PARRY",
+              "p": "PASSIVE_ARMORCHANCE_SWORD"
+            },
+            "head": {
+              "a": "ICEBLOCK2",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ENRAGE",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "DELAYED_TELEPORT",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            }
+          }
+        },
+        {
+          "role": "FUEGO INCONTROLABLE T8",
+          "category": "dps",
+          "weapon": "T8 Wildfire Staff",
+          "offhand": "T8 Muisak",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Jacket of Tenacity",
+          "shoes": "T8 Stalker Shoes",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 5,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "FIRESTAFFBOLT_AOE",
+              "w": "FIREARTILLERY",
+              "p": "PASSIVE_SPELLPOWER_CASTER_FIRESTAFF"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "DYNAMIC_DEFENSE",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "DMG_BLINK",
+              "p": "PASSIVE_BALANCE"
+            }
+          }
+        },
+        {
+          "role": "INFERNALES T8",
+          "category": "dps",
+          "weapon": "T8 Hellfire Hands",
+          "offhand": null,
+          "head": "T8 Cleric Cowl",
+          "chest": "T8 Soldier Armor",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "DASHKICK",
+              "w": "TRIPLE_KICK",
+              "p": "PASSIVE_KNUCKLE_COMBOBREAKER"
+            },
+            "head": {
+              "a": "ICEBLOCK2",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ENRAGE",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "SANGRADORA T8",
+          "category": "dps",
+          "weapon": "T8 Bloodletter",
+          "offhand": "T8 Muisak",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Hellion Jacket",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_SPELLPOWER_CHANCE_DAGGER"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "LIFESTEALAURA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "COLMILLO DEMONÍACO T8",
+          "category": "dps",
+          "weapon": "T8 Demonfang",
+          "offhand": "T8 Muisak",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Hellion Jacket",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_SPELLPOWER_CHANCE_DAGGER"
+            },
+            "head": {
+              "a": "SUMMONER_CD_REDUCTION",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "LIFESTEALAURA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "ALABARDA",
+          "category": "dps",
+          "weapon": "T8 Halberd",
+          "offhand": null,
+          "head": "T8 Stalker Hood",
+          "chest": "T8 Hellion Jacket",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 4,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Weapon tier not on the sheet (T8 like the rest of the row).",
+          "abilities": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "INNERBLEEDING",
+              "p": "PASSIVE_SPELLPOWER_CHANCE_AXE"
+            },
+            "head": {
+              "a": "SMELLOFBLOOD",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "LIFESTEALAURA",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "GUADAÑA INFERNAL T8",
+          "category": "dps",
+          "weapon": "T8 Infernal Scythe",
+          "offhand": null,
+          "head": "T8 Cleric Cowl",
+          "chest": "T8 Soldier Armor",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "abilities": {
+            "weapon": {
+              "q": "RENDINGCOMBO",
+              "w": "BLADE_AURA",
+              "p": "PASSIVE_SPELLPOWER_CHANCE_AXE"
+            },
+            "head": {
+              "a": "ICEBLOCK2",
+              "p": "PASSIVE_INCREASED_DAMAGE"
+            },
+            "chest": {
+              "a": "ENRAGE",
+              "p": "PASSIVE_ARMOR_MR_AR"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "SANTIFICADOR T8",
+          "category": "healer",
+          "weapon": "T8 Hallowfall",
+          "offhand": "T8 Muisak",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Judicator Armor",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": [
+                2,
+                4
+              ],
+              "p": [
+                4,
+                1
+              ]
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "swaps": [
+            "T8 Hellion Hood",
+            "T8 Royal Armor"
+          ],
+          "notes": "Head on sheet: CAPUCHA / VÁNDALO T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
+          "verify": [
+            "head"
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HOLY_ASCENDED",
+              "w_or": "HOLYORB",
+              "p_or": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "FORCESHIELD",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "SALVAJE T8",
+          "category": "healer",
+          "weapon": "T8 Wild Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 1
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
+          "verify": [
+            "head"
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "REJUVENATING_BREEZE",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "NATURAL 1H T8",
+          "category": "healer",
+          "weapon": "T8 Nature Staff",
+          "offhand": "T8 Muisak",
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Royal Armor",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 5,
+              "p": 1
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": 1
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
+          "verify": [
+            "head"
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "REJUVMUSHROOM_GRENADE",
+              "w": "REJUVENATING_BREEZE",
+              "p": "PASSIVE_HEALPOWERCHANCE"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MANADRAIN",
+              "p": "PASSIVE_ARMOR_MR_AR",
+              "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "REDENCIÓN T8",
+          "category": "healer",
+          "weapon": "T8 Redemption Staff",
+          "offhand": null,
+          "head": "T8 Assassin Hood",
+          "chest": "T8 Mistwalker Jacket",
+          "shoes": "T8 Boots of Valor",
+          "cape": "T7 Lymhurst Cape",
+          "food": "T7 Dragonbound Leyfin Omelette .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 3,
+              "w": 2,
+              "p": 4
+            },
+            "head": {
+              "d": 2,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Head on sheet: CAPUCHA T8 (\"CAPUCHA\" names no hood; Assassin Hood assumed, as in the earlier kite comp).",
+          "verify": [
+            "head"
+          ],
+          "abilities": {
+            "weapon": {
+              "q": "HOLYFLASH",
+              "w": "HEALINGBEAM",
+              "p": "PASSIVE_HOLY_ASCENDED"
+            },
+            "head": {
+              "a": "SELF_CLEANSE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "CC_BLOCK",
+              "p": "PASSIVE_MR_AR"
+            }
+          }
+        },
+        {
+          "role": "MONTURA (sangradora)",
+          "category": "mount",
+          "weapon": "Bloodletter",
+          "offhand": "T8 Mistcaller",
+          "head": "T9 Soldier Helmet",
+          "chest": "T9 Mistwalker Jacket",
+          "shoes": "T8 Feyscale Sandals",
+          "cape": "T7 Undead Cape",
+          "food": "T7 Avalonian Pork Omelette .1",
+          "potion": "T8 Invisibility Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 2,
+              "p": 2
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 4
+            }
+          },
+          "notes": "Shoes tier not on the sheet (T8).",
+          "abilities": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "GROUNDDASH",
+              "p": "PASSIVE_HEALTHCHANCE_DAGGER"
+            },
+            "head": {
+              "a": "BLOCK",
+              "p": "PASSIVE_MR_AR"
+            },
+            "chest": {
+              "a": "MIST_WALKER",
+              "p": "PASSIVE_ARMOR_BALANCE"
+            },
+            "shoes": {
+              "a": "TRANSLUCENT",
+              "p": "PASSIVE_REDUCED_ENERGYCOST"
+            }
+          }
+        },
+        {
+          "role": "FURIAS CONTENIDAS T9",
+          "category": "mount",
+          "weapon": "T9 Bridled Fury",
+          "offhand": null,
+          "head": "T8 Royal Hood",
+          "chest": "T8 Assassin Jacket",
+          "shoes": "T8 Feyscale Sandals",
+          "cape": "T7 Smuggler Cape",
+          "food": "T8 Beef Stew .1",
+          "potion": "T7 Gigantify Potion",
+          "mount": null,
+          "spells": {
+            "weapon": {
+              "q": 2,
+              "w": 1,
+              "p": 4
+            },
+            "head": {
+              "d": 3,
+              "p": 1
+            },
+            "chest": {
+              "r": 3,
+              "p1": 1,
+              "p2": null
+            },
+            "shoes": {
+              "f": 3,
+              "p": 2
+            }
+          },
+          "notes": "Shoes tier not on the sheet (T8).",
+          "abilities": {
+            "weapon": {
+              "q": "QDASH",
+              "w": "THROWINGBLADES",
+              "p": "PASSIVE_SPELLPOWER_CHANCE_DAGGER"
+            },
+            "head": {
+              "a": "GROWING_RAGE",
+              "p": "PASSIVE_BALANCE"
+            },
+            "chest": {
+              "a": "AMBUSH",
               "p": "PASSIVE_ARMOR_BALANCE"
             },
             "shoes": {

@@ -98,10 +98,6 @@
       "Remate despiadado",
       "Merciless Finish"
     ],
-    "BATTLEFRENZY": [
-      "Frenesí de batalla",
-      "Battle Frenzy"
-    ],
     "BEARTRAP": [
       "Trampa para osos",
       "Bear Trap"
@@ -394,6 +390,10 @@
       "Sombra interior",
       "Inner Shadow"
     ],
+    "DYNAMIC_DEFENSE": [
+      "Defensa dinámica",
+      "Dynamic Defense"
+    ],
     "ELECTRICSHOCK": [
       "Descarga eléctrica",
       "Electric Discharge"
@@ -437,10 +437,6 @@
     "FIREARTILLERY": [
       "Artillería de fuego",
       "Fire Artillery"
-    ],
-    "FIRECONE": [
-      "Onda ígnea",
-      "Fire Wave"
     ],
     "FIREPHOENIX": [
       "Fénix llameante",
@@ -810,6 +806,10 @@
       "Ráfaga",
       "Rush"
     ],
+    "PARRY": [
+      "Golpe fugaz",
+      "Parry Strike"
+    ],
     "PASSIVE_AASPEEDCHANCE_BOW": [
       "Velocidad de auto ataques",
       "Auto-Attack Speed"
@@ -821,6 +821,10 @@
     "PASSIVE_AASPEEDCHANCE_SPEAR": [
       "Velocidad de auto ataques",
       "Auto-Attack Speed"
+    ],
+    "PASSIVE_ARMORCHANCE_AXE": [
+      "Defensa aumentada",
+      "Increased Defense"
     ],
     "PASSIVE_ARMORCHANCE_SWORD": [
       "Defensa aumentada",
@@ -958,6 +962,10 @@
       "Caridad llena de adrenalina",
       "Adrenaline Driven Charity"
     ],
+    "PASSIVE_HEALTHCHANCE_DAGGER": [
+      "Drenar sangre",
+      "Life Leech"
+    ],
     "PASSIVE_HOLY_ASCENDED": [
       "Ascensión",
       "Ascended"
@@ -965,6 +973,10 @@
     "PASSIVE_INCREASED_AASPEED": [
       "Prontitud",
       "Swiftness"
+    ],
+    "PASSIVE_INCREASED_CCR": [
+      "Tenacidad",
+      "Tenacity"
     ],
     "PASSIVE_INCREASED_DAMAGE": [
       "Agresión",
@@ -1049,6 +1061,10 @@
     "PASSIVE_SPELLPOWER_CASTER_FROSTSTAFF": [
       "Furioso",
       "Furious"
+    ],
+    "PASSIVE_SPELLPOWER_CHANCE_AXE": [
+      "Asalto agresivo",
+      "Aggressive Rush"
     ],
     "PASSIVE_SPELLPOWER_CHANCE_DAGGER": [
       "Asalto agresivo",
@@ -1461,10 +1477,6 @@
     "VOID": [
       "El vacío",
       "The Void"
-    ],
-    "WEAPON_SILENCE": [
-      "Chitón",
-      "Hush"
     ],
     "WELLOFLIFE2": [
       "Refugio vital",

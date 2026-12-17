@@ -10,7 +10,7 @@
   const CONTENT = Builds.CONTENT_ES;
   const TREE = Builds.TREE_ES;
   const CATEGORY = Builds.CATEGORY_ES;
-  const STYLE = { kite: 'Kite', brawl: 'Brawl', 'front-to-back': 'Front to back', oneshot: 'Oneshot' };
+  const STYLE = { kite: 'Kite', brawl: 'Brawl', 'mele-clap': 'Mele-Clap', 'front-to-back': 'Front to back', oneshot: 'Oneshot' };
   const SPELL_SLOTS = { weapon: 'Arma', head: 'Casco', chest: 'Pecho', shoes: 'Botas' };
 
   let rows = [];
