@@ -17,8 +17,9 @@
   // Daily market prices (data/prices.json), once loaded; the page works without them.
   let prices = null;
   const PRICE_KEY = 'albion-builds-precios';
-  const priceSettings = { city: 'Martlock', quality: 4 };
+  const priceSettings = { city: 'Martlock', quality: 4, level: Prices.DEFAULT_LEVEL };
   try { Object.assign(priceSettings, JSON.parse(localStorage.getItem(PRICE_KEY) || '{}')); } catch (e) { /* defaults */ }
+  if (!Prices.LEVELS.includes(priceSettings.level)) priceSettings.level = Prices.DEFAULT_LEVEL;
   let comps = Object.create(null);
   // Scroll position per screen, so Back returns to where you were in a long list.
   const scrolls = Object.create(null);
@@ -250,7 +251,7 @@
     // Price colour of each build within this comp: green cheapest third, red most expensive.
     const costs = new Map();
     if (prices) {
-      order.forEach((x) => costs.set(x, Prices.buildCost(x, prices, priceSettings.city, priceSettings.quality)));
+      order.forEach((x) => costs.set(x, Prices.buildCost(x, prices, priceSettings.city, priceSettings.quality, priceSettings.level)));
       const b = Prices.bands(order.map((x) => costs.get(x).total));
       order.forEach((x, i) => { costs.get(x).band = b[i]; });
     }
@@ -483,10 +484,10 @@
     btn.addEventListener('click', async () => {
       const chosen = {};
       if (prices) {
-        Prices.buildCost(r, prices, priceSettings.city, priceSettings.quality).slots
+        Prices.buildCost(r, prices, priceSettings.city, priceSettings.quality, priceSettings.level).slots
           .forEach((s) => { if (s.choice) chosen[s.slot] = s.choice.id; });
       }
-      const text = JSON.stringify(Loadout.build(r, chosen, Object.assign({ quality: priceSettings.quality }, opts)));
+      const text = JSON.stringify(Loadout.build(r, chosen, Object.assign({ quality: priceSettings.quality, level: priceSettings.level }, opts)));
       try {
         await navigator.clipboard.writeText(text);
         manual.hidden = true;
@@ -507,7 +508,13 @@
     return box;
   }
 
-  // City and quality the prices are estimated for; kept in this browser.
+  // 9 -> "8.1 (= 7.2 = 6.3)": a tier equivalent and the versions that match it.
+  function levelLabel(l) {
+    const v = [8, 7, 6].filter((t) => l - t >= 0 && l - t <= 4).map((t) => t + '.' + (l - t));
+    return v[0] + (v.length > 1 ? ' (= ' + v.slice(1).join(' = ') + ')' : '');
+  }
+
+  // City, quality and tier the prices are estimated for; kept in this browser.
   function priceBar() {
     const bar = el('div', 'pricebar');
     const city = el('select');
@@ -518,20 +525,30 @@
       const o = el('option', null, q + (i < 4 ? ' o mejor' : '')); o.value = String(i + 1); quality.appendChild(o);
     });
     quality.value = String(priceSettings.quality);
+    // Tier equivalent for builds whose sheet gives none (ZvZ keeps the sheet's minimum).
+    const tier = el('select');
+    Prices.LEVELS.forEach((l) => {
+      const o = el('option', null, levelLabel(l)); o.value = String(l); tier.appendChild(o);
+    });
+    tier.value = String(priceSettings.level);
+    tier.title = 'Para las builds sin tier en la hoja. ZvZ usa el tier mínimo de su hoja.';
     const change = () => {
       priceSettings.city = city.value;
       priceSettings.quality = Number(quality.value);
+      priceSettings.level = Number(tier.value);
       try { localStorage.setItem(PRICE_KEY, JSON.stringify(priceSettings)); } catch (e) { /* not kept */ }
       render();
     };
     city.addEventListener('change', change);
     quality.addEventListener('change', change);
-    return add(bar, el('span', null, 'Precios estimados en'), city, el('span', null, 'calidad'), quality);
+    tier.addEventListener('change', change);
+    return add(bar, el('span', null, 'Precios estimados en'), city, el('span', null, 'calidad'), quality,
+      el('span', null, 'tier'), tier);
   }
 
   // Each item at its cheapest equivalent version, with where the estimate comes from.
   function priceSection(r) {
-    const cost = Prices.buildCost(r, prices, priceSettings.city, priceSettings.quality);
+    const cost = Prices.buildCost(r, prices, priceSettings.city, priceSettings.quality, priceSettings.level);
     const sec = el('div', 'prices');
     const h = el('h2', null, 'Precio estimado ');
     h.appendChild(el('span', 'ptotal', '≈ ' + Prices.short(cost.total) + (cost.missing ? ' + ' + cost.missing + ' sin precio' : '')));

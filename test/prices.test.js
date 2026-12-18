@@ -11,6 +11,25 @@ test('level is tier plus enchant from the sheet, or 8 when the sheet tier is not
   assert.equal(Prices.level('Armor of Valor', false), 8);
 });
 
+test('level: the chosen tier is used when the sheet tier is not', () => {
+  assert.equal(Prices.level('T7 Fiend Cowl', false, 10), 10);
+  assert.equal(Prices.level('T9 Armor of Valor', true, 10), 9);
+  assert.deepEqual(Prices.LEVELS, [6, 7, 8, 9, 10, 11]);
+});
+
+test('buildIds: without a sheet tier, every level that can be chosen', () => {
+  const ids = Prices.buildIds({ content: 'gank', head: 'T7 Fiend Cowl' });
+  assert.ok(ids.includes('T6_HEAD_CLOTH_HELL'));
+  assert.ok(ids.includes('T8_HEAD_CLOTH_HELL@3'));
+  assert.ok(!ids.includes('T8_HEAD_CLOTH_HELL@4'));
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('buildCost at a chosen level', () => {
+  const cost = Prices.buildCost({ content: 'gank', head: 'T7 Fiend Cowl' }, TABLE, 'Martlock', 1, 10);
+  assert.deepEqual(cost.slots[0].ids, Prices.variants('T7 Fiend Cowl', 10));
+});
+
 test('variants lists every equivalent id, highest tier first, enchant 0 to 4', () => {
   assert.deepEqual(Prices.variants('T9 Armor of Valor', 9),
     ['T8_ARMOR_PLATE_AVALON@1', 'T7_ARMOR_PLATE_AVALON@2', 'T6_ARMOR_PLATE_AVALON@3', 'T5_ARMOR_PLATE_AVALON@4']);
@@ -19,15 +38,15 @@ test('variants lists every equivalent id, highest tier first, enchant 0 to 4', (
   assert.deepEqual(Prices.variants('Nope Sword', 8), []);
 });
 
-test('buildIds: gear at its default level in every version, consumables and mount as stored', () => {
+test('buildIds: gear in every version, consumables and mount as stored', () => {
   const zvz = { content: 'zvz', chest: 'T9 Armor of Valor', food: 'T7 Avalonian Pork Omelette .1', offhand: '', mount: '' };
   assert.deepEqual(Prices.buildIds(zvz),
     ['T8_ARMOR_PLATE_AVALON@1', 'T7_ARMOR_PLATE_AVALON@2', 'T6_ARMOR_PLATE_AVALON@3', 'T5_ARMOR_PLATE_AVALON@4',
       'T7_MEAL_OMELETTE_AVALON@1']);
   const gank = { content: 'gank', head: 'T7 Fiend Cowl', mount: 'T8 Riding Horse', potion: 'Nope Potion' };
-  assert.deepEqual(Prices.buildIds(gank),
-    ['T8_HEAD_CLOTH_HELL', 'T7_HEAD_CLOTH_HELL@1', 'T6_HEAD_CLOTH_HELL@2', 'T5_HEAD_CLOTH_HELL@3', 'T4_HEAD_CLOTH_HELL@4',
-      'T8_MOUNT_HORSE']);
+  const g = Prices.buildIds(gank);
+  ['T8_HEAD_CLOTH_HELL', 'T7_HEAD_CLOTH_HELL@1', 'T6_HEAD_CLOTH_HELL@2', 'T5_HEAD_CLOTH_HELL@3', 'T4_HEAD_CLOTH_HELL@4',
+    'T8_MOUNT_HORSE'].forEach((id) => assert.ok(g.includes(id), id));
 });
 
 test('chunk keeps each comma-joined group under the length limit', () => {

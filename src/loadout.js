@@ -8,7 +8,7 @@
   // {version: 1, name, equipment: [{item, quality, activeSpells, passiveSpells} | {item, stack}], inventory}.
   const GEAR = ['weapon', 'offhand', 'head', 'chest', 'shoes', 'cape', 'bag'];
   const STACK = { food: 3, potion: 5 };
-  const BOTTLES = 2; // one to overcharge, one to extend it
+  const BOTTLES = 10;
   const NAME_MAX = 40;
 
   // Inventory extras ticked by default: ZvZ gets overcharge bottles and a Swiftclaw, tanks a siege hammer.
@@ -30,14 +30,14 @@
     return out;
   }
 
-  // chosen: {slot: id} versions picked (e.g. the cheapest); opts: {quality, bottles, hammer, swiftclaw}.
+  // chosen: {slot: id} versions picked (e.g. the cheapest); opts: {quality, level, bottles, hammer, swiftclaw}.
   function build(row, chosen, opts) {
     const sheetTier = Prices.SHEET_TIER_CONTENT.includes(row.content);
     const equipment = [];
     const inventory = [];
     GEAR.forEach((k) => {
       if (!row[k]) return;
-      const id = chosen[k] || Prices.variants(row[k], Prices.level(row[k], sheetTier))[0] || Items.id(row[k]);
+      const id = chosen[k] || Prices.variants(row[k], Prices.level(row[k], sheetTier, opts.level))[0] || Items.id(row[k]);
       if (id) equipment.push(Object.assign({ item: id, quality: opts.quality }, spells(row, k, id)));
     });
     const mount = row.mount && Items.id(row.mount);

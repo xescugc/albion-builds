@@ -14,10 +14,12 @@
   const SHEET_TIER_CONTENT = ['zvz'];
   const DEFAULT_LEVEL = 8;
   const MAX_ENCHANT = 4;
+  // Tier equivalents a player can pick for builds whose sheet gives none: 6.0 to 8.3.
+  const LEVELS = [6, 7, 8, 9, 10, 11];
 
-  // Tier + enchant the sheet asks for; DEFAULT_LEVEL when its tier is not used.
-  function level(name, sheetTier) {
-    if (!sheetTier) return DEFAULT_LEVEL;
+  // Tier + enchant the sheet asks for; the chosen level (default 8) when its tier is not used.
+  function level(name, sheetTier, chosen) {
+    if (!sheetTier) return chosen || DEFAULT_LEVEL;
     const p = Items.parse(name);
     return p.tier === null ? null : p.tier + p.enchant;
   }
@@ -31,11 +33,14 @@
       .map((t) => 'T' + t + '_' + r.suffix + (lvl - t ? '@' + (lvl - t) : ''));
   }
 
-  // The ids a build's default prices need.
+  // The ids a build's prices need: the sheet's level, or every level that can be chosen.
   function buildIds(row) {
     const sheetTier = SHEET_TIER_CONTENT.includes(row.content);
     const out = [];
-    GEAR.forEach((k) => { if (row[k]) variants(row[k], level(row[k], sheetTier)).forEach((id) => out.push(id)); });
+    GEAR.forEach((k) => {
+      if (!row[k]) return;
+      (sheetTier ? [level(row[k], true)] : LEVELS).forEach((l) => variants(row[k], l).forEach((id) => out.push(id)));
+    });
     AS_STORED.forEach((k) => { const id = row[k] && Items.id(row[k]); if (id) out.push(id); });
     return out;
   }
@@ -125,11 +130,11 @@
   }
 
   // Every slot of a build at its cheapest version. Food, potions and mounts have no quality.
-  function buildCost(row, table, city, minQ) {
+  function buildCost(row, table, city, minQ, lvl) {
     const sheetTier = SHEET_TIER_CONTENT.includes(row.content);
     const slots = [];
     GEAR.forEach((k) => {
-      const ids = row[k] ? variants(row[k], level(row[k], sheetTier)) : [];
+      const ids = row[k] ? variants(row[k], level(row[k], sheetTier, lvl)) : [];
       if (ids.length) slots.push({ slot: k, ids: ids, choice: cheapest(table, ids, city, minQ) });
     });
     AS_STORED.forEach((k) => {
@@ -170,7 +175,7 @@
     version: version, QUALITIES: QUALITIES,
     estimate: estimate, cheapest: cheapest, buildCost: buildCost, short: short,
     history: history,
-    CITIES: CITIES, EXTRAS: EXTRAS, SHEET_TIER_CONTENT: SHEET_TIER_CONTENT,
+    CITIES: CITIES, EXTRAS: EXTRAS, SHEET_TIER_CONTENT: SHEET_TIER_CONTENT, LEVELS: LEVELS, DEFAULT_LEVEL: DEFAULT_LEVEL,
     level: level, variants: variants, buildIds: buildIds, chunk: chunk, reduce: reduce,
   };
 });

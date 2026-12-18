@@ -32,7 +32,7 @@ test('build turns a row into the game loadout JSON with chosen versions and abil
 test('extras go to the inventory; Swiftclaw takes the mount slot when the build has none', () => {
   const out = Loadout.build({ role: 'X', weapon: 'T8 Glaive' }, {}, { quality: 1, bottles: true, hammer: true, swiftclaw: true });
   assert.deepEqual(out.equipment.slice(1), [{ item: 'T5_MOUNT_COUGAR_KEEPER', quality: 1 }]);
-  assert.deepEqual(out.inventory, [{ item: 'UNIQUE_GVGTOKEN_GENERIC', stack: 2 }, { item: 'T6_2H_TOOL_SIEGEHAMMER', quality: 1 }]);
+  assert.deepEqual(out.inventory, [{ item: 'UNIQUE_GVGTOKEN_GENERIC', stack: 10 }, { item: 'T6_2H_TOOL_SIEGEHAMMER', quality: 1 }]);
   const mounted = Loadout.build({ role: 'X', mount: 'T8 Riding Horse' }, {}, { quality: 1, bottles: false, hammer: false, swiftclaw: true });
   assert.deepEqual(mounted.equipment, [{ item: 'T8_MOUNT_HORSE', quality: 1 }]);
   assert.deepEqual(mounted.inventory, [{ item: 'T5_MOUNT_COUGAR_KEEPER', quality: 1 }]);
@@ -40,4 +40,9 @@ test('extras go to the inventory; Swiftclaw takes the mount slot when the build 
 
 test('names are cut to the 40 characters the game takes', () => {
   assert.equal(Loadout.build({ role: 'A'.repeat(50) }, {}, { quality: 1 }).name.length, 40);
+});
+
+test('build uses the chosen level for items without a sheet tier', () => {
+  const out = Loadout.build({ role: 'X', content: 'gank', head: 'T7 Fiend Cowl' }, {}, { quality: 1, level: 10 });
+  assert.equal(out.equipment[0].item, 'T8_HEAD_CLOTH_HELL@2');
 });
