@@ -9,6 +9,8 @@
   const CITIES = ['Martlock', 'Bridgewatch', 'Lymhurst', 'Fort Sterling', 'Thetford', 'Caerleon', 'Brecilien'];
   const GEAR = ['weapon', 'offhand', 'head', 'chest', 'shoes', 'cape', 'bag'];
   const AS_STORED = ['food', 'potion', 'mount'];
+  // How many of a consumable a build carries; its price counts that many.
+  const QTY = { potion: 10 };
   const EXTRAS = { bottles: 'UNIQUE_GVGTOKEN_GENERIC', mount: 'T5_MOUNT_COUGAR_KEEPER', hammer: 'T6_2H_TOOL_SIEGEHAMMER' };
   // Only ZvZ sheets set a minimum tier; every other build is priced at T8 equivalent.
   const SHEET_TIER_CONTENT = ['zvz'];
@@ -139,7 +141,10 @@
     });
     AS_STORED.forEach((k) => {
       const id = row[k] && Items.id(row[k]);
-      if (id) slots.push({ slot: k, ids: [id], choice: cheapest(table, [id], city, 1) });
+      if (!id) return;
+      const qty = QTY[k] || 1;
+      const ch = cheapest(table, [id], city, 1);
+      slots.push({ slot: k, ids: [id], qty: qty, choice: ch && Object.assign({}, ch, { unit: ch.price, price: ch.price * qty }) });
     });
     return {
       slots: slots,
@@ -175,7 +180,7 @@
     version: version, QUALITIES: QUALITIES,
     estimate: estimate, cheapest: cheapest, buildCost: buildCost, short: short,
     history: history,
-    CITIES: CITIES, EXTRAS: EXTRAS, SHEET_TIER_CONTENT: SHEET_TIER_CONTENT, LEVELS: LEVELS, DEFAULT_LEVEL: DEFAULT_LEVEL,
+    CITIES: CITIES, EXTRAS: EXTRAS, QTY: QTY, SHEET_TIER_CONTENT: SHEET_TIER_CONTENT, LEVELS: LEVELS, DEFAULT_LEVEL: DEFAULT_LEVEL,
     level: level, variants: variants, buildIds: buildIds, chunk: chunk, reduce: reduce,
   };
 });

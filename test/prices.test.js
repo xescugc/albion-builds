@@ -149,3 +149,11 @@ test('bands splits totals by rank into cheap (0), middle (1) and expensive (2) t
   assert.deepEqual(Prices.bands([7]), [0]);
   assert.deepEqual(Prices.bands([]), []);
 });
+
+test('buildCost counts potions as a stack of 10', () => {
+  const table = { items: { T7_POTION_REVIVE: { Martlock: [120, 0, 0, 0, 0] } }, sold: {} };
+  const cost = Prices.buildCost({ content: 'gank', potion: 'T7 Gigantify Potion' }, table, 'Martlock', 1);
+  assert.equal(cost.slots[0].qty, 10);
+  assert.equal(cost.slots[0].choice.unit, 120);
+  assert.equal(cost.total, 1200);
+});

@@ -7,7 +7,7 @@
   // The JSON the game's Loadouts window (L) accepts when pasted, as AlbionZVZ exports it:
   // {version: 1, name, equipment: [{item, quality, activeSpells, passiveSpells} | {item, stack}], inventory}.
   const GEAR = ['weapon', 'offhand', 'head', 'chest', 'shoes', 'cape', 'bag'];
-  const STACK = { food: 3, potion: 5 };
+  const STACK = { food: 3, potion: Prices.QTY.potion };
   const BOTTLES = 10;
   const NAME_MAX = 40;
 

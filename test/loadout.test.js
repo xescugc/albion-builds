@@ -24,7 +24,7 @@ test('build turns a row into the game loadout JSON with chosen versions and abil
       { item: 'T7_2H_GLAIVE@1', quality: 4, activeSpells: ['SPEAR_LUNGE', 'FORESTOFSPEARS', 'SHOVEL'], passiveSpells: ['PASSIVE_SLOWPOISON'] },
       { item: 'T8_HEAD_PLATE_SET3', quality: 4, activeSpells: ['BLOCK'], passiveSpells: ['PASSIVE_MR_AR'] },
       { item: 'T8_MEAL_STEW', stack: 3 },
-      { item: 'T7_POTION_REVIVE', stack: 5 },
+      { item: 'T7_POTION_REVIVE', stack: 10 },
     ],
   });
 });
