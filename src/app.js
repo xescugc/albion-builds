@@ -542,8 +542,9 @@
     city.addEventListener('change', change);
     quality.addEventListener('change', change);
     tier.addEventListener('change', change);
-    return add(bar, el('span', null, 'Precios estimados en'), city, el('span', null, 'calidad'), quality,
-      el('span', null, 'tier'), tier);
+    // Each label stays on the line of its menu when the bar wraps on a phone.
+    const pair = (text, sel) => add(el('label', 'pbpair'), el('span', null, text), sel);
+    return add(bar, pair('Precios estimados en', city), pair('calidad', quality), pair('tier', tier));
   }
 
   // Each item at its cheapest equivalent version, with where the estimate comes from.
@@ -567,11 +568,12 @@
       img.addEventListener('error', () => { img.hidden = true; });
       row.appendChild(img);
       const name = el('div', 'pname');
-      name.appendChild(el('span', null, SLOTS[s.slot] + ': ' + (Items.es(r[s.slot]) || r[s.slot])));
+      name.appendChild(el('span', null, SLOTS[s.slot] + ': ' + (Items.es(r[s.slot]) || r[s.slot]) + (s.qty > 1 ? ' ×' + s.qty : '')));
       const v = ch ? Prices.version(ch.id) : '';
       const bits = [];
       if (v && s.ids.length > 1) bits.push('versión ' + v);
       if (ch && ch.city !== priceSettings.city) bits.push('en ' + ch.city + ' (sin datos en ' + priceSettings.city + ')');
+      if (ch && s.qty > 1) bits.push('≈ ' + Prices.short(ch.unit) + ' cada una');
       if (ch && ch.source === 'listed') bits.push('precio en venta ahora');
       else if (ch && ch.age > 7) bits.push('última venta hace ' + ch.age + ' días');
       if (bits.length) name.appendChild(el('small', 'muted', bits.join(' · ')));
