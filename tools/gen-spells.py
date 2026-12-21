@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Regenerate src/spells.js (names of the abilities used in data/builds.json) from the ao-data dumps.
 
-Usage: python3 -I tools/gen-spells.py ITEMS_RAW_JSON SPELLS_JSON LOCALIZATION_JSON data/builds.json > src/spells.js
+Usage: python3 -I tools/gen-spells.py ITEMS_RAW_JSON SPELLS_JSON LOCALIZATION_JSON data/builds.json \
+           GAMEDATA_JSON data/spell-text.json > src/spells.js
+
+Also writes data/spell-text.json: the game's tooltip text for those abilities and the builds' food and
+potions, with every placeholder resolved, plus the numbers the browser needs to scale them by item power.
 
   ITEMS_RAW_JSON     https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/items.json
   SPELLS_JSON        https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/spells.json
   LOCALIZATION_JSON  https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/localization.json
+  GAMEDATA_JSON      https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/gamedata.json
 """
 import json
+import re
+import subprocess
 import sys
 
 
@@ -45,7 +52,7 @@ def weapon_e(items_path):
     return table
 
 
-def main(items_path, spells_path, loc_path, data_path):
+def main(items_path, spells_path, loc_path, data_path, gamedata_path=None, text_path=None):
     weapon = weapon_e(items_path)
     with open(data_path, encoding='utf-8') as f:
         data = json.load(f)
@@ -68,6 +75,8 @@ def main(items_path, spells_path, loc_path, data_path):
             wanted.setdefault(tags[u], []).append(u)
     with open(loc_path, encoding='utf-8') as f:
         tus = json.load(f)['tmx']['body']['tu']
+    if text_path:
+        write_text(items_path, sp, tus, gamedata_path, used, text_path)
     table = {}
     for tu in tus:
         for u in wanted.get(tu['@tuid'], []):
@@ -87,6 +96,227 @@ def main(items_path, spells_path, loc_path, data_path):
     print('  // Weapon id without tier or enchant -> its fixed E ability.')
     print('  const WEAPON_E = ' + json.dumps(dict(sorted((k, v) for k, v in weapon.items() if v in table)), indent=2).replace('\n', '\n  ') + ';')
     print(JS_TAIL, end='')
+
+
+# --- data/spell-text.json -------------------------------------------------------------------------
+
+GEAR_SLOTS = {'head': 'head', 'armor': 'armor', 'shoes': 'shoes', 'offhand': 'offhand'}
+PLACEHOLDER = re.compile(r'\$(?:\$([A-Z0-9_]+)\.)?([A-Za-z0-9_\[\]\.]+)\$')
+UNKNOWN_BUFFS = ('physicalarmor', 'magicresistance')  # how the game shows these is not known yet
+
+
+def build_ids():
+    """Item ids (as src/items.js reads the sheet names) of every build's gear, food and potion."""
+    js = ("const B=require('./data/builds.json'),I=require('./src/items');const o={};"
+          "for(const c of B.comps)for(const b of c.builds)for(const k of ['weapon','head','chest','shoes','food','potion'])"
+          "{const id=b[k]&&I.id(b[k]);if(id)o[id]=k;}process.stdout.write(JSON.stringify(o));")
+    return json.loads(subprocess.run(['node', '-e', js], capture_output=True, check=True, text=True).stdout)
+
+
+ALIASES = {'channeling': 'channelingspell'}
+
+
+def descendant(node, key):
+    """node[key], or the first such key below it (areas nest shapes: spelleffectarea > area > shape > arc).
+    Keys match without case (the dumps mix IfCharge and ifcharge)."""
+    key = ALIASES.get(key, key).lower()
+    queue = [node]
+    while queue:
+        n = queue.pop(0)
+        if isinstance(n, dict):
+            for k, v in n.items():
+                if k.lower() == key:
+                    return v
+            queue.extend(n.values())
+        elif isinstance(n, list):
+            queue.extend(n)
+    return None
+
+
+def number(raw, which):
+    """'20.18' -> 20.18; '2-11' -> 2 or 11; 'AS 0:0; 0.4:18' -> 18 (the value it ramps to)."""
+    raw = str(raw).strip()
+    if raw.startswith('AS'):
+        return float(raw.split(':')[-1])
+    m = re.fullmatch(r'(-?[0-9.]+)-([0-9.]+)', raw)
+    if m:
+        return float(m.group(1) if which in ('min', 'start') else m.group(2))
+    return float(raw)
+
+
+def resolve(spells, own, other, path):
+    """A placeholder's value: (number, element name, attribute name, element) or None."""
+    node = spells.get(other) if other else own
+    if node is None:
+        return None
+    parts = path.split('.')
+    elem, el = None, node
+    for part in parts[:-1]:
+        m = re.fullmatch(r'([a-z0-9_]+)(?:\[(\d+)\])?', part)
+        if not m:
+            return None
+        child = descendant(el, m.group(1))
+        idx = int(m.group(2) or 0)
+        if isinstance(child, list):
+            child = child[idx] if idx < len(child) else None
+        elif idx:
+            child = None
+        if child is None:
+            return None
+        elem, el = m.group(1), child
+    attr = parts[-1]
+    if not isinstance(el, dict):
+        return None
+    # Totals the game works out itself: a channel's length, an over-time effect's length and sum.
+    f = lambda k: float(el.get('@' + k) or 0)
+    if attr == 'totalduration' and '@effectcount' in el:
+        return f('effectcount') * f('effectinterval'), 'channeling', attr, el
+    if elem == 'attributechangeovertime' and attr in ('time', 'totalduration') and '@time' not in el:
+        return f('interval') * f('count'), elem, attr, el
+    if elem == 'attributechangeovertime' and attr == 'totalchange':
+        return f('change') * f('count'), elem, 'change', el
+    which = None
+    m = re.fullmatch(r'(.+)_(max|min|start|end)', attr)
+    if m and '@' + attr not in el:
+        attr, which = m.group(1), m.group(2)
+    raw = next((v for k, v in el.items() if k.lower() == '@' + attr.lower()), None)
+    if raw is None and isinstance(el, dict):
+        raw = descendant(el, '@' + attr)
+    if raw is None:
+        return None
+    try:
+        return number(raw, which), elem, attr, el
+    except ValueError:
+        return None
+
+
+def value(res):
+    """A resolved placeholder as {v, u, k?}: unit and how it scales, from where it sits in the spell."""
+    if res is None:
+        return {'v': None, 'u': ''}
+    v, elem, attr, el = res
+    kind = (el.get('@type') or '') if isinstance(el, dict) else ''
+    if elem in ('buffovertime', 'buff') and attr == 'value':
+        if kind in UNKNOWN_BUFFS:
+            return {'v': None, 'u': ''}
+        if 'defense' in kind:
+            v = v / (1 + v)
+        return {'v': round(v * 100, 2), 'u': '%'}
+    if elem in ('directattributechange', 'attributechangeovertime') and attr == 'change':
+        if str(el.get('@changetype', '')).startswith('relative'):
+            return {'v': round(abs(v) * 100, 2), 'u': '%'}
+        if el.get('@attribute') == 'health':
+            return {'v': abs(v), 'u': '', 'k': 'dmg' if v < 0 else 'heal'}
+        return {'v': abs(v), 'u': ''}
+    if elem == 'damageshield' and attr == 'damageabsorbed':
+        return {'v': v, 'u': '', 'k': 'shield'}
+    if attr == 'time' or attr.endswith('time'):
+        return {'v': v, 'u': 's'}
+    if re.search(r'radius|width|height|range|distance', attr):
+        return {'v': v, 'u': 'm'}
+    return {'v': v, 'u': ''}
+
+
+def spell_text(sid, spells, loc, kind):
+    s = spells[sid]
+    name_tag = s.get('@namelocatag') or '@SPELLS_' + sid
+    desc_tag = s.get('@descriptionlocatag') or '@SPELLS_' + sid + '_DESC'
+    refs = [r.get('@tag', '') for r in lst(((s.get('locareferences') or {}).get('description') or {}).get('locareference'))]
+    keys, vals = {}, []
+
+    def mark(other, path):
+        key = (other or '') + '.' + path
+        if key not in keys:
+            keys[key] = len(vals)
+            res = resolve(spells, s, other, path)
+            if res is None:
+                print('spell-text: %s: cannot resolve %s' % (sid, key), file=sys.stderr)
+            vals.append(value(res))
+        return '{%d}' % keys[key]
+
+    def fill(text):
+        def ref(m):
+            n = int(m.group(1))
+            pm = PLACEHOLDER.fullmatch(refs[n]) if n < len(refs) else None
+            return mark(pm.group(1), pm.group(2)) if pm else '{x}'
+        text = re.sub(r'\{(\d+)\}', ref, text or '')
+        return PLACEHOLDER.sub(lambda m: mark(m.group(1), m.group(2)), text)
+
+    es, en = loc.get(desc_tag, (None, None))
+    names = loc.get(name_tag, (sid, sid))
+    return {
+        'name': [names[0] or names[1], names[1]],
+        'desc': [fill(es or en or ''), fill(en or '')],
+        'vals': vals,
+        'stats': {'energy': float(s.get('@energyusage') or 0), 'rel': s.get('@energyusageisrelative') == 'true',
+                  'cast': float(s.get('@castingtime') or 0), 'range': float(s.get('@castrange') or 0),
+                  'cd': float(s.get('@recastdelay') or 0)},
+        'kind': kind,
+    }
+
+
+def write_text(items_path, sp, tus, gamedata_path, used, out_path):
+    with open(items_path, encoding='utf-8') as f:
+        raw = json.load(f)['items']
+    items = {}
+    for v in raw.values():
+        for x in (lst(v) if isinstance(v, (list, dict)) else []):
+            if isinstance(x, dict) and '@uniquename' in x:
+                items[x['@uniquename']] = x
+    spells = {}
+    for kind in ('activespell', 'passivespell', 'togglespell'):
+        for s in lst(sp.get(kind)):
+            spells[s['@uniquename']] = s
+    with open(gamedata_path, encoding='utf-8') as f:
+        gd = json.load(f)
+    ipp = descendant(gd, 'ItemPowerProgression')
+    app = descendant(gd, 'AbilityPowerProgression')
+    bonuses = sorted({int(b) for b in re.findall(r'"@itempowerbonus":\s*"(\d+)"', json.dumps(gd))})
+    consts = {
+        'prog': {k: float(ipp[k]['@abilitypowerprogression']) for k in ('mainhand_1h', 'mainhand_2h', 'offhand', 'head', 'armor', 'shoes')},
+        'energy': float(ipp['mainhand_2h']['@energyprogression']),
+        'heal': round(float(app['@hitpointprogression']), 4),
+        'quality': [0] + bonuses[:4],
+    }
+    ids = build_ids()
+    table, consumables, kinds = {}, {}, {}
+    for iid, slot in ids.items():
+        base, _, ench = iid.partition('@')
+        x = items.get(base)
+        if not x:
+            continue
+        if slot in ('food', 'potion'):
+            spell = x.get('@consumespell')
+            if ench:
+                for e in lst((x.get('enchantments') or {}).get('enchantment')):
+                    if e.get('@enchantmentlevel') == ench:
+                        spell = e.get('@consumespell')
+            if spell in spells:
+                consumables[iid] = spell
+                kinds[spell] = slot
+            continue
+        key = re.sub(r'^T\d_', '', base)
+        t8 = items.get('T8_' + key)
+        st = (t8 or {}).get('@slottype')
+        if st == 'mainhand':
+            st = 'mainhand_2h' if t8.get('@twohanded') == 'true' else 'mainhand_1h'
+        else:
+            st = GEAR_SLOTS.get(st)
+        if t8 and st and t8.get('@itempower'):
+            table[key] = {'ip8': int(t8['@itempower']), 'slot': st}
+    wanted = [u for u in used if u in spells] + sorted(kinds)
+    # Every localization key the wanted spells can name: their own and their name/description tags.
+    loc = {}
+    for tu in tus:
+        tid = tu.get('@tuid', '')
+        if tid.startswith('@SPELLS_'):
+            seg = {t.get('@xml:lang'): t.get('seg') for t in lst(tu.get('tuv'))}
+            loc[tid] = (seg.get('ES-ES'), seg.get('EN-US'))
+    out = {'version': 1, 'consts': consts, 'items': dict(sorted(table.items())), 'consumables': dict(sorted(consumables.items())),
+           'spells': {sid: spell_text(sid, spells, loc, kinds.get(sid, 'ability')) for sid in sorted(set(wanted))}}
+    with open(out_path, 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+        f.write('\n')
 
 
 JS_TAIL = r"""
@@ -114,4 +344,4 @@ JS_TAIL = r"""
 """
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:7])
