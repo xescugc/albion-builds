@@ -293,7 +293,84 @@
   const ABILITY_LABEL = { q: 'Q', w: 'W', e: 'E', a: 'Activa', p: 'Pasiva' };
 
   // A square icon cell; its name shows on hover (title) and, on tap, in the caption line.
-  function cell(cls, url, name, caption) {
+  // In-game style tooltip (src/tips.js): data/spell-text.json is fetched on first use; until it
+  // has loaded, or if it fails, the panel shows only the name.
+  let tipData = null;
+  let tipLoad = null;
+  let tipBox = null;
+  let tipAnchor = null;
+  function loadTips() {
+    if (!tipLoad) {
+      tipLoad = fetch('data/spell-text.json', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : null)).then((d) => { tipData = d; }).catch(() => {});
+    }
+    return tipLoad;
+  }
+  function hideTip() {
+    if (tipBox) tipBox.hidden = true;
+    tipAnchor = null;
+  }
+  function tipLine(parts) {
+    const p = el('p');
+    if (!parts.length || parts.every((x) => !x.text.trim())) p.className = 'gap';
+    parts.forEach((x) => p.appendChild(x.cls ? el('span', 't-' + x.cls, x.text) : document.createTextNode(x.text)));
+    return p;
+  }
+  function fillTip(spec, name) {
+    tipBox.textContent = '';
+    if (!spec) { tipBox.appendChild(el('h3', null, name)); return; }
+    tipBox.appendChild(el('h3', null, spec.en && spec.en !== spec.name ? spec.name + ' · ' + spec.en : spec.name));
+    if (spec.sub) tipBox.appendChild(el('div', 'tsub', spec.sub));
+    const desc = el('div', 'tdesc');
+    spec.lines.forEach((l) => desc.appendChild(tipLine(l)));
+    tipBox.appendChild(desc);
+    const stats = el('dl', 'tstats');
+    spec.stats.forEach((row) => { stats.appendChild(el('dt', null, row[0])); stats.appendChild(el('dd', null, row[1])); });
+    tipBox.appendChild(stats);
+  }
+  function placeTip(anchor) {
+    if (window.matchMedia('(max-width: 480px)').matches) { tipBox.style.left = ''; tipBox.style.top = ''; return; }
+    const a = anchor.getBoundingClientRect();
+    const w = tipBox.offsetWidth;
+    const h = tipBox.offsetHeight;
+    let left = a.right + 8;
+    if (left + w > window.innerWidth - 8) left = Math.max(8, a.left - w - 8);
+    const top = Math.max(8, Math.min(a.top, window.innerHeight - h - 8));
+    tipBox.style.left = left + 'px';
+    tipBox.style.top = top + 'px';
+  }
+  function showTip(anchor, tip, name) {
+    if (!tipBox) {
+      tipBox = el('div', 'tip');
+      tipBox.setAttribute('role', 'tooltip');
+      document.body.appendChild(tipBox);
+      document.addEventListener('pointerdown', (ev) => {
+        if (tipAnchor && !tipBox.contains(ev.target) && !tipAnchor.contains(ev.target)) hideTip();
+      });
+      window.addEventListener('scroll', () => { if (!window.matchMedia('(max-width: 480px)').matches) hideTip(); }, { passive: true });
+    }
+    tipAnchor = anchor;
+    const draw = () => {
+      if (tipAnchor !== anchor) return;
+      fillTip(tipData ? tip() : null, name);
+      tipBox.hidden = false;
+      placeTip(anchor);
+    };
+    draw();
+    if (!tipData) loadTips().then(draw);
+  }
+
+  // The tooltip context of a build's item: its id without tier or enchant, and the level and quality
+  // the price bar shows (ZvZ keeps the sheet's tier).
+  function tipCtx(r, k) {
+    const id = Items.id(r[k]) || '';
+    const lvl = Prices.level(r[k], Prices.SHEET_TIER_CONTENT.includes(r.content), priceSettings.level);
+    return { item: id.replace(/^T\d_/, '').replace(/@\d$/, ''), level: lvl || Prices.DEFAULT_LEVEL, quality: priceSettings.quality };
+  }
+  const spellTip = (r, k, id) => () => Tips.render(tipData, id, tipCtx(r, k));
+  const consumableTip = (r, k) => () => Tips.render(tipData, tipData.consumables[Items.id(r[k])], { item: null });
+
+  function cell(cls, url, name, caption, tip) {
     const box = el('button', cls);
     box.type = 'button';
     box.title = name;
@@ -306,7 +383,16 @@
       img.addEventListener('error', () => { img.hidden = true; });
       box.appendChild(img);
     }
-    box.addEventListener('click', () => { caption.textContent = name; });
+    box.addEventListener('click', () => {
+      caption.textContent = name;
+      if (tip) showTip(box, tip, name);
+    });
+    if (tip) {
+      box.addEventListener('mouseenter', () => showTip(box, tip, name));
+      box.addEventListener('mouseleave', hideTip);
+      box.addEventListener('focus', () => showTip(box, tip, name));
+      box.addEventListener('blur', hideTip);
+    }
     return box;
   }
 
@@ -321,8 +407,8 @@
   }
 
   // An equipment slot with the sheet's minimum tier in the corner, like the game's tier mark.
-  function gearCell(k, v, caption, showTier) {
-    const c = cell('g', Items.icon(v, 128), itemName(k, v, showTier), caption);
+  function gearCell(k, v, caption, showTier, tip) {
+    const c = cell('g', Items.icon(v, 128), itemName(k, v, showTier), caption, tip);
     const t = showTier && Items.tierLabel(v);
     if (t) c.appendChild(el('small', 'tier', t));
     return c;
@@ -341,7 +427,10 @@
       grid.appendChild(c);
     });
     const extra = el('div', 'consumables');
-    CONSUMABLES.forEach((k) => { if (r[k]) extra.appendChild(gearCell(k, r[k], caption, showTier)); });
+    CONSUMABLES.forEach((k) => {
+      if (!r[k]) return;
+      extra.appendChild(gearCell(k, r[k], caption, showTier, k === 'mount' ? null : consumableTip(r, k)));
+    });
     return add(el('div', 'equipment'), add(el('h2', null, 'Equipo'), null), grid, extra.children.length ? extra : null);
   }
 
@@ -395,7 +484,8 @@
           const es = Spells.es(sug) || sug;
           const en = Spells.en(sug);
           c = cell('si sug' + shape, Spells.icon(sug, 128),
-            ABILITY_LABEL[base] + ' (sugerida, sin confirmar): ' + (en && en !== es ? es + ' · ' + en : es), caption);
+            ABILITY_LABEL[base] + ' (sugerida, sin confirmar): ' + (en && en !== es ? es + ' · ' + en : es), caption,
+            spellTip(r, k, sug));
           c.appendChild(el('span', 'sugtag', 'SUG'));
         } else if (!id) {
           // The game's empty ability ring with a "?" on it, as an unpicked slot looks in game.
@@ -407,7 +497,7 @@
           const en = Spells.en(id);
           const alt = isAlt ? ' (alternativa)' : '';
           const name = ABILITY_LABEL[base] + alt + ': ' + (en && en !== es ? es + ' · ' + en : es);
-          c = cell('si' + shape + (isAlt ? ' alt' : ''), Spells.icon(id, 128), name, caption);
+          c = cell('si' + shape + (isAlt ? ' alt' : ''), Spells.icon(id, 128), name, caption, spellTip(r, k, id));
         }
         if (letter) c.appendChild(el('small', null, letter));
         line.appendChild(c);
@@ -438,7 +528,7 @@
       head,
       el('p', 'pad muted', weaponNames(r)),
     ];
-    const caption = el('p', 'caption muted', 'Pasa el ratón o toca un icono para ver su nombre.' +
+    const caption = el('p', 'caption muted', 'Pasa el ratón o toca un icono para ver su nombre; en habilidades, comida y pociones, también qué hace (como en el juego).' +
       (TIER_CONTENT.includes(r.content) ? ' El número en la esquina es el tier mínimo que pide la CTA (T9 = equivalente, p. ej. 8.1).' : ''));
     out.push(add(el('div', 'loadout'), gearGrid(r, caption), abilityPanel(r, caption)), caption);
     if (r.spells && !r.abilities) out.push(add(el('p', 'extra'), el('b', null, 'Habilidades: '), document.createTextNode(spellsText(r.spells))));

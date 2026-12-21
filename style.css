@@ -274,3 +274,17 @@ h2.buildname + button.sharelink { margin: 0.2rem 1rem 0.6rem; }
   #matrix { font-size: .8rem; }
   #matrix th, #matrix td { padding: .3rem .35rem; }
 }
+
+/* In-game style tooltip for abilities, food and potions (src/tips.js). */
+.tip { position: fixed; z-index: 50; max-width: 340px; padding: .6rem .75rem; background: #14161b; color: #e6e6e6;
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .55); font-size: .85rem; line-height: 1.35; }
+.tip h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.tip .tsub { color: var(--muted); font-size: .75rem; margin-bottom: .35rem; }
+.tip .tdesc { border-top: 1px solid var(--line); padding-top: .4rem; }
+.tip .tdesc p { margin: 0 0 .15rem; }
+.tip .tdesc p.gap { height: .4rem; }
+.tip .tstats { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; margin: .45rem 0 0; padding-top: .4rem; border-top: 1px solid var(--line); }
+.tip .tstats dt { color: var(--muted); }
+.tip .tstats dd { margin: 0; }
+.t-dmg { color: #e8743b; } .t-heal { color: #5fd35f; } .t-cc { color: #f2c94c; } .t-buff { color: #4fc3f7; } .t-other { color: #fff; font-weight: 600; }
+@media (max-width: 480px) { .tip { left: 8px; right: 8px; bottom: 8px; top: auto; max-width: none; } }
