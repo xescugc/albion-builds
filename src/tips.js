@@ -71,7 +71,9 @@
       energy: ['Coste de energía', energy], cast: ['Lanzamiento', time(st.cast)],
       range: ['Alcance', num(st.range) + 'm'], cd: ['Tiempo de espera', time(st.cd)],
     };
-    const order = s.kind === 'food' ? ['cd'] : s.kind === 'potion' ? ['range', 'cd'] : ['energy', 'cast', 'range', 'cd'];
+    // Passives have no cost, cast, range or cooldown, and the game shows no stat block for them.
+    const passive = s.kind === 'ability' && !st.energy && !st.cast && !st.range && !st.cd;
+    const order = s.kind === 'food' ? ['cd'] : s.kind === 'potion' ? ['range', 'cd'] : passive ? [] : ['energy', 'cast', 'range', 'cd'];
 
     const scales = s.kind === 'ability' && (s.vals.some((x) => x.k) || (st.energy && !st.rel));
     const sub = !scales ? null : ip !== null ? 'a ' + Math.round(ip) + ' de poder, sin maestría' : 'valores base';

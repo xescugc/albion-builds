@@ -61,3 +61,10 @@ test('real data: food, potion and Electric Discharge read as in game', () => {
   const edText = ed.lines.map(text).join('\n');
   ['11m', '1,5s'].forEach((s) => assert.ok(edText.includes(s), s));
 });
+
+test('a passive (no cost, cast, range or cooldown) shows no stat rows, like the game', () => {
+  const data = { consts: C, items: {}, consumables: {},
+    spells: { P: { name: ['P', 'P'], desc: ['x', ''], kind: 'ability', vals: [],
+      stats: { energy: 0, rel: false, cast: 0, range: 0, cd: 0 } } } };
+  assert.deepEqual(Tips.render(data, 'P', {}).stats, []);
+});

@@ -101,7 +101,8 @@ def main(items_path, spells_path, loc_path, data_path, gamedata_path=None, text_
 # --- data/spell-text.json -------------------------------------------------------------------------
 
 GEAR_SLOTS = {'head': 'head', 'armor': 'armor', 'shoes': 'shoes', 'offhand': 'offhand'}
-PLACEHOLDER = re.compile(r'\$(?:\$([A-Z0-9_]+)\.)?([A-Za-z0-9_\[\]\.]+)\$')
+# The closing $ is sometimes missing in the game text; a sentence's final dot is not part of the path.
+PLACEHOLDER = re.compile(r'\$(?:\$([A-Z0-9_]+)\.)?([A-Za-z0-9_\[\]]+(?:\.[A-Za-z0-9_\[\]]+)*)\$?')
 UNKNOWN_BUFFS = ('physicalarmor', 'magicresistance')  # how the game shows these is not known yet
 
 
@@ -201,7 +202,8 @@ def value(res):
             return {'v': None, 'u': ''}
         if 'defense' in kind:
             v = v / (1 + v)
-        return {'v': round(v * 100, 2), 'u': '%'}
+        # A slow is stored as -0.2; the text already says "ralentiza", and the game shows 20%.
+        return {'v': round(abs(v) * 100, 2), 'u': '%'}
     if elem in ('directattributechange', 'attributechangeovertime') and attr == 'change':
         if str(el.get('@changetype', '')).startswith('relative'):
             return {'v': round(abs(v) * 100, 2), 'u': '%'}
@@ -210,7 +212,7 @@ def value(res):
         return {'v': abs(v), 'u': ''}
     if elem == 'damageshield' and attr == 'damageabsorbed':
         return {'v': v, 'u': '', 'k': 'shield'}
-    if attr == 'time' or attr.endswith('time'):
+    if attr == 'time' or attr.endswith('time') or re.search(r'delay|interval|duration|timewindow', attr):
         return {'v': v, 'u': 's'}
     if re.search(r'radius|width|height|range|distance', attr):
         return {'v': v, 'u': 'm'}

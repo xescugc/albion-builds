@@ -22,3 +22,17 @@ test('item IP table', () => {
   assert.deepEqual(T.items.HEAD_PLATE_KEEPER, { ip8: 1175, slot: 'head' });
   assert.equal(T.items['2H_SHAPESHIFTER_KEEPER'].slot, 'mainhand_2h');
 });
+
+test('no spell text keeps a raw $placeholder$', () => {
+  const left = Object.keys(T.spells).filter((id) => T.spells[id].desc.some((d) => d.includes('$')));
+  assert.deepEqual(left, []);
+});
+
+test('slows and debuffs read as positive percentages (the text already says "ralentiza")', () => {
+  const neg = Object.keys(T.spells).filter((id) => T.spells[id].vals.some((x) => x.u === '%' && x.v < 0));
+  assert.deepEqual(neg, []);
+});
+
+test('delays, intervals and channel lengths are seconds', () => {
+  assert.deepEqual(T.spells.ARROWRAIN.vals.slice(0, 3).map((x) => [x.v, x.u]), [[0.5, 's'], [0.5, 's'], [2, 's']]);
+});
