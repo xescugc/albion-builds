@@ -772,7 +772,12 @@
 
   // ---- routing -----------------------------------------------------------
 
+  // Set by Back/Forward: the screen goes back to where it was instead of to the build's gear.
+  let fromHistory = false;
+
   function render() {
+    const restore = fromHistory;
+    fromHistory = false;
     if (shownKey !== null) scrolls[shownKey] = window.scrollY;
     const before = shownRoute;
     const route = currentRoute();
@@ -810,8 +815,12 @@
       const h = route.view === 'build' ? $('#app .buildname') : $('#app h1');
       if (h) h.parentNode.insertBefore(shareButton(route), h.nextSibling);
     }
-    // Picking another role of the same comp keeps the page where it is.
-    if (!sameComp) window.scrollTo(0, scrolls[shownKey] || 0);
+    // Opening a build shows its gear; Back/Forward returns to the saved position.
+    const detail = route.view === 'build' && $('#app .detail');
+    if (detail && !(restore && scrolls[shownKey] !== undefined)) {
+      const smooth = sameComp && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      detail.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    } else if (!sameComp) window.scrollTo(0, scrolls[shownKey] || 0);
   }
 
   async function init() {
@@ -855,7 +864,7 @@
       .catch(() => { /* no prices */ });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     // Back/Forward fire popstate; an old "#/…" link typed or clicked fires hashchange.
-    const onNav = () => { if (addressKey() !== shownKey) render(); };
+    const onNav = () => { if (addressKey() !== shownKey) { fromHistory = true; render(); } };
     window.addEventListener('hashchange', onNav);
     window.addEventListener('popstate', onNav);
     // In-site links carry clean addresses (see go): a plain click shows the screen without reloading.

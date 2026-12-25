@@ -152,7 +152,7 @@ button { cursor: pointer; }
 .rgroup.cat-dps { border-top-color: var(--dps); } .rgroup.cat-healer { border-top-color: var(--healer); }
 .rgroup.cat-mount { border-top-color: var(--mount); } .rgroup.cat-scout { border-top-color: var(--scout); }
 .rgroup.cat-looter { border-top-color: var(--looter); }
-.detail { margin: 1rem; background: #181a1f; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding-bottom: .5rem; }
+.detail { scroll-margin-top: .5rem; margin: 1rem; background: #181a1f; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; padding-bottom: .5rem; }
 .detail .buildname { margin-top: .8rem; }
 @media (max-width: 420px) { .role { width: 54px; height: 54px; } .acts { grid-template-columns: 1fr; } .emblem, .emblem img { width: 56px; height: 56px; } }
 .si.alt { opacity: .7; border-style: dashed; }
