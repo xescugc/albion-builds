@@ -3157,7 +3157,7 @@
           "offhand": null,
           "head": "T8 Assassin Hood",
           "chest": "T8 Soldier Armor",
-          "shoes": "T8 Stalker Shoes",
+          "shoes": "T8 Mage Sandals",
           "cape": "T7 Smuggler Cape",
           "food": "T8 Beef Stew .1",
           "potion": "T7 Gigantify Potion",
@@ -3201,8 +3201,8 @@
               "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             },
             "shoes": {
-              "a": "DMG_BLINK",
-              "p": "PASSIVE_BALANCE"
+              "a": "DELAYED_TELEPORT",
+              "p": "PASSIVE_INCREASED_DAMAGE"
             }
           }
         },
@@ -3766,7 +3766,7 @@
           "weapon": "T8 Nature Staff",
           "offhand": "T8 Muisak",
           "head": "T8 Assassin Hood",
-          "chest": "T8 Judicator Armor",
+          "chest": "T8 Royal Armor",
           "shoes": "T8 Stalker Shoes",
           "cape": "T7 Lymhurst Cape",
           "food": "T7 Dragonbound Leyfin Omelette .1",
@@ -3807,7 +3807,7 @@
               "p": "PASSIVE_BALANCE"
             },
             "chest": {
-              "a": "FORCESHIELD",
+              "a": "MANADRAIN",
               "p": "PASSIVE_ARMOR_MR_AR",
               "p2": "PASSIVE_PLATEARMOR_HEALTH_REDUCTION"
             },
@@ -4132,7 +4132,7 @@
             },
             "shoes": {
               "f": 3,
-              "p": 3
+              "p": 4
             }
           },
           "abilities": {
@@ -4152,7 +4152,7 @@
             },
             "shoes": {
               "a": "DELAYED_TELEPORT",
-              "p": "PASSIVE_CASTSPEED"
+              "p": "PASSIVE_REDUCED_ENERGYCOST"
             }
           }
         },
