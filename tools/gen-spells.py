@@ -22,8 +22,8 @@ def lst(x):
     return x if isinstance(x, list) else ([x] if x else [])
 
 
-def weapon_e(items_path):
-    """T8 weapon id -> its E ability (spell list slot 3), following @reference inheritance."""
+def load_items(items_path):
+    """(items by id, spells(uid) -> [(ability, slot)] following @reference inheritance)."""
     with open(items_path, encoding='utf-8') as f:
         raw = json.load(f)['items']
     items = {}
@@ -42,6 +42,12 @@ def weapon_e(items_path):
         out = [s for s in out if s[0] not in gone]
         return out + [(c['@uniquename'], c.get('@slots')) for c in lst(csl.get('craftspell'))]
 
+    return items, spells
+
+
+def weapon_e(items_path):
+    """T8 weapon id -> its E ability (spell list slot 3)."""
+    items, spells = load_items(items_path)
     table = {}
     for uid in items:
         if not uid.startswith('T8_') or ('_MAIN_' not in uid and '_2H_' not in uid) or '@' in uid:
@@ -50,6 +56,28 @@ def weapon_e(items_path):
         if len(es) == 1:
             table[uid[3:]] = es[0]
     return table
+
+
+def item_order(items_path, passive):
+    """Gear id without tier -> the in-game order of its abilities, as the sheets number them (from 1):
+    weapons [Q, W, passive], armor [active, passive, second plate passive]."""
+    items, spells = load_items(items_path)
+    out = {}
+    for uid, slot in build_ids().items():
+        if slot not in ('weapon', 'head', 'chest', 'shoes'):
+            continue
+        base = re.sub(r'^T\d_|@\d$', '', uid)
+        s = spells(re.sub(r'@\d$', '', uid))
+        act = [a for a, sl in s if a not in passive]
+        pas = [(a, sl) for a, sl in s if a in passive]
+        if slot == 'weapon':
+            lists = [[a for a, sl in s if sl == '1' and a not in passive],
+                     [a for a, sl in s if sl == '2' and a not in passive], [a for a, _ in pas]]
+        else:
+            lists = [act, [a for a, sl in pas if sl in (None, '1')], [a for a, sl in pas if sl == '2']]
+        if any(lists):
+            out[base] = lists
+    return dict(sorted(out.items()))
 
 
 def main(items_path, spells_path, loc_path, data_path, gamedata_path=None, text_path=None):
@@ -95,6 +123,9 @@ def main(items_path, spells_path, loc_path, data_path, gamedata_path=None, text_
     print('  const TABLE = ' + json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=2).replace('\n', '\n  ') + ';')
     print('  // Weapon id without tier or enchant -> its fixed E ability.')
     print('  const WEAPON_E = ' + json.dumps(dict(sorted((k, v) for k, v in weapon.items() if v in table)), indent=2).replace('\n', '\n  ') + ';')
+    passive = {x['@uniquename'] for x in lst(sp.get('passivespell'))}
+    print('  // Gear id without tier -> its abilities in game order: weapons [Q, W, passive], armor [active, passive, passive 2].')
+    print('  const ORDER = ' + json.dumps(item_order(items_path, passive), separators=(',', ':')) + ';')
     print(JS_TAIL, end='')
 
 
@@ -341,7 +372,18 @@ JS_TAIL = r"""
     return [];
   };
 
-  return { es: es, en: en, icon: icon, weaponE: weaponE, slots: slots, TABLE: TABLE };
+  // The number the sheets give an ability: its place (from 1) in the item's list for that slot, or null.
+  const LIST = { q: 0, w: 1, a: 0, p: 1, p2: 2 };
+  const number = (itemId, key, spellId) => {
+    const m = /^T\d_(.+?)(@\d)?$/.exec(itemId || '');
+    const lists = m && ORDER[m[1]];
+    if (!lists || !(key in LIST)) return null;
+    const list = lists[/^(MAIN|2H)_/.test(m[1]) && key === 'p' ? 2 : LIST[key]];
+    const i = list ? list.indexOf(spellId) : -1;
+    return i === -1 ? null : i + 1;
+  };
+
+  return { es: es, en: en, icon: icon, weaponE: weaponE, slots: slots, number: number, TABLE: TABLE };
 });
 """
 

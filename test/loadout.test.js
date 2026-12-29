@@ -56,7 +56,6 @@ test('text: plain copy with English name and Spanish in brackets, empty slots le
   assert.strictEqual(Loadout.text(row), [
     'Build: JURADORES T8',
     'Weapon: T8 Oathkeepers (Juradores)',
-    '  E: Blessed Aurora (' + require('../src/spells').es('BLESSED_MACES') + ')',
     'Head: T7 Assassin Hood (Capucha de asesino)',
     'Armor: T8 Demon Armor (Armadura de demonio)',
     'Shoes: T7 Stalker Shoes (Zapatos de acechador)',
@@ -72,25 +71,21 @@ test('text: offhand and mount lines appear when the build has them', () => {
   assert.match(t, /^Mount: T8 Swiftclaw/m);
 });
 
-test('text: abilities under each item (Q W E and passive), suggestions filled in, alternatives with "/"', () => {
+test('text: ability numbers at the end of the item, as plain numbers (no key letters: Xbox and mobile have none), unknown ones as ?; suggestions filled in, alternatives with "/"', () => {
   const t = Loadout.text({
     role: 'JURADORES T8', weapon: 'T8 Oathkeepers', head: 'T7 Assassin Hood', chest: 'T8 Demon Armor', shoes: 'T7 Stalker Shoes',
     abilities: {
-      weapon: { q: 'SACRED_GROUND', w: 'GUARDRUNE', p: 'PASSIVE_ENERGYCHANCE_MACE', p_or: 'PASSIVE_CD_REDUCTION' },
-      chest: { a: 'REFLECTAREA', p: 'PASSIVE_CD_REDUCTION' },
+      weapon: { q: 'SACRED_GROUND', w: 'GUARDRUNE', p: 'PASSIVE_ENERGYCHANCE_MACE' },
+      chest: { a: 'REFLECTAREA', p: 'PASSIVE_ARMOR_MR_AR', p_or: 'PASSIVE_ARMOR_CCDURATION', p2: 'PASSIVE_PLATEARMOR_HEALTH_REDUCTION' },
     },
     suggest: { shoes: { a: 'DMG_BLINK' } },
   });
   assert.strictEqual(t, [
     'Build: JURADORES T8',
-    'Weapon: T8 Oathkeepers (Juradores)',
-    '  Q: Sacred Ground (Tierra sagrada) · W: Guard Rune (Runa guardiana) · E: Blessed Aurora (' + require('../src/spells').es('BLESSED_MACES') + ')' +
-      ' · Passive: Energetic (Enérgico) / Quick Thinker (Decisiones rápidas)',
+    'Weapon: T8 Oathkeepers (Juradores): 3,3,2',
     'Head: T7 Assassin Hood (Capucha de asesino)',
-    'Armor: T8 Demon Armor (Armadura de demonio)',
-    '  R: Protection of the Fiends (Protección de los diablos) · Passive: Quick Thinker (Decisiones rápidas)',
-    'Shoes: T7 Stalker Shoes (Zapatos de acechador)',
-    '  F: Raging Blink (Destello embravecido)',
+    'Armor: T8 Demon Armor (Armadura de demonio): 3,1/2,1',
+    'Shoes: T7 Stalker Shoes (Zapatos de acechador): ' + require('../src/spells').number('T7_SHOES_LEATHER_MORGANA', 'a', 'DMG_BLINK') + ',?',
   ].join('\n'));
 });
 
@@ -101,15 +96,12 @@ test('text: language "es" uses Spanish labels and names, keeping tier and enchan
   }, 'es');
   assert.strictEqual(t, [
     'Build: JURADORES T8',
-    'Arma: T8 Juradores',
-    '  Q: Tierra sagrada · E: ' + require('../src/spells').es('BLESSED_MACES') + ' · Pasiva: Enérgico',
+    'Arma: T8 Juradores: 3,?,2',
     'Comida: T7.1 Tortilla de cerdo avaloniana',
   ].join('\n'));
 });
 
-test('text: language "en" is English only; "both" also names abilities in Spanish', () => {
+test('text: language "en" is English only', () => {
   const row = { role: 'X', weapon: 'T8 Oathkeepers', abilities: { weapon: { q: 'SACRED_GROUND' } } };
-  assert.strictEqual(Loadout.text(row, 'en').split('\n')[1], 'Weapon: T8 Oathkeepers');
-  assert.match(Loadout.text(row, 'en'), /Q: Sacred Ground ·/);
-  assert.match(Loadout.text(row, 'both'), /Q: Sacred Ground \(Tierra sagrada\) ·/);
+  assert.strictEqual(Loadout.text(row, 'en').split('\n')[1], 'Weapon: T8 Oathkeepers: 3,?,?');
 });

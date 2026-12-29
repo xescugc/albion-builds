@@ -31,3 +31,13 @@ test('slots lists the ability slots an item has in game, in game order', () => {
   assert.deepEqual(Spells.slots('offhand', 'T8_OFF_SHIELD'), []);
   assert.deepEqual(Spells.slots('chest', null), []);
 });
+
+test('number: an ability\'s place in its item list, as the sheets number them', () => {
+  assert.strictEqual(Spells.number('T8_2H_DUALMACE_AVALON', 'q', 'SACRED_GROUND'), 3);
+  assert.strictEqual(Spells.number('T8_2H_DUALMACE_AVALON@1', 'w', 'GUARDRUNE'), 3);
+  assert.strictEqual(Spells.number('T8_2H_DUALMACE_AVALON', 'p', 'PASSIVE_ENERGYCHANCE_MACE'), 2);
+  assert.strictEqual(Spells.number('T8_ARMOR_PLATE_HELL', 'a', 'REFLECTAREA'), 3);
+  assert.strictEqual(Spells.number('T8_ARMOR_PLATE_HELL', 'p', 'PASSIVE_ARMOR_MR_AR'), 1);
+  assert.strictEqual(Spells.number('T8_ARMOR_PLATE_HELL', 'p2', 'PASSIVE_PLATEARMOR_HEALTH_REDUCTION'), 1);
+  assert.strictEqual(Spells.number('T8_ARMOR_PLATE_HELL', 'a', 'NOT_A_SPELL'), null);
+});
