@@ -57,5 +57,54 @@
     return out;
   }
 
-  return { defaults: defaults, build: build, BOTTLES: BOTTLES };
+  // Plain text to paste anywhere (a video description, a chat): one line per item and the item's
+  // abilities on the line below. lang: 'en', 'es' or 'both' (English, Spanish in brackets; the default).
+  const TEXT_SLOTS = [['weapon', 'Weapon', 'Arma'], ['offhand', 'Off-hand', 'Mano izquierda'], ['head', 'Head', 'Casco'],
+    ['chest', 'Armor', 'Armadura'], ['shoes', 'Shoes', 'Botas'], ['cape', 'Cape', 'Capa'], ['mount', 'Mount', 'Montura'],
+    ['food', 'Food', 'Comida'], ['potion', 'Potion', 'Poción']];
+  const PASSIVE = { p: ['Passive', 'Pasiva'], p2: ['Passive 2', 'Pasiva 2'] };
+  const TEXT_SPELLS = { weapon: ['q', 'w', 'e', 'p'], head: ['a', 'p'], chest: ['a', 'p', 'p2'], shoes: ['a', 'p'] };
+  const ACTIVE = { head: 'D', chest: 'R', shoes: 'F' };
+
+  function named(en, es, lang) {
+    if (lang === 'en' || !es) return en;
+    if (lang === 'es') return es;
+    return es === en ? en : en + ' (' + es + ')';
+  }
+
+  // "T7 Pork Omelette .1" -> "T7.1 Pork Omelette", in the chosen language.
+  function itemName(name, lang) {
+    const p = Items.parse(name);
+    const tier = p.tier ? 'T' + p.tier + (p.enchant ? '.' + p.enchant : '') + ' ' : '';
+    return tier + named(p.base || name, Items.es(name), lang);
+  }
+
+  function abilityLine(row, k, lang) {
+    const conf = (row.abilities || {})[k] || {};
+    const sug = (row.suggest || {})[k] || {};
+    const parts = (TEXT_SPELLS[k] || []).map((key) => {
+      let ids;
+      if (key === 'e') ids = [Spells.weaponE(Items.id(row[k]))];
+      else if (conf[key]) ids = [conf[key], conf[key + '_or'], conf[key + '_or2']];
+      else ids = [sug[key]];
+      const names = ids.filter(Boolean).map((id) => named(Spells.en(id) || id, Spells.es(id), lang));
+      const label = PASSIVE[key] ? PASSIVE[key][lang === 'es' ? 1 : 0] : key === 'a' ? ACTIVE[k] : key.toUpperCase();
+      return names.length ? label + ': ' + names.join(' / ') : null;
+    }).filter(Boolean);
+    return parts.length ? '  ' + parts.join(' · ') : null;
+  }
+
+  function text(row, lang) {
+    lang = lang || 'both';
+    const lines = ['Build: ' + (row.role || '')];
+    TEXT_SLOTS.forEach(([k, en, es]) => {
+      if (!row[k]) return;
+      lines.push((lang === 'es' ? es : en) + ': ' + itemName(row[k], lang));
+      const a = abilityLine(row, k, lang);
+      if (a) lines.push(a);
+    });
+    return lines.join('\n');
+  }
+
+  return { defaults: defaults, build: build, text: text, BOTTLES: BOTTLES };
 });

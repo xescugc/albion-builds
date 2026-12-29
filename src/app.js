@@ -578,18 +578,35 @@
           .forEach((s) => { if (s.choice) chosen[s.slot] = s.choice.id; });
       }
       const text = JSON.stringify(Loadout.build(r, chosen, Object.assign({ quality: priceSettings.quality, level: priceSettings.level }, opts)));
+      copyOut(text, 'Copiado. En el juego abre los equipamientos (Loadouts, tecla L) y pégalo.');
+    });
+    // Plain text of the build (items and abilities), e.g. for a video description.
+    const txtBtn = el('button', 'copy', 'Copiar como texto');
+    txtBtn.type = 'button';
+    // Names in English, Spanish or both; the choice is kept in this browser.
+    const lang = el('select');
+    lang.title = 'Idioma de los nombres';
+    [['both', 'Inglés + español'], ['en', 'Inglés'], ['es', 'Español']].forEach(([v, t]) => {
+      const o = el('option', null, t);
+      o.value = v;
+      lang.appendChild(o);
+    });
+    try { lang.value = localStorage.getItem('textLang') || 'both'; } catch (e) { lang.value = 'both'; }
+    lang.addEventListener('change', () => { try { localStorage.setItem('textLang', lang.value); } catch (e) { /* private mode */ } });
+    txtBtn.addEventListener('click', () => copyOut(Loadout.text(r, lang.value), 'Copiado como texto: pégalo donde quieras (p. ej. la descripción de un vídeo).'));
+    async function copyOut(text, done) {
       try {
         await navigator.clipboard.writeText(text);
         manual.hidden = true;
-        msg.textContent = 'Copiado. En el juego abre los equipamientos (Loadouts, tecla L) y pégalo.';
+        msg.textContent = done;
       } catch (e) {
         manual.value = text;
         manual.hidden = false;
         manual.select();
         msg.textContent = 'No se pudo copiar solo: copia el texto de abajo (Ctrl+C).';
       }
-    });
-    box.appendChild(add(el('div', 'xrow'), btn, msg));
+    }
+    box.appendChild(add(el('div', 'xrow'), btn, add(el('span', 'txtcopy'), txtBtn, lang), msg));
     box.appendChild(manual);
     box.appendChild(el('p', 'muted', (prices
       ? 'Copia cada objeto en su versión equivalente más barata en ' + priceSettings.city + ' (la de «Precio estimado»), con la calidad elegida arriba'

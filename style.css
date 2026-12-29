@@ -210,6 +210,7 @@ button { cursor: pointer; }
 .xopts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .4rem 0 .8rem; }
 .xopts label { cursor: pointer; }
 .xrow { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.txtcopy { display: inline-flex; align-items: center; gap: .4rem; }
 .export button.copy { background: var(--accent); color: #14161a; border: 0; border-radius: 8px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
 .export button.copy:hover { filter: brightness(1.1); }
 .export .manual { display: block; width: 100%; max-width: 60rem; height: 6rem; margin-top: .6rem; background: #111; color: var(--text);
